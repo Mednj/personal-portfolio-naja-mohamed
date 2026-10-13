@@ -21,7 +21,7 @@ import incidentKafka from "../assets/incident-platform-kafka.svg";
 import incidentRegistry from "../assets/incident-platform-registry.svg";
 import incidentUi from "../assets/incident-platform-ui.svg";
 import watcherScreenshot from "../assets/ps5-watcher-actual.png";
-import portrait from "../assets/mohamed-naja-portrait.jpg";
+import portrait from "../assets/mohamed-naja-portrait-2026.png";
 import { Background } from "../components/Background";
 import { Badge } from "../components/Badge";
 import { Navbar } from "../components/Navbar";
