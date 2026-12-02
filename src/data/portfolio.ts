@@ -342,7 +342,7 @@ export const education = {
     },
     {
       title: "CPGE Maths Physique",
-      school: "Marrakech Prepa",
+      school: "Classe prépa marrakech",
       period: "2017-2020",
     },
   ],
@@ -359,7 +359,7 @@ export const education = {
     },
     {
       title: "CPGE Maths Physique",
-      school: "Marrakech Prépa",
+      school: "Classe prépa marrakech",
       period: "2017-2020",
     },
   ],
@@ -405,6 +405,35 @@ export const awsLearning = {
     status: "Préparation à la certification en cours",
     description: "Approfondissement des fondamentaux de l'architecture AWS : identités et accès, réseau, calcul, stockage, disponibilité et maîtrise des coûts. Ce parcours complète la pratique de Docker, Kubernetes, Helm et des pipelines CI/CD.",
     tags: ["Architecture AWS", "Sécurité", "Réseau", "Résilience", "Coûts"],
+  },
+};
+
+export const jobWatcher = {
+  en: {
+    eyebrow: "Job search automation & reliability",
+    description: "A self-hosted job monitoring platform that brings selected French job sources into one dashboard and delivers matching opportunities through each user's Telegram bot.",
+    highlights: [
+      "Private accounts with individual searches, job history and Telegram settings.",
+      "Multi-source searches filtered by keywords, location, contract and experience preferences.",
+      "Durable alert queue with delivery retries and discovery-to-delivery timing.",
+      "Application tracking with statuses, dates, notes and change history.",
+      "Per-source health reporting that distinguishes unavailable sources from empty results.",
+    ],
+    note: "Source coverage depends on result limits and availability. JobTeaser uses an experimental browser adapter; some integrations remain unavailable placeholders.",
+    repoLabel: "Explore the source",
+  },
+  fr: {
+    eyebrow: "Automatisation de la recherche d'emploi & fiabilité",
+    description: "Une plateforme auto-hébergée de veille d'offres d'emploi en France, qui centralise plusieurs sources dans un tableau de bord et transmet les opportunités pertinentes via le bot Telegram de chaque utilisateur.",
+    highlights: [
+      "Comptes privés avec recherches, historique des offres et paramètres Telegram individuels.",
+      "Recherches multisources filtrées par mots-clés, lieu, contrat et expérience.",
+      "File d'alertes persistante avec nouvelles tentatives et mesure du délai entre découverte et livraison.",
+      "Suivi des candidatures avec statuts, dates, notes et historique des modifications.",
+      "Suivi de santé par source distinguant une source indisponible d'une recherche sans résultat.",
+    ],
+    note: "La couverture dépend des limites de résultats et de la disponibilité des sources. JobTeaser utilise un adaptateur navigateur expérimental ; certaines intégrations restent indisponibles.",
+    repoLabel: "Explorer le code source",
   },
 };
 

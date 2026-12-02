@@ -21,12 +21,15 @@ import incidentKafka from "../assets/incident-platform-kafka.svg";
 import incidentRegistry from "../assets/incident-platform-registry.svg";
 import incidentUi from "../assets/incident-platform-ui.svg";
 import watcherScreenshot from "../assets/ps5-watcher-actual.png";
+import jobDashboard from "../assets/jobwatcher-dashboard.png";
+import jobOpportunities from "../assets/jobwatcher-opportunities.png";
+import jobTelegram from "../assets/jobwatcher-telegram.jpeg";
 import portrait from "../assets/mohamed-naja-portrait-2026.png";
 import { Background } from "../components/Background";
 import { Badge } from "../components/Badge";
 import { Navbar } from "../components/Navbar";
 import { Section } from "../components/Section";
-import { cloudPractice, awsLearning, dealWatcher, certifications, education, type Language, portfolio, skills } from "../data/portfolio";
+import { cloudPractice, awsLearning, jobWatcher, dealWatcher, certifications, education, type Language, portfolio, skills } from "../data/portfolio";
 
 const cvHref = "/Mohamed-NAJA-CV-Alternance-M2-2026.pdf";
 const incidentScreens = [
@@ -325,6 +328,7 @@ function Certifications({ content, language }: { content: (typeof portfolio)[Lan
 
 function Projects({ content, language }: { content: (typeof portfolio)[Language]["projects"]; language: Language }) {
   const watcher = dealWatcher[language];
+  const jobs = jobWatcher[language];
   return (
     <Section
       id="projects"
@@ -430,6 +434,37 @@ function Projects({ content, language }: { content: (typeof portfolio)[Language]
             </div>
           </div>
         </div>
+      </article>
+      <article className="mt-8 rounded-[1.5rem] border border-electric/20 bg-gradient-to-br from-white to-sky-50 p-7 dark:border-mint/20 dark:from-white/[0.06] dark:to-electric/[0.08]">
+        <div className="mb-8 grid gap-4 lg:grid-cols-[1fr_0.3fr]">
+          <div className="space-y-4">
+            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 dark:border-white/10">
+              <a href={jobDashboard} target="_blank" rel="noreferrer"><img src={jobDashboard} alt={language === "fr" ? "Tableau de bord JobWatcher : activité, alertes et santé des sources" : "JobWatcher dashboard: activity, alerts and source health"} className="w-full" loading="lazy" /></a>
+              <figcaption className="px-4 py-3 text-sm leading-6 text-slate-300">{language === "fr" ? "Tableau de bord réel : activité et santé des sources. Les avertissements signalent les sources indisponibles ou à vérifier." : "Actual dashboard: activity and source health. Warnings identify unavailable sources or sources needing attention."}</figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 dark:border-white/10">
+              <a href={jobOpportunities} target="_blank" rel="noreferrer"><img src={jobOpportunities} alt={language === "fr" ? "Offres JobWatcher avec filtres, livraison des alertes et suivi des candidatures" : "JobWatcher opportunities with filters, alert delivery and application tracking"} className="w-full" loading="lazy" /></a>
+              <figcaption className="px-4 py-3 text-sm leading-6 text-slate-300">{language === "fr" ? "Offres découvertes, filtres et état des candidatures." : "Discovered opportunities, filters and application status."}</figcaption>
+            </figure>
+          </div>
+          <figure className="self-start overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 dark:border-white/10">
+            <a href={jobTelegram} target="_blank" rel="noreferrer"><img src={jobTelegram} alt={language === "fr" ? "Alertes d'offres JobWatcher reçues sur Telegram" : "JobWatcher job alerts received on Telegram"} className="mx-auto max-h-[640px] w-full object-contain" loading="lazy" /></a>
+            <figcaption className="px-4 py-3 text-sm leading-6 text-slate-300">{language === "fr" ? "Alertes réelles reçues sur Telegram." : "Actual alerts received on Telegram."}</figcaption>
+          </figure>
+        </div>
+        <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">{language === "fr" ? "Captures du 2 décembre 2026. Cliquer sur une image pour l'agrandir." : "Screenshots from 2 December 2026. Click an image to view full size."}</p>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div>
+            <BriefcaseBusiness className="text-electric dark:text-mint" size={28} />
+            <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-electric dark:text-mint">{jobs.eyebrow}</p>
+            <h3 className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">JobWatcher</h3>
+            <p className="mt-4 leading-8 text-slate-600 dark:text-slate-300">{jobs.description}</p>
+            <div className="mt-5 flex flex-wrap gap-2">{["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Telegram"].map((tag) => <Badge key={tag}>{tag}</Badge>)}</div>
+            <a className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white dark:bg-white dark:text-ink" href="https://github.com/Mednj/job-watcher" target="_blank" rel="noreferrer"><Github size={16} />{jobs.repoLabel}<ExternalLink size={14} /></a>
+          </div>
+          <ul className="space-y-4 text-base leading-7 text-slate-700 dark:text-slate-300">{jobs.highlights.map((highlight) => <li key={highlight} className="flex gap-3 rounded-xl border border-slate-200 bg-white/70 p-4 dark:border-white/10 dark:bg-white/5"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric dark:bg-mint" /><span>{highlight}</span></li>)}</ul>
+        </div>
+        <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-500 dark:border-white/10 dark:text-slate-400">{jobs.note}</p>
       </article>
       <article className="mt-8 rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-white to-sky-50 p-7 dark:border-white/10 dark:from-white/[0.06] dark:to-electric/[0.08]">
         <figure className="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-white/10">
