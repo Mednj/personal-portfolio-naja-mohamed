@@ -329,6 +329,12 @@ function Certifications({ content, language }: { content: (typeof portfolio)[Lan
 function Projects({ content, language }: { content: (typeof portfolio)[Language]["projects"]; language: Language }) {
   const watcher = dealWatcher[language];
   const jobs = jobWatcher[language];
+  const [jobView, setJobView] = useState(0);
+  const jobScreens = [
+    { src: jobDashboard, label: language === "fr" ? "Tableau de bord" : "Dashboard" },
+    { src: jobOpportunities, label: language === "fr" ? "Opportunités" : "Opportunities" },
+    { src: jobTelegram, label: "Telegram" },
+  ];
   return (
     <Section
       id="projects"
@@ -435,36 +441,34 @@ function Projects({ content, language }: { content: (typeof portfolio)[Language]
           </div>
         </div>
       </article>
-      <article className="mt-8 rounded-[1.5rem] border border-electric/20 bg-gradient-to-br from-white to-sky-50 p-7 dark:border-mint/20 dark:from-white/[0.06] dark:to-electric/[0.08]">
-        <div className="mb-8 grid gap-4 lg:grid-cols-[1fr_0.3fr]">
-          <div className="space-y-4">
-            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 dark:border-white/10">
-              <a href={jobDashboard} target="_blank" rel="noreferrer"><img src={jobDashboard} alt={language === "fr" ? "Tableau de bord JobWatcher : activité, alertes et santé des sources" : "JobWatcher dashboard: activity, alerts and source health"} className="w-full" loading="lazy" /></a>
-              <figcaption className="px-4 py-3 text-sm leading-6 text-slate-300">{language === "fr" ? "Tableau de bord réel : activité et santé des sources. Les avertissements signalent les sources indisponibles ou à vérifier." : "Actual dashboard: activity and source health. Warnings identify unavailable sources or sources needing attention."}</figcaption>
-            </figure>
-            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 dark:border-white/10">
-              <a href={jobOpportunities} target="_blank" rel="noreferrer"><img src={jobOpportunities} alt={language === "fr" ? "Offres JobWatcher avec filtres, livraison des alertes et suivi des candidatures" : "JobWatcher opportunities with filters, alert delivery and application tracking"} className="w-full" loading="lazy" /></a>
-              <figcaption className="px-4 py-3 text-sm leading-6 text-slate-300">{language === "fr" ? "Offres découvertes, filtres et état des candidatures." : "Discovered opportunities, filters and application status."}</figcaption>
-            </figure>
+      <article className="mt-8 overflow-hidden rounded-[1.5rem] border border-electric/20 bg-white shadow-glow dark:border-mint/20 dark:bg-white/[0.06]">
+        <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="flex flex-col justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-ink p-7 text-white sm:p-8">
+            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-mint/10 text-mint"><BriefcaseBusiness size={24} /></div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-mint">{jobs.eyebrow}</p>
+            <h3 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">JobWatcher</h3>
+            <p className="mt-5 text-lg leading-8 text-slate-200">{jobs.description}</p>
+            <a className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-mint" href="https://github.com/Mednj/job-watcher" target="_blank" rel="noreferrer"><Github size={16} />{jobs.repoLabel}<ExternalLink size={14} /></a>
+            <div className="mt-8 flex flex-wrap gap-2">{["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Telegram"].map((tag) => <span key={tag} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-slate-200">{tag}</span>)}</div>
           </div>
-          <figure className="self-start overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 dark:border-white/10">
-            <a href={jobTelegram} target="_blank" rel="noreferrer"><img src={jobTelegram} alt={language === "fr" ? "Alertes d'offres JobWatcher reçues sur Telegram" : "JobWatcher job alerts received on Telegram"} className="mx-auto max-h-[640px] w-full object-contain" loading="lazy" /></a>
-            <figcaption className="px-4 py-3 text-sm leading-6 text-slate-300">{language === "fr" ? "Alertes réelles reçues sur Telegram." : "Actual alerts received on Telegram."}</figcaption>
-          </figure>
-        </div>
-        <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">{language === "fr" ? "Captures du 2 décembre 2026. Cliquer sur une image pour l'agrandir." : "Screenshots from 2 December 2026. Click an image to view full size."}</p>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div>
-            <BriefcaseBusiness className="text-electric dark:text-mint" size={28} />
-            <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-electric dark:text-mint">{jobs.eyebrow}</p>
-            <h3 className="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">JobWatcher</h3>
-            <p className="mt-4 leading-8 text-slate-600 dark:text-slate-300">{jobs.description}</p>
-            <div className="mt-5 flex flex-wrap gap-2">{["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Telegram"].map((tag) => <Badge key={tag}>{tag}</Badge>)}</div>
-            <a className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white dark:bg-white dark:text-ink" href="https://github.com/Mednj/job-watcher" target="_blank" rel="noreferrer"><Github size={16} />{jobs.repoLabel}<ExternalLink size={14} /></a>
+          <div className="min-w-0 bg-gradient-to-br from-sky-50 to-emerald-50 p-5 dark:from-electric/10 dark:to-mint/5 sm:p-7">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#10171c] shadow-2xl dark:border-white/10">
+              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-sm text-slate-300"><span>JobWatcher / {jobScreens[jobView].label}</span><span className="rounded-full bg-mint/10 px-2.5 py-1 text-xs text-mint">{language === "fr" ? "Capture réelle" : "Actual screenshot"}</span></div>
+              <a className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-mint" href={jobScreens[jobView].src} target="_blank" rel="noreferrer" aria-label={`${jobScreens[jobView].label} — ${language === "fr" ? "agrandir" : "view full size"}`}>
+                <img src={jobScreens[jobView].src} alt={`JobWatcher — ${jobScreens[jobView].label}`} className={`aspect-[4/3] w-full ${jobView === 0 ? "object-cover object-top" : "object-contain"}`} loading="lazy" />
+              </a>
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-3" role="group" aria-label={language === "fr" ? "Captures JobWatcher" : "JobWatcher screenshots"}>
+              {jobScreens.map((screen, index) => <button key={screen.src} type="button" onClick={() => setJobView(index)} aria-pressed={jobView === index} className={`overflow-hidden rounded-xl border-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric ${jobView === index ? "border-electric bg-white shadow-md dark:border-mint dark:bg-slate-900" : "border-transparent bg-white/70 hover:border-slate-300 dark:bg-white/5 dark:hover:border-white/30"}`}><img src={screen.src} alt="" className="aspect-[16/7] w-full bg-[#10171c] object-cover object-top" loading="lazy" /><span className="block px-2 py-2 text-center text-xs font-semibold text-slate-700 dark:text-slate-200 sm:text-sm">{screen.label}</span></button>)}
+            </div>
+            <p className="mt-4 text-sm leading-6 text-slate-500 dark:text-slate-400">{language === "fr" ? "Captures réelles · 2 décembre 2026. Sélectionner une vue, puis cliquer pour l'agrandir." : "Actual screenshots · 2 December 2026. Select a view, then click to enlarge."}</p>
           </div>
-          <ul className="space-y-4 text-base leading-7 text-slate-700 dark:text-slate-300">{jobs.highlights.map((highlight) => <li key={highlight} className="flex gap-3 rounded-xl border border-slate-200 bg-white/70 p-4 dark:border-white/10 dark:bg-white/5"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric dark:bg-mint" /><span>{highlight}</span></li>)}</ul>
         </div>
-        <p className="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-500 dark:border-white/10 dark:text-slate-400">{jobs.note}</p>
+        <div className="border-t border-slate-200 p-7 dark:border-white/10 sm:p-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-electric dark:text-mint">{language === "fr" ? "Conception technique" : "Engineering depth"}</p>
+          <ul className="mt-5 grid gap-3 md:grid-cols-2">{jobs.highlights.map((highlight) => <li key={highlight} className="flex gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-sm leading-6 text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-electric dark:bg-mint" /><span>{highlight}</span></li>)}</ul>
+          <p className="mt-5 text-sm leading-6 text-slate-500 dark:text-slate-400">{jobs.note}</p>
+        </div>
       </article>
       <article className="mt-8 rounded-[1.5rem] border border-slate-200 bg-gradient-to-br from-white to-sky-50 p-7 dark:border-white/10 dark:from-white/[0.06] dark:to-electric/[0.08]">
         <figure className="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-white/10">
