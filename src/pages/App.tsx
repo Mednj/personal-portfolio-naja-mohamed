@@ -1,9 +1,9 @@
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
-import incidentDocker from "../assets/incident-platform-docker.svg";
-import incidentKafka from "../assets/incident-platform-kafka.svg";
-import incidentRegistry from "../assets/incident-platform-registry.svg";
-import incidentUi from "../assets/incident-platform-ui.svg";
+import incidentGuided from "../assets/incident-guided.webp";
+import incidentIncidents from "../assets/incident-incidents.webp";
+import incidentOverview from "../assets/incident-overview.webp";
+import incidentPipeline from "../assets/incident-pipeline.webp";
 import jobDashboard from "../assets/jobwatcher-dashboard.webp";
 import jobOpportunities from "../assets/jobwatcher-opportunities.webp";
 import jobTelegram from "../assets/jobwatcher-telegram.webp";
@@ -314,10 +314,12 @@ function Projects({ content, language }: { content: Content; language: Language 
     { src: jobOpportunities, label: language === "fr" ? "Opportunités" : "Opportunities" },
     { src: jobTelegram, label: "Telegram" },
   ];
+  const [incidentView, setIncidentView] = useState(0);
   const incidentScreens = [
-    { src: incidentKafka, label: "Kafka topics" },
-    { src: incidentRegistry, label: "Schema Registry" },
-    { src: incidentDocker, label: "Docker stack" },
+    { src: incidentIncidents, label: language === "fr" ? "Incidents" : "Incidents" },
+    { src: incidentOverview, label: language === "fr" ? "Vue d’ensemble" : "Overview" },
+    { src: incidentGuided, label: language === "fr" ? "Démo guidée" : "Guided demo" },
+    { src: incidentPipeline, label: language === "fr" ? "Pipeline Kafka" : "Kafka pipeline" },
   ];
 
   return (
@@ -354,17 +356,33 @@ function Projects({ content, language }: { content: Content; language: Language 
               </dl>
             </div>
             <div className="lg:col-span-7">
-              <Frame caption={ui.mockupCaption}>
-                <img src={incidentUi} alt={`${p.projectTitle}: investigation dashboard`} className="w-full" />
+              <Frame caption={ui.incidentCaption}>
+                <a href={incidentScreens[incidentView].src} target="_blank" rel="noreferrer" className="block">
+                  <img
+                    src={incidentScreens[incidentView].src}
+                    alt={`${p.projectTitle}: ${incidentScreens[incidentView].label}`}
+                    className="aspect-[16/10] w-full object-cover object-top"
+                    width={2000}
+                    height={1250}
+                  />
+                </a>
               </Frame>
-              <div className="mt-3 grid grid-cols-3 gap-3">
-                {incidentScreens.map((screen) => (
-                  <figure key={screen.label} className="reveal overflow-hidden rounded-[0.35rem] border hairline">
-                    <img src={screen.src} alt={`${p.projectTitle}: ${screen.label}`} className="aspect-[16/10] w-full object-cover" loading="lazy" />
-                    <figcaption className="border-t hairline px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+              <div className="mt-3 grid grid-cols-4 gap-2" role="group" aria-label={p.projectTitle}>
+                {incidentScreens.map((screen, i) => (
+                  <button
+                    key={screen.label}
+                    type="button"
+                    onClick={() => setIncidentView(i)}
+                    aria-pressed={incidentView === i}
+                    className={`overflow-hidden rounded-[0.35rem] border text-left transition-colors ${
+                      incidentView === i ? "border-ink" : "hairline hover:border-signal"
+                    }`}
+                  >
+                    <img src={screen.src} alt="" className="aspect-[16/10] w-full object-cover object-left-top" loading="lazy" />
+                    <span className="block border-t hairline px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
                       {screen.label}
-                    </figcaption>
-                  </figure>
+                    </span>
+                  </button>
                 ))}
               </div>
             </div>
