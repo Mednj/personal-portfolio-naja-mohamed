@@ -148,7 +148,7 @@ function Hero({ content }: { content: Content }) {
               <div key={label} className="reveal border-t hairline pt-3" style={delay(480 + i * 80)}>
                 <dt className="sr-only">{label}</dt>
                 <dd className="text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-none tracking-tightest tabular-nums">{value}</dd>
-                <dd className="mt-2 text-xs leading-snug text-muted">{label}</dd>
+                <dd className="mt-2 text-sm leading-snug text-muted">{label}</dd>
               </div>
             ))}
           </dl>
@@ -161,7 +161,7 @@ function Hero({ content }: { content: Content }) {
             <ArrowDown size={12} /> {ui.scroll}
           </a>
           <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
-            <div className="flex w-max animate-marquee gap-8 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            <div className="flex w-max animate-marquee gap-8 font-mono text-xs uppercase tracking-[0.1em] text-muted">
               {[...ticker, ...ticker].map((item, i) => (
                 <span key={i} className="flex items-center gap-8 whitespace-nowrap">
                   <span>
@@ -200,8 +200,8 @@ function About({ content }: { content: Content }) {
             ))}
           </dl>
           <div className="order-1 lg:order-2 lg:col-span-8 lg:col-start-5">
-            <p className="reveal text-[clamp(1.4rem,2.4vw,2.15rem)] leading-[1.25] tracking-tight">{about.lead}</p>
-            <div className="mt-10 grid gap-6 text-base leading-relaxed text-muted md:grid-cols-2">
+            <p className="reveal max-w-[40ch] text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.4]">{about.lead}</p>
+            <div className="mt-10 grid gap-8 text-[17px] leading-[1.75] text-muted md:grid-cols-2">
               {about.paragraphs.map((paragraph, i) => (
                 <p key={paragraph} className="reveal" style={delay(100 + i * 80)}>
                   {paragraph}
@@ -232,8 +232,8 @@ function Experience({ content }: { content: Content }) {
             <p className="text-2xl font-medium tracking-tight">{intro.employer.company}</p>
             <p className="mt-1 font-serif text-xl italic text-signal">{intro.employer.role}</p>
           </div>
-          <div className="text-sm leading-relaxed text-muted md:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-paper">
+          <div className="text-base leading-[1.65] text-muted md:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.1em] text-ink">
               {intro.employer.period} · {intro.employer.place}
             </p>
             <p className="mt-3">{intro.employer.note}</p>
@@ -260,7 +260,7 @@ function Experience({ content }: { content: Content }) {
                   <span className="col-span-3 col-start-2 row-start-2 text-base text-ink/80 md:col-span-4 md:col-start-auto md:row-start-auto">
                     {item.title}
                   </span>
-                  <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-muted md:col-span-2 md:block">
+                  <span className="hidden font-mono text-xs uppercase tracking-[0.1em] text-muted md:col-span-2 md:block">
                     {item.region}
                   </span>
                   <span className="col-start-3 row-start-1 flex justify-end md:col-span-1 md:col-start-auto md:row-start-auto">
@@ -280,13 +280,13 @@ function Experience({ content }: { content: Content }) {
                       <div className="md:col-span-6">
                         <ul className="space-y-4">
                           {item.bullets.map((bullet, b) => (
-                            <li key={bullet} className="grid grid-cols-[2rem_1fr] text-base leading-relaxed text-ink/80">
+                            <li key={bullet} className="grid grid-cols-[2rem_1fr] text-[17px] leading-[1.7] text-ink/85">
                               <span className="font-mono text-xs leading-7 text-signal">{String(b + 1).padStart(2, "0")}</span>
                               <span>{bullet}</span>
                             </li>
                           ))}
                         </ul>
-                        <p className="mt-6 font-mono text-[11px] uppercase leading-6 tracking-[0.14em] text-muted">
+                        <p className="mt-6 font-mono text-[11px] uppercase leading-6 tracking-[0.1em] text-muted">
                           {item.tags.join(" · ")}
                         </p>
                       </div>
@@ -330,7 +330,7 @@ function Projects({ content, language }: { content: Content; language: Language 
           <CaseHeader n="03.1" kicker={p.kicker} title={p.projectTitle} />
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-relaxed tracking-tight">{p.description}</p>
+              <p className="reveal text-xl leading-[1.6]">{p.description}</p>
               <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
                 <ArrowLink href={p.liveDemoUrl} variant="solid" external>
                   {p.liveDemoLabel}
@@ -344,7 +344,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                   <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 70)}>
                     <dt className="sr-only">{label}</dt>
                     <dd className="text-5xl font-medium leading-none tracking-tightest">{value}</dd>
-                    <dd className="mt-2 text-xs leading-snug text-muted">{label}</dd>
+                    <dd className="mt-2 text-sm leading-snug text-muted">{label}</dd>
                   </div>
                 ))}
               </dl>
@@ -361,7 +361,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                 {incidentScreens.map((screen) => (
                   <figure key={screen.label} className="reveal overflow-hidden rounded-[0.35rem] border hairline">
                     <img src={screen.src} alt={`${p.projectTitle}: ${screen.label}`} className="aspect-[16/10] w-full object-cover" loading="lazy" />
-                    <figcaption className="border-t hairline px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                    <figcaption className="border-t hairline px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
                       {screen.label}
                     </figcaption>
                   </figure>
@@ -378,7 +378,7 @@ function Projects({ content, language }: { content: Content; language: Language 
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
               <figure className="reveal overflow-hidden rounded-[0.4rem] border hairline bg-[#10171c]">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/60">
+                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/60">
                   <span>JobWatcher / {jobScreens[jobView].label}</span>
                   <span className="flex gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -402,7 +402,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                     type="button"
                     onClick={() => setJobView(i)}
                     aria-pressed={jobView === i}
-                    className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
+                    className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
                       jobView === i ? "border-ink bg-ink text-paper" : "hairline text-muted hover:border-signal hover:text-ink"
                     }`}
                   >
@@ -410,12 +410,12 @@ function Projects({ content, language }: { content: Content; language: Language 
                   </button>
                 ))}
               </div>
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
                 {language === "fr" ? "Captures réelles · 2 décembre 2026" : "Actual screenshots · 2 December 2026"}
               </p>
             </div>
             <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-relaxed tracking-tight">{jobs.description}</p>
+              <p className="reveal text-xl leading-[1.6]">{jobs.description}</p>
               <div className="reveal mt-8" style={delay(80)}>
                 <ArrowLink href="https://github.com/Mednj/job-watcher" external>
                   {jobs.repoLabel}
@@ -434,7 +434,7 @@ function Projects({ content, language }: { content: Content; language: Language 
           <CaseHeader n="03.3" kicker={watcher.eyebrow} title={watcher.title} />
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-relaxed tracking-tight">{watcher.description}</p>
+              <p className="reveal text-xl leading-[1.6]">{watcher.description}</p>
               <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
                 <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher" external>
                   {watcher.repoLabel}
@@ -504,7 +504,7 @@ function Frame({ caption, children }: { caption: string; children: React.ReactNo
   return (
     <figure className="reveal">
       <div className="overflow-hidden rounded-[0.4rem] border hairline bg-white">{children}</div>
-      <figcaption className="mt-3 font-mono text-[10px] uppercase leading-5 tracking-[0.12em] text-muted">{caption}</figcaption>
+      <figcaption className="mt-3 font-mono text-[11px] uppercase leading-5 tracking-[0.08em] text-muted">{caption}</figcaption>
     </figure>
   );
 }
@@ -516,13 +516,13 @@ function Notes({ title, items, note }: { title: string; items: string[]; note: s
       <div className="lg:col-span-9">
         <ol className="grid gap-x-8 md:grid-cols-2">
           {items.map((item, i) => (
-            <li key={item} className="reveal grid grid-cols-[2.5rem_1fr] border-t hairline py-4 text-[15px] leading-relaxed" style={delay((i % 2) * 60)}>
+            <li key={item} className="reveal grid grid-cols-[2.5rem_1fr] border-t hairline py-5 text-[17px] leading-[1.65]" style={delay((i % 2) * 60)}>
               <span className="font-mono text-xs leading-6 text-signal">{String(i + 1).padStart(2, "0")}</span>
               <span>{item}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-3xl font-serif text-lg italic leading-snug text-muted">{note}</p>
+        <p className="mt-6 max-w-3xl text-base leading-[1.65] text-muted">{note}</p>
       </div>
     </div>
   );
@@ -542,7 +542,7 @@ function Skills({ content, language }: { content: Content; language: Language })
             <article key={item.title} className="reveal flex flex-col bg-paper p-7" style={delay(i * 80)}>
               <span className="font-mono text-xs text-signal">0{i + 1}</span>
               <h3 className="mt-10 text-2xl font-medium tracking-tight">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>
+              <p className="mt-3 text-base leading-[1.65] text-muted">{item.description}</p>
             </article>
           ))}
         </div>
@@ -555,7 +555,7 @@ function Skills({ content, language }: { content: Content; language: Language })
                 <span className="mx-2">—</span>
                 {group.group}
               </p>
-              <p className="text-[clamp(1.25rem,2.2vw,1.9rem)] leading-snug tracking-tight md:col-span-9">
+              <p className="text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.45] md:col-span-9">
                 {group.items.map((item, j) => (
                   <span key={item}>
                     <span className="transition-colors duration-300 hover:text-signal">{item}</span>
@@ -589,7 +589,7 @@ function Education({ content, language }: { content: Content; language: Language
         <ol className="mt-16">
           {education[language].map((item, i) => (
             <li key={item.title} className="reveal grid gap-2 border-t hairline py-7 md:grid-cols-12 md:items-baseline md:gap-8" style={delay(i * 60)}>
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted md:col-span-3">{item.period}</span>
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted md:col-span-3">{item.period}</span>
               <span className="text-[clamp(1.5rem,2.8vw,2.5rem)] font-medium leading-tight tracking-tightest md:col-span-6">{item.title}</span>
               <span className="text-muted md:col-span-3 md:text-right">{item.school}</span>
             </li>
@@ -602,11 +602,11 @@ function Education({ content, language }: { content: Content; language: Language
             <li className="reveal grid gap-3 border-t hairline py-6 md:grid-cols-9 md:items-baseline md:gap-8">
               <span className="md:col-span-5">
                 <span className="text-lg font-medium tracking-tight">{aws.title}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-muted">{aws.description}</span>
+                <span className="mt-2 block text-base leading-[1.65] text-muted">{aws.description}</span>
               </span>
               <span className="text-sm text-muted md:col-span-2">Amazon Web Services</span>
               <span className="md:col-span-2 md:text-right">
-                <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-signal">
+                <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-signal">
                   <span className="h-1.5 w-1.5 animate-blink rounded-full bg-signal" />
                   {ui.inProgress}
                 </span>
@@ -661,7 +661,7 @@ function Contact({ content }: { content: Content }) {
         </h2>
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
-            <p className="reveal max-w-xl text-xl leading-relaxed text-ink/80">{contact.paragraph}</p>
+            <p className="reveal max-w-xl text-xl leading-[1.6] text-ink/85">{contact.paragraph}</p>
             <a
               href={`mailto:${email}`}
               className="reveal group mt-10 inline-flex items-center gap-4 border-b border-line/30 pb-2 text-[clamp(1.4rem,3vw,2.6rem)] font-medium tracking-tight transition-colors hover:border-signal hover:text-signal"

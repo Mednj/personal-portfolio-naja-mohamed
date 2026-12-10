@@ -17,7 +17,7 @@ export default {
         mono: ['"JetBrains Mono Variable"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       letterSpacing: {
-        tightest: "-0.045em",
+        tightest: "-0.035em",
       },
       keyframes: {
         marquee: {
@@ -30,7 +30,7 @@ export default {
         },
       },
       animation: {
-        marquee: "marquee 48s linear infinite",
+        marquee: "marquee 110s linear infinite",
         blink: "blink 2.4s ease-in-out infinite",
       },
     },

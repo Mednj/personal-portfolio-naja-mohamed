@@ -162,12 +162,12 @@ export const portfolio = {
     educationIntro: {
       index: "05",
       eyebrow: "Education",
-      title: "Education & *certifications*.",
+      title: "Computer science foundations, backed by *cloud* certifications.",
       certTitle: "Certifications",
     },
     projects: {
       index: "03",
-      eyebrow: "Selected work",
+      eyebrow: "Projects",
       title: "Personal systems, built and *operated* end to end.",
       intro:
         "Projects where I own everything: architecture, code, deployment, observability and what happens when something breaks.",
@@ -339,12 +339,12 @@ export const portfolio = {
     educationIntro: {
       index: "05",
       eyebrow: "Formation",
-      title: "Formation & *certifications*.",
+      title: "Des bases solides en informatique, complétées par des certifications *cloud*.",
       certTitle: "Certifications",
     },
     projects: {
       index: "03",
-      eyebrow: "Projets choisis",
+      eyebrow: "Projets",
       title: "Des systèmes personnels, conçus et *exploités* de bout en bout.",
       intro:
         "Des projets dont je porte tout : architecture, code, déploiement, observabilité et ce qui se passe quand quelque chose casse.",

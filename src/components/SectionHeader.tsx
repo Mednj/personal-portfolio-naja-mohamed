@@ -2,20 +2,29 @@ import { Rich } from "./Rich";
 
 type Props = { index: string; eyebrow: string; title: string; intro?: string };
 
+/**
+ * Section opener: a large, plain section name so visitors always know where they are,
+ * followed by a one-line statement and an optional intro.
+ */
 export function SectionHeader({ index, eyebrow, title, intro }: Props) {
   return (
-    <header className="grid gap-6 border-t hairline pt-6 lg:grid-cols-12 lg:gap-8">
-      <p className="label reveal lg:col-span-3">
-        <span className="text-ink">({index})</span>
-        <span className="mx-2">—</span>
-        {eyebrow}
-      </p>
-      <div className="lg:col-span-9">
-        <h2 className="reveal text-[clamp(2.4rem,5.6vw,5.5rem)] font-medium leading-[0.95] tracking-tightest" style={{ ["--delay" as string]: "80ms" }}>
+    <header className="border-t hairline pt-6">
+      <div className="flex items-baseline justify-between gap-6">
+        <h2 className="reveal text-[clamp(3rem,8.5vw,8rem)] font-medium leading-[0.95] tracking-tightest">{eyebrow}</h2>
+        <span className="label shrink-0 text-ink">({index})</span>
+      </div>
+      <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-8">
+        <p
+          className="reveal text-[clamp(1.5rem,2.6vw,2.3rem)] font-normal leading-[1.2] tracking-tight lg:col-span-8 lg:col-start-5"
+          style={{ ["--delay" as string]: "80ms" }}
+        >
           <Rich text={title} accent />
-        </h2>
+        </p>
         {intro ? (
-          <p className="reveal mt-8 max-w-2xl text-lg leading-relaxed text-muted" style={{ ["--delay" as string]: "160ms" }}>
+          <p
+            className="reveal max-w-[62ch] text-lg leading-[1.7] text-muted lg:col-span-8 lg:col-start-5"
+            style={{ ["--delay" as string]: "140ms" }}
+          >
             {intro}
           </p>
         ) : null}

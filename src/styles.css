@@ -8,20 +8,20 @@
 @tailwind utilities;
 
 :root {
-  --paper: 237 235 229;
-  --ink: 17 17 16;
-  --muted: 104 102 96;
-  --line: 17 17 16;
-  --signal: 232 74 22;
+  --paper: 240 238 233;
+  --ink: 24 24 22;
+  --muted: 82 80 75;
+  --line: 24 24 22;
+  --signal: 214 72 24;
   color-scheme: light;
 }
 
 :root.dark {
-  --paper: 12 12 11;
-  --ink: 237 235 229;
-  --muted: 146 143 135;
-  --line: 237 235 229;
-  --signal: 255 94 38;
+  --paper: 26 25 23;
+  --ink: 226 223 216;
+  --muted: 178 174 166;
+  --line: 226 223 216;
+  --signal: 247 112 64;
   color-scheme: dark;
 }
 
@@ -37,6 +37,8 @@ body {
   color: rgb(var(--ink));
   font-family: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01", "cv11";
+  font-size: 17px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -53,11 +55,11 @@ body {
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.07;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 :root.dark .grain::after {
-  opacity: 0.09;
+  opacity: 0.035;
 }
 
 @layer components {
@@ -65,7 +67,7 @@ body {
     @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
   }
   .label {
-    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+    @apply font-mono text-xs uppercase tracking-[0.1em] text-muted;
   }
   .hairline {
     @apply border-line/15;
@@ -144,6 +146,9 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .animate-marquee {
+    animation: none !important;
+  }
   .reveal,
   .mask-line > span {
     opacity: 1;
@@ -151,19 +156,12 @@ body {
   }
 }
 
-/* Contrast band: swaps paper and ink for the current theme */
+/* Contrast band: a gently raised surface, never a full inversion */
 .band {
-  --paper: 17 17 16;
-  --ink: 237 235 229;
-  --muted: 150 147 140;
-  --line: 237 235 229;
+  --paper: 228 225 218;
   background: rgb(var(--paper));
   color: rgb(var(--ink));
 }
 :root.dark .band {
-  --paper: 237 235 229;
-  --ink: 17 17 16;
-  --muted: 104 102 96;
-  --line: 17 17 16;
-  --signal: 232 74 22;
+  --paper: 35 34 31;
 }
