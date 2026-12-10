@@ -5,27 +5,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#07111f",
-        "ink-2": "#0b1728",
-        electric: "#17b8ff",
-        mint: "#2ee7a4",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        signal: "rgb(var(--signal) / <alpha-value>)",
       },
-      boxShadow: {
-        glow: "0 0 45px rgba(23, 184, 255, 0.16)",
+      fontFamily: {
+        sans: ['"Inter Tight Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
+        mono: ['"JetBrains Mono Variable"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
-      animation: {
-        "fade-up": "fadeUp 0.7s ease-out both",
-        "slow-pulse": "slowPulse 7s ease-in-out infinite",
+      letterSpacing: {
+        tightest: "-0.045em",
       },
       keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(18px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
         },
-        slowPulse: {
-          "0%, 100%": { opacity: "0.45" },
-          "50%": { opacity: "0.8" },
+        blink: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.25" },
         },
+      },
+      animation: {
+        marquee: "marquee 48s linear infinite",
+        blink: "blink 2.4s ease-in-out infinite",
       },
     },
   },

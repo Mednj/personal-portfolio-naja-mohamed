@@ -1,42 +1,169 @@
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/jetbrains-mono";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  --paper: 237 235 229;
+  --ink: 17 17 16;
+  --muted: 104 102 96;
+  --line: 17 17 16;
+  --signal: 232 74 22;
   color-scheme: light;
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 :root.dark {
+  --paper: 12 12 11;
+  --ink: 237 235 229;
+  --muted: 146 143 135;
+  --line: 237 235 229;
+  --signal: 255 94 38;
   color-scheme: dark;
-}
-
-* {
-  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  background: #f8fafc;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(23, 184, 255, 0.28);
+  background: rgb(var(--signal));
+  color: rgb(var(--paper));
+}
+
+/* Film grain overlay */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root.dark .grain::after {
+  opacity: 0.09;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
+  .hairline {
+    @apply border-line/15;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.mask-line > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.is-loaded .mask-line > span {
+  transform: none;
+}
+
+/* Accordion */
+.accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion > div {
+  overflow: hidden;
+}
+
+.portrait {
+  filter: grayscale(1) contrast(1.08) brightness(0.98);
+  transition: filter 0.8s ease;
+}
+.portrait:hover {
+  filter: grayscale(0) contrast(1) brightness(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .reveal,
+  .mask-line > span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Contrast band: swaps paper and ink for the current theme */
+.band {
+  --paper: 17 17 16;
+  --ink: 237 235 229;
+  --muted: 150 147 140;
+  --line: 237 235 229;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+:root.dark .band {
+  --paper: 237 235 229;
+  --ink: 17 17 16;
+  --muted: 104 102 96;
+  --line: 17 17 16;
+  --signal: 232 74 22;
 }
