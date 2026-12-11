@@ -4,8 +4,8 @@ export const cvHref = "/Mohamed-NAJA-CV.pdf";
 export const email = "contact@mohamednaja.com";
 export const linkedin = "https://linkedin.com/in/mohamed-naja";
 export const github = "https://github.com/Mednj";
-// Web3Forms public access key for the contact form (safe to expose). Empty = form opens the visitor's mail app instead.
-export const contactFormKey = "";
+// Web3Forms public access key for the contact form (designed to be public). Empty = form opens the visitor's mail app instead.
+export const contactFormKey = "d6ba4a26-d1e7-484c-bd04-c8ef1866f211";
 export const phone = { label: "+33 7 45 50 11 92", href: "tel:+33745501192" };
 
 export const navItems = {
