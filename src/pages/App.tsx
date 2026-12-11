@@ -9,6 +9,13 @@ import jobOpportunities from "../assets/jobwatcher-opportunities.webp";
 import jobTelegram from "../assets/jobwatcher-telegram.webp";
 import portrait from "../assets/portrait.webp";
 import watcherScreenshot from "../assets/ps5-watcher.webp";
+import absaLogo from "../assets/logos/absa.svg";
+import ersteLogo from "../assets/logos/erste.svg";
+import fnbLogo from "../assets/logos/fnb.svg";
+import hpsDark from "../assets/logos/hps-dark.png";
+import hpsLight from "../assets/logos/hps-light.png";
+import hsbcLogo from "../assets/logos/hsbc.svg";
+import thalesLogo from "../assets/logos/thales.svg";
 import { ArrowLink } from "../components/ArrowLink";
 import { Clock } from "../components/Clock";
 import { Navbar } from "../components/Navbar";
@@ -34,6 +41,14 @@ import { useReveal } from "../lib/useReveal";
 
 type Content = (typeof portfolio)[Language];
 type Ui = Content["ui"];
+
+const clientLogos: Record<string, { src: string; alt: string; className: string }> = {
+  hsbc: { src: hsbcLogo, alt: "HSBC UK", className: "h-5 sm:h-7" },
+  thales: { src: thalesLogo, alt: "Thales", className: "h-3 sm:h-5" },
+  absa: { src: absaLogo, alt: "Absa", className: "h-7 sm:h-9" },
+  erste: { src: ersteLogo, alt: "Erste Group", className: "h-8 sm:h-10" },
+  fnb: { src: fnbLogo, alt: "FNB, FirstRand", className: "h-7 sm:h-9" },
+};
 
 const delay = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
 
@@ -227,7 +242,11 @@ function Experience({ content }: { content: Content }) {
         <SectionHeader index={intro.index} eyebrow={intro.eyebrow} title={intro.title} intro={intro.intro} />
 
         <div className="reveal mt-16 grid gap-6 border-y border-line/15 py-8 md:grid-cols-12 md:gap-8">
-          <p className="label md:col-span-3">{ui.employer}</p>
+          <div className="md:col-span-3">
+            <p className="label">{ui.employer}</p>
+            <img src={hpsDark} alt="HPS" className="mt-5 h-9 w-auto dark:hidden" width={646} height={168} />
+            <img src={hpsLight} alt="HPS" className="mt-5 hidden h-9 w-auto dark:block" width={646} height={168} />
+          </div>
           <div className="md:col-span-5">
             <p className="text-2xl font-medium tracking-tight">{intro.employer.company}</p>
             <p className="mt-1 font-serif text-xl italic text-signal">{intro.employer.role}</p>
@@ -249,10 +268,20 @@ function Experience({ content }: { content: Content }) {
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-4 py-7 text-left md:grid-cols-12 md:gap-8"
+                  className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-7 text-left md:grid-cols-12 md:gap-8"
                 >
                   <span className="font-mono text-xs text-muted md:col-span-1">02.{i + 1}</span>
-                  <span className="md:col-span-4">
+                  <span className="flex flex-col gap-4 md:col-span-4">
+                    <span className="flex flex-wrap gap-2">
+                      {item.logos.map((key) => {
+                        const logo = clientLogos[key];
+                        return (
+                          <span key={key} className="flex h-11 items-center rounded-md border border-black/5 bg-white px-3 shadow-sm sm:h-14 sm:px-4">
+                            <img src={logo.src} alt={logo.alt} className={`${logo.className} w-auto`} loading="lazy" />
+                          </span>
+                        );
+                      })}
+                    </span>
                     <span className="block text-[clamp(1.8rem,3.4vw,3rem)] font-medium leading-none tracking-tightest transition-colors duration-300 group-hover:text-signal">
                       {item.client}
                     </span>

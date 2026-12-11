@@ -107,6 +107,7 @@ export const portfolio = {
     experience: [
       {
         client: "HSBC UK",
+        logos: ["hsbc"],
         region: "United Kingdom",
         title: "Real-time transaction pipeline",
         period: "Banking monitoring and production stabilization",
@@ -119,6 +120,7 @@ export const portfolio = {
       },
       {
         client: "Thales / ABSA",
+        logos: ["thales", "absa"],
         region: "South Africa",
         title: "PowerCARD V4 migration",
         period: "Core banking modernization and certification",
@@ -131,6 +133,7 @@ export const portfolio = {
       },
       {
         client: "Erste Bank",
+        logos: ["erste"],
         region: "Hungary · Austria",
         title: "Event-driven PowerCARD integration",
         period: "CDC, Kafka, testing and production readiness",
@@ -143,6 +146,7 @@ export const portfolio = {
       },
       {
         client: "FirstRand Bank",
+        logos: ["fnb"],
         region: "South Africa",
         title: "FLEET fuel card system",
         period: "On-site production support and transaction control",
@@ -284,6 +288,7 @@ export const portfolio = {
     experience: [
       {
         client: "HSBC UK",
+        logos: ["hsbc"],
         region: "Royaume-Uni",
         title: "Pipeline de transactions temps réel",
         period: "Monitoring bancaire et stabilisation production",
@@ -296,6 +301,7 @@ export const portfolio = {
       },
       {
         client: "Thales / ABSA",
+        logos: ["thales", "absa"],
         region: "Afrique du Sud",
         title: "Migration PowerCARD V4",
         period: "Modernisation core banking et certification",
@@ -308,6 +314,7 @@ export const portfolio = {
       },
       {
         client: "Erste Bank",
+        logos: ["erste"],
         region: "Hongrie · Autriche",
         title: "Intégration PowerCARD événementielle",
         period: "CDC, Kafka, tests et préparation production",
@@ -320,6 +327,7 @@ export const portfolio = {
       },
       {
         client: "FirstRand Bank",
+        logos: ["fnb"],
         region: "Afrique du Sud",
         title: "Système FLEET de cartes carburant",
         period: "Support production sur site et contrôle transactionnel",
