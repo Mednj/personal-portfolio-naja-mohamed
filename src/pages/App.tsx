@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import incidentGuided from "../assets/incident-guided.webp";
 import incidentGuided1200 from "../assets/incident-guided-1200.webp";
 import incidentGuided800 from "../assets/incident-guided-800.webp";
@@ -40,6 +40,7 @@ import {
   awsLearning,
   certifications,
   cloudPractice,
+  contactFormKey,
   cvHref,
   dealWatcher,
   education,
@@ -759,14 +760,12 @@ function Contact({ content }: { content: Content }) {
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
             <p className="reveal max-w-xl text-xl leading-[1.6] text-ink/85">{contact.paragraph}</p>
-            <a
-              href={`mailto:${email}`}
-              className="reveal group mt-10 inline-flex items-center gap-4 border-b border-line/30 pb-2 text-[clamp(1.4rem,3vw,2.6rem)] font-medium tracking-tight transition-colors hover:border-signal hover:text-signal"
-            >
-              {email}
-              <ArrowUpRight className="h-[0.9em] w-[0.9em] transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
-            </a>
-            <div className="reveal mt-10 flex flex-wrap gap-3">
+            <ContactForm content={content} />
+            <div className="reveal mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <span className="label">{contact.form.orDirect}</span>
+              <a href={`mailto:${email}`} className="link-underline text-lg">
+                {email}
+              </a>
               <a
                 href={cvHref}
                 download
@@ -801,6 +800,86 @@ function Contact({ content }: { content: Content }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function ContactForm({ content }: { content: Content }) {
+  const f = content.contact.form;
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (data.get("botcheck")) return;
+    const name = String(data.get("name") ?? "");
+    const from = String(data.get("email") ?? "");
+    const message = String(data.get("message") ?? "");
+
+    if (!contactFormKey) {
+      const body = `${message}\n\n${name} · ${from}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Portfolio · ${name}`)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setState("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: contactFormKey,
+          subject: `Portfolio · ${name}`,
+          from_name: "mohamednaja.com",
+          name,
+          email: from,
+          message,
+        }),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      setState("sent");
+      form.reset();
+    } catch {
+      setState("error");
+    }
+  }
+
+  const field =
+    "mt-2 block w-full border-0 border-b border-line/30 bg-transparent px-0 py-2 text-lg text-ink placeholder:text-muted/70 focus:border-signal focus:outline-none focus:ring-0";
+
+  return (
+    <form onSubmit={onSubmit} className="reveal mt-12 max-w-xl">
+      <p className="label">{f.intro}</p>
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        <label className="block">
+          <span className="label">{f.name}</span>
+          <input name="name" required autoComplete="name" className={field} />
+        </label>
+        <label className="block">
+          <span className="label">{f.email}</span>
+          <input name="email" type="email" required autoComplete="email" className={field} />
+        </label>
+      </div>
+      <label className="mt-6 block">
+        <span className="label">{f.message}</span>
+        <textarea name="message" required rows={4} placeholder={f.messagePlaceholder} className={`${field} resize-y`} />
+      </label>
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <div className="mt-8 flex flex-wrap items-center gap-5">
+        <button
+          type="submit"
+          disabled={state === "sending"}
+          className="group inline-flex items-center gap-3 rounded-full border border-ink px-6 py-3 text-sm font-medium transition-colors hover:border-signal hover:bg-signal hover:text-paper disabled:opacity-60"
+        >
+          {state === "sending" ? f.sending : f.send}
+          <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </button>
+        <p role="status" aria-live="polite" className={`text-base ${state === "error" ? "text-signal" : "text-ink/80"}`}>
+          {state === "sent" ? f.sent : state === "error" ? f.error : ""}
+        </p>
+      </div>
+    </form>
   );
 }
 

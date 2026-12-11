@@ -2,7 +2,7 @@
 
 Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud and distributed systems: Java and Spring Boot services, Kafka pipelines and transaction systems for international banking and payments.
 
-**Live:** https://personal-portfolio-naja-mohamed.vercel.app
+**Live:** https://www.mohamednaja.com
 
 ![Portfolio preview](docs/preview.jpg)
 

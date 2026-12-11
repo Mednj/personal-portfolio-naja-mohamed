@@ -4,6 +4,8 @@ export const cvHref = "/Mohamed-NAJA-CV.pdf";
 export const email = "contact@mohamednaja.com";
 export const linkedin = "https://linkedin.com/in/mohamed-naja";
 export const github = "https://github.com/Mednj";
+// Web3Forms public access key for the contact form (safe to expose). Empty = form opens the visitor's mail app instead.
+export const contactFormKey = "";
 export const phone = { label: "+33 7 45 50 11 92", href: "tel:+33745501192" };
 
 export const navItems = {
@@ -206,6 +208,18 @@ export const portfolio = {
       paragraph:
         "Java services, Kafka integrations, cloud-native delivery or production reliability. If it moves money or data and has to be right, I'd like to hear about it.",
       emailButton: "Write to me",
+      form: {
+        intro: "Send a message",
+        name: "Name",
+        email: "Email",
+        message: "Message",
+        messagePlaceholder: "A role, a project or a question.",
+        send: "Send message",
+        sending: "Sending…",
+        sent: "Thanks, your message is on its way. I'll reply by email.",
+        error: "Something went wrong. Please email me directly.",
+        orDirect: "Or write directly",
+      },
       labels: { email: "Email", linkedin: "LinkedIn", github: "GitHub", phone: "Phone", location: "Location" },
     },
     footer: "Software Engineer · Cloud & Distributed Systems",
@@ -387,6 +401,18 @@ export const portfolio = {
       paragraph:
         "Services Java, intégrations Kafka, livraison cloud-native ou fiabilité en production. Si cela fait circuler de l’argent ou des données et que ça doit être juste, j’aimerais en entendre parler.",
       emailButton: "M’écrire",
+      form: {
+        intro: "Envoyer un message",
+        name: "Nom",
+        email: "Email",
+        message: "Message",
+        messagePlaceholder: "Un poste, un projet ou une question.",
+        send: "Envoyer",
+        sending: "Envoi…",
+        sent: "Merci, votre message est bien parti. Je vous réponds par email.",
+        error: "Une erreur est survenue. Écrivez-moi directement par email.",
+        orDirect: "Ou écrivez directement",
+      },
       labels: { email: "Email", linkedin: "LinkedIn", github: "GitHub", phone: "Téléphone", location: "Localisation" },
     },
     footer: "Ingénieur Logiciel · Cloud & Systèmes Distribués",
