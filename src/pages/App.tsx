@@ -28,6 +28,9 @@ import hpsDark from "../assets/logos/hps-dark.webp";
 import hpsLight from "../assets/logos/hps-light.webp";
 import hsbcLogo from "../assets/logos/hsbc.svg";
 import thalesLogo from "../assets/logos/thales.svg";
+import cpgeLogo from "../assets/schools/cpge.webp";
+import emsiLogo from "../assets/schools/emsi.webp";
+import polytechLogo from "../assets/schools/polytech-lyon.webp";
 import { ArrowLink } from "../components/ArrowLink";
 import { Clock } from "../components/Clock";
 import { Navbar } from "../components/Navbar";
@@ -60,6 +63,12 @@ const clientLogos: Record<string, { src: string; alt: string; className: string;
   absa: { src: absaLogo, alt: "Absa", className: "h-7 sm:h-9", w: 400, h: 400 },
   erste: { src: ersteLogo, alt: "Erste Group", className: "h-8 sm:h-10", w: 268, h: 134 },
   fnb: { src: fnbLogo, alt: "FNB, FirstRand", className: "h-7 sm:h-9", w: 33, h: 33 },
+};
+
+const schoolLogos: Record<string, { src: string; alt: string; w: number; h: number; tile: string; img: string }> = {
+  polytech: { src: polytechLogo, alt: "Polytech Lyon", w: 341, h: 106, tile: "px-3 sm:px-4", img: "h-7 w-auto sm:h-8" },
+  emsi: { src: emsiLogo, alt: "EMSI", w: 208, h: 204, tile: "w-12 justify-center sm:w-14", img: "h-9 w-auto sm:h-10" },
+  cpge: { src: cpgeLogo, alt: "CPGE", w: 225, h: 225, tile: "w-12 sm:w-14", img: "h-full w-full object-cover" },
 };
 
 const delay = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
@@ -663,10 +672,13 @@ function Education({ content, language }: { content: Content; language: Language
 
         <ol className="mt-16">
           {education[language].map((item, i) => (
-            <li key={item.title} className="reveal grid gap-2 border-t hairline py-7 md:grid-cols-12 md:items-baseline md:gap-8" style={delay(i * 60)}>
+            <li key={item.title} className="reveal grid gap-2 border-t hairline py-7 md:grid-cols-12 md:items-center md:gap-8" style={delay(i * 60)}>
               <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted md:col-span-3">{item.period}</span>
               <span className="text-[clamp(1.5rem,2.8vw,2.5rem)] font-medium leading-tight tracking-tightest md:col-span-6">{item.title}</span>
-              <span className="text-muted md:col-span-3 md:text-right">{item.school}</span>
+              <span className="flex items-center gap-3 text-muted md:col-span-3 md:justify-end">
+                <span>{item.school}</span>
+                <SchoolLogo id={item.logo} />
+              </span>
             </li>
           ))}
         </ol>
@@ -708,6 +720,16 @@ function Education({ content, language }: { content: Content; language: Language
         </div>
       </div>
     </section>
+  );
+}
+
+function SchoolLogo({ id }: { id: string }) {
+  const logo = schoolLogos[id];
+  if (!logo) return null;
+  return (
+    <span className={`flex h-12 shrink-0 items-center overflow-hidden rounded-md border border-black/5 bg-white shadow-sm sm:h-14 ${logo.tile}`}>
+      <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} loading="lazy" className={logo.img} />
+    </span>
   );
 }
 

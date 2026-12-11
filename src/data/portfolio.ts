@@ -81,7 +81,7 @@ export const portfolio = {
         "At HPS, the company behind the PowerCARD payment platform, I worked on critical payment systems for international banks: Java and Spring Boot services, Kafka pipelines, API integrations and production incident analysis.",
       paragraphs: [
         "I care about the parts of a system that only show up when things go wrong: traceability, contracts between services, safe migrations and the ability to explain exactly what happened to a transaction.",
-        "I am completing an M2 MIAGE at Université Claude Bernard Lyon 1, and I run my own self-hosted projects end to end, from deployment to monitoring and recovery. I use AI tools in my daily work, always with code review, tests and validation.",
+        "I am completing an M2 MIAGE at Polytech Lyon, and I run my own self-hosted projects end to end, from deployment to monitoring and recovery. I use AI tools in my daily work, always with code review, tests and validation.",
       ],
       facts: [
         ["Focus", "Cloud & distributed software systems"],
@@ -262,7 +262,7 @@ export const portfolio = {
         "Chez HPS, éditeur de la plateforme de paiement PowerCARD, j’ai travaillé sur des systèmes de paiement critiques pour des banques internationales : services Java et Spring Boot, pipelines Kafka, intégrations API et analyse d’incidents de production.",
       paragraphs: [
         "Je m’intéresse aux parties d’un système qui n’apparaissent que lorsque quelque chose casse : traçabilité, contrats entre services, migrations sûres et capacité à expliquer précisément ce qui est arrivé à une transaction.",
-        "Je termine un M2 MIAGE à l’Université Claude Bernard Lyon 1 et j’exploite mes propres projets auto-hébergés de bout en bout, du déploiement au monitoring et à la restauration. J’utilise des outils d’IA au quotidien, toujours avec revue de code, tests et validation.",
+        "Je termine un M2 MIAGE à Polytech Lyon et j’exploite mes propres projets auto-hébergés de bout en bout, du déploiement au monitoring et à la restauration. J’utilise des outils d’IA au quotidien, toujours avec revue de code, tests et validation.",
       ],
       facts: [
         ["Spécialité", "Logiciel cloud et systèmes distribués"],
@@ -433,34 +433,40 @@ export const education = {
   en: [
     {
       title: "M2 MIAGE",
-      school: "Université Claude Bernard Lyon 1",
+      school: "Polytech Lyon",
+      logo: "polytech",
       period: "2026–2027",
     },
     {
       title: "Engineering Degree in Computer Science and Networks",
       school: "EMSI",
+      logo: "emsi",
       period: "2020–2024",
     },
     {
       title: "CPGE Maths Physique",
       school: "Classe prépa Marrakech",
+      logo: "cpge",
       period: "2017–2020",
     },
   ],
   fr: [
     {
       title: "M2 MIAGE",
-      school: "Université Claude Bernard Lyon 1",
+      school: "Polytech Lyon",
+      logo: "polytech",
       period: "2026–2027",
     },
     {
       title: "Diplôme d'ingénieur en informatique et réseaux",
       school: "EMSI",
+      logo: "emsi",
       period: "2020–2024",
     },
     {
       title: "CPGE Maths Physique",
       school: "Classe prépa Marrakech",
+      logo: "cpge",
       period: "2017–2020",
     },
   ],
