@@ -319,6 +319,11 @@ function Experience({ content }: { content: Content }) {
                   </span>
                   <span className="col-span-3 col-start-2 row-start-2 text-base text-ink/80 md:col-span-4 md:col-start-auto md:row-start-auto">
                     {item.title}
+                    {item.metrics.length > 0 && (
+                      <span className="mt-2 block font-mono text-xs uppercase leading-6 tracking-[0.08em] text-signal">
+                        {item.metrics.slice(0, 2).map(([v, l]) => `${v} ${l}`).join(" · ")}
+                      </span>
+                    )}
                   </span>
                   <span className="hidden font-mono text-xs uppercase tracking-[0.1em] text-muted md:col-span-2 md:block">
                     {item.region}
@@ -336,7 +341,19 @@ function Experience({ content }: { content: Content }) {
                 <div className="accordion" data-open={isOpen}>
                   <div>
                     <div className="grid gap-8 pb-10 md:grid-cols-12 md:gap-8">
-                      <p className="font-serif text-xl italic text-ink/80 md:col-span-4 md:col-start-2">{item.period}</p>
+                      <div className="md:col-span-4 md:col-start-2">
+                        <p className="font-serif text-xl italic text-ink/80">{item.period}</p>
+                        {item.metrics.length > 0 && (
+                          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
+                            {item.metrics.map(([value, label]) => (
+                              <div key={label}>
+                                <p className="text-[clamp(2rem,3.2vw,2.75rem)] font-medium leading-none tracking-tightest">{value}</p>
+                                <p className="mt-2 text-sm text-muted">{label}</p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                       <div className="md:col-span-6">
                         <ul className="space-y-4">
                           {item.bullets.map((bullet, b) => (

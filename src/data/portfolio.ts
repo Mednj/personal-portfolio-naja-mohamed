@@ -109,6 +109,7 @@ export const portfolio = {
     experience: [
       {
         client: "HSBC UK",
+        metrics: [["3,000", "transactions per second"], ["5,000", "concurrent users"]] as [string, string][],
         logos: ["hsbc"],
         region: "United Kingdom",
         title: "Real-time transaction pipeline",
@@ -122,6 +123,7 @@ export const portfolio = {
       },
       {
         client: "Thales / ABSA",
+        metrics: [["2M", "accounts"], ["9", "services migrated"], ["2", "APIs"], ["29", "transaction types"]] as [string, string][],
         logos: ["thales", "absa"],
         region: "South Africa",
         title: "PowerCARD V4 migration",
@@ -135,6 +137,7 @@ export const portfolio = {
       },
       {
         client: "Erste Bank",
+        metrics: [] as [string, string][],
         logos: ["erste"],
         region: "Hungary · Austria",
         title: "Event-driven PowerCARD integration",
@@ -148,6 +151,7 @@ export const portfolio = {
       },
       {
         client: "FirstRand Bank",
+        metrics: [] as [string, string][],
         logos: ["fnb"],
         region: "South Africa",
         title: "FLEET fuel card system",
@@ -302,6 +306,7 @@ export const portfolio = {
     experience: [
       {
         client: "HSBC UK",
+        metrics: [["3 000", "transactions par seconde"], ["5 000", "utilisateurs simultanés"]] as [string, string][],
         logos: ["hsbc"],
         region: "Royaume-Uni",
         title: "Pipeline de transactions temps réel",
@@ -315,6 +320,7 @@ export const portfolio = {
       },
       {
         client: "Thales / ABSA",
+        metrics: [["2 M", "comptes"], ["9", "services migrés"], ["2", "API"], ["29", "types de transactions"]] as [string, string][],
         logos: ["thales", "absa"],
         region: "Afrique du Sud",
         title: "Migration PowerCARD V4",
@@ -328,6 +334,7 @@ export const portfolio = {
       },
       {
         client: "Erste Bank",
+        metrics: [] as [string, string][],
         logos: ["erste"],
         region: "Hongrie · Autriche",
         title: "Intégration PowerCARD événementielle",
@@ -341,6 +348,7 @@ export const portfolio = {
       },
       {
         client: "FirstRand Bank",
+        metrics: [] as [string, string][],
         logos: ["fnb"],
         region: "Afrique du Sud",
         title: "Système FLEET de cartes carburant",
