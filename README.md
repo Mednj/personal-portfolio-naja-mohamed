@@ -1,16 +1,86 @@
-# personal-portfolio
+# Mohamed NAJA — Portfolio
 
-Personal portfolio website for Mohamed NAJA, built with React, TypeScript, Vite, and Tailwind CSS.
+Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud and distributed systems: Java and Spring Boot services, Kafka pipelines and transaction systems for international banking and payments.
 
-## Run locally
+**Live:** https://personal-portfolio-naja-mohamed.vercel.app
 
-```powershell
+![Portfolio preview](docs/preview.jpg)
+
+## Highlights
+
+- Editorial, type-led design: paper and ink palette with a single orange accent, numbered sections, big section titles
+- French and English versions, light and dark themes (both remembered in `localStorage`)
+- Experience shown as an expandable index of client programmes, with official client and employer logos
+- Case studies for three personal projects, with real screenshots: AI Incident & Log Investigation Platform, JobWatcher and PS5 Deals Watcher
+- Live Lyon clock, stack ticker and scroll reveals, all disabled for visitors who prefer reduced motion
+- Self-hosted fonts and WebP images, link-preview card (Open Graph and Twitter tags) and a downloadable CV
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | React 19, TypeScript |
+| Build | Vite 7 |
+| Styling | Tailwind CSS 3, CSS variables for theming |
+| Fonts | Inter Tight, Instrument Serif, JetBrains Mono (via Fontsource) |
+| Icons | lucide-react |
+| Hosting | Vercel (deploys on every push to `main`) |
+
+## Getting started
+
+Requires Node.js 20 or later.
+
+```bash
 npm install
-npm run dev
+npm run dev       # http://127.0.0.1:5173
 ```
 
-## Build
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Type-check with `tsc`, then build to `dist/` |
+| `npm run preview` | Serve the production build locally |
 
-```powershell
-npm run build
+## Project structure
+
 ```
+├── index.html               # Meta tags, link-preview card, favicon
+├── public/
+│   ├── Mohamed-NAJA-CV.pdf  # CV served at /Mohamed-NAJA-CV.pdf
+│   ├── og-image.jpg         # 1200×630 link-preview image
+│   └── favicon.svg
+├── src/
+│   ├── data/portfolio.ts    # All site copy, in French and English
+│   ├── pages/App.tsx        # Page sections: hero, profile, experience, projects, expertise, education, contact
+│   ├── components/          # Navbar, section header, links, clock, rich text
+│   ├── lib/useReveal.ts     # Scroll-reveal hook
+│   ├── styles.css           # Theme variables, fonts and global styles
+│   └── assets/              # Portrait, project screenshots, logos
+└── tailwind.config.js       # Colour tokens, font families, animations
+```
+
+## Editing content
+
+Almost everything you'd want to change lives in **`src/data/portfolio.ts`**:
+
+- Text is defined twice, under `en` and `fr`. Keep both in sync.
+- Wrap a word in asterisks to set it in the orange italic accent, for example `"Software engineering grounded in *production*."`
+- Experience entries list their logos by key (`hsbc`, `thales`, `absa`, `erste`, `fnb`). Logo files live in `src/assets/logos/` and are mapped in `App.tsx`.
+- Contact details, the CV path and social links are exported at the top of the file.
+
+To update the CV, replace `public/Mohamed-NAJA-CV.pdf` and keep the same file name.
+
+To change colours, edit the CSS variables in `src/styles.css` (`--paper`, `--ink`, `--muted`, `--signal`). Each theme has its own set.
+
+## Deployment
+
+The site deploys to Vercel automatically:
+
+- each push to `main` goes to production
+- pull requests get a preview URL
+
+There are no environment variables to configure.
+
+## Credits
+
+Client and employer logos are trademarks of their respective owners and are shown only to identify past work.
