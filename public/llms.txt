@@ -1,6 +1,6 @@
 # Mohamed NAJA
 
-> Software Engineer based in Lyon, France. Java, Spring Boot, Kafka and cloud-native delivery, with production experience on international banking and payment systems (HSBC UK, Thales/ABSA, Erste, FirstRand) through HPS.
+> Software Engineer based in Lyon, France. Java, Spring Boot, Kafka and cloud-native delivery, with production experience on international banking and payment systems (HSBC UK, Thales/ABSA, Erste, FirstRand) delivered at HPS, 2024–2026.
 
 - [Portfolio](https://personal-portfolio-naja-mohamed.vercel.app/): experience, projects, skills, education (FR/EN)
 - [CV (PDF, French)](https://personal-portfolio-naja-mohamed.vercel.app/Mohamed-NAJA-CV.pdf)
