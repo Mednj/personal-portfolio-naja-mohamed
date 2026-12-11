@@ -37,11 +37,11 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
       }`}
     >
       <nav className="shell flex h-16 items-center justify-between gap-6">
-        <a href="#home" className="group flex items-center gap-3" aria-label="Mohamed NAJA, home">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-ink pb-0.5 font-serif text-xl italic leading-none text-paper transition-colors group-hover:bg-signal">
+        <a href="#home" className="group flex items-center gap-3">
+          <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-ink pb-0.5 font-serif text-xl italic leading-none text-paper transition-colors group-hover:bg-signal">
             n
           </span>
-          <span className="hidden text-sm font-medium tracking-tight sm:inline">Mohamed Naja</span>
+          <span className="text-sm font-medium tracking-tight max-sm:sr-only">Mohamed Naja</span>
         </a>
 
         <ol className="hidden items-center gap-7 lg:flex">

@@ -1,19 +1,31 @@
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import incidentGuided from "../assets/incident-guided.webp";
+import incidentGuided1200 from "../assets/incident-guided-1200.webp";
+import incidentGuided800 from "../assets/incident-guided-800.webp";
 import incidentIncidents from "../assets/incident-incidents.webp";
+import incidentIncidents1200 from "../assets/incident-incidents-1200.webp";
+import incidentIncidents800 from "../assets/incident-incidents-800.webp";
 import incidentOverview from "../assets/incident-overview.webp";
+import incidentOverview1200 from "../assets/incident-overview-1200.webp";
+import incidentOverview800 from "../assets/incident-overview-800.webp";
 import incidentPipeline from "../assets/incident-pipeline.webp";
+import incidentPipeline1200 from "../assets/incident-pipeline-1200.webp";
+import incidentPipeline800 from "../assets/incident-pipeline-800.webp";
 import jobDashboard from "../assets/jobwatcher-dashboard.webp";
+import jobDashboard900 from "../assets/jobwatcher-dashboard-900.webp";
 import jobOpportunities from "../assets/jobwatcher-opportunities.webp";
+import jobOpportunities900 from "../assets/jobwatcher-opportunities-900.webp";
 import jobTelegram from "../assets/jobwatcher-telegram.webp";
-import portrait from "../assets/portrait.webp";
+import portrait240 from "../assets/portrait-240.webp";
+import portrait480 from "../assets/portrait-480.webp";
 import watcherScreenshot from "../assets/ps5-watcher.webp";
+import watcherScreenshot900 from "../assets/ps5-watcher-900.webp";
 import absaLogo from "../assets/logos/absa.svg";
 import ersteLogo from "../assets/logos/erste.svg";
 import fnbLogo from "../assets/logos/fnb.svg";
-import hpsDark from "../assets/logos/hps-dark.png";
-import hpsLight from "../assets/logos/hps-light.png";
+import hpsDark from "../assets/logos/hps-dark.webp";
+import hpsLight from "../assets/logos/hps-light.webp";
 import hsbcLogo from "../assets/logos/hsbc.svg";
 import thalesLogo from "../assets/logos/thales.svg";
 import { ArrowLink } from "../components/ArrowLink";
@@ -42,12 +54,12 @@ import { useReveal } from "../lib/useReveal";
 type Content = (typeof portfolio)[Language];
 type Ui = Content["ui"];
 
-const clientLogos: Record<string, { src: string; alt: string; className: string }> = {
-  hsbc: { src: hsbcLogo, alt: "HSBC UK", className: "h-5 sm:h-7" },
-  thales: { src: thalesLogo, alt: "Thales", className: "h-3 sm:h-5" },
-  absa: { src: absaLogo, alt: "Absa", className: "h-7 sm:h-9" },
-  erste: { src: ersteLogo, alt: "Erste Group", className: "h-8 sm:h-10" },
-  fnb: { src: fnbLogo, alt: "FNB, FirstRand", className: "h-7 sm:h-9" },
+const clientLogos: Record<string, { src: string; alt: string; className: string; w: number; h: number }> = {
+  hsbc: { src: hsbcLogo, alt: "HSBC UK", className: "h-5 sm:h-7", w: 392, h: 85 },
+  thales: { src: thalesLogo, alt: "Thales", className: "h-3 sm:h-5", w: 484, h: 57 },
+  absa: { src: absaLogo, alt: "Absa", className: "h-7 sm:h-9", w: 400, h: 400 },
+  erste: { src: ersteLogo, alt: "Erste Group", className: "h-8 sm:h-10", w: 268, h: 134 },
+  fnb: { src: fnbLogo, alt: "FNB, FirstRand", className: "h-7 sm:h-9", w: 33, h: 33 },
 };
 
 const delay = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
@@ -135,7 +147,16 @@ function Hero({ content }: { content: Content }) {
             <span style={delay(220)}>
               <span className="flex items-end justify-end gap-[2vw]">
               <span className="relative mb-[0.08em] hidden aspect-[4/5] w-[clamp(7rem,13vw,13rem)] overflow-hidden rounded-[0.4rem] md:block">
-                <img src={portrait} alt="" className="portrait h-full w-full object-cover object-[50%_20%]" width={910} height={910} />
+                <img
+                  src={portrait480}
+                  srcSet={`${portrait240} 240w, ${portrait480} 480w`}
+                  sizes="13vw"
+                  alt=""
+                  className="portrait h-full w-full object-cover object-[50%_20%]"
+                  width={480}
+                  height={480}
+                  fetchPriority="high"
+                />
               </span>
               <span>
                 Naja<span className="text-signal">.</span>
@@ -148,11 +169,11 @@ function Hero({ content }: { content: Content }) {
         <div className="mt-auto grid gap-10 pb-8 pt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="flex items-start gap-5 lg:col-span-6">
             <img
-              src={portrait}
+              src={portrait240}
               alt="Mohamed NAJA"
               className="portrait aspect-[4/5] w-24 shrink-0 rounded-[0.3rem] object-cover object-[50%_20%] md:hidden"
-              width={910}
-              height={910}
+              width={240}
+              height={240}
             />
             <p className="reveal max-w-xl text-[clamp(1.35rem,2.2vw,2rem)] leading-[1.2] tracking-tight" style={delay(400)}>
               <Rich text={hero.statement} accent />
@@ -244,8 +265,8 @@ function Experience({ content }: { content: Content }) {
         <div className="reveal mt-16 grid gap-6 border-y border-line/15 py-8 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-3">
             <p className="label">{ui.employer}</p>
-            <img src={hpsDark} alt="HPS" className="mt-5 h-9 w-auto dark:hidden" width={646} height={168} />
-            <img src={hpsLight} alt="HPS" className="mt-5 hidden h-9 w-auto dark:block" width={646} height={168} />
+            <img src={hpsDark} alt="HPS" className="mt-5 h-9 w-auto dark:hidden" width={320} height={83} />
+            <img src={hpsLight} alt="HPS" className="mt-5 hidden h-9 w-auto dark:block" width={320} height={83} />
           </div>
           <div className="md:col-span-5">
             <p className="text-2xl font-medium tracking-tight">{intro.employer.company}</p>
@@ -277,7 +298,7 @@ function Experience({ content }: { content: Content }) {
                         const logo = clientLogos[key];
                         return (
                           <span key={key} className="flex h-11 items-center rounded-md border border-black/5 bg-white px-3 shadow-sm sm:h-14 sm:px-4">
-                            <img src={logo.src} alt={logo.alt} className={`${logo.className} w-auto`} loading="lazy" />
+                            <img src={logo.src} alt={logo.alt} className={`${logo.className} w-auto`} width={logo.w} height={logo.h} loading="lazy" />
                           </span>
                         );
                       })}
@@ -339,16 +360,16 @@ function Projects({ content, language }: { content: Content; language: Language 
   const watcher = dealWatcher[language];
   const [jobView, setJobView] = useState(0);
   const jobScreens = [
-    { src: jobDashboard, label: language === "fr" ? "Tableau de bord" : "Dashboard" },
-    { src: jobOpportunities, label: language === "fr" ? "Opportunités" : "Opportunities" },
-    { src: jobTelegram, label: "Telegram" },
+    { src: jobDashboard900, full: jobDashboard, label: language === "fr" ? "Tableau de bord" : "Dashboard" },
+    { src: jobOpportunities900, full: jobOpportunities, label: language === "fr" ? "Opportunités" : "Opportunities" },
+    { src: jobTelegram, full: jobTelegram, label: "Telegram" },
   ];
   const [incidentView, setIncidentView] = useState(0);
   const incidentScreens = [
-    { src: incidentIncidents, label: language === "fr" ? "Incidents" : "Incidents" },
-    { src: incidentOverview, label: language === "fr" ? "Vue d’ensemble" : "Overview" },
-    { src: incidentGuided, label: language === "fr" ? "Démo guidée" : "Guided demo" },
-    { src: incidentPipeline, label: language === "fr" ? "Pipeline Kafka" : "Kafka pipeline" },
+    { full: incidentIncidents, m: incidentIncidents1200, s: incidentIncidents800, label: "Incidents" },
+    { full: incidentOverview, m: incidentOverview1200, s: incidentOverview800, label: language === "fr" ? "Vue d’ensemble" : "Overview" },
+    { full: incidentGuided, m: incidentGuided1200, s: incidentGuided800, label: language === "fr" ? "Démo guidée" : "Guided demo" },
+    { full: incidentPipeline, m: incidentPipeline1200, s: incidentPipeline800, label: language === "fr" ? "Pipeline Kafka" : "Kafka pipeline" },
   ];
 
   return (
@@ -386,9 +407,12 @@ function Projects({ content, language }: { content: Content; language: Language 
             </div>
             <div className="lg:col-span-7">
               <Frame caption={ui.incidentCaption}>
-                <a href={incidentScreens[incidentView].src} target="_blank" rel="noreferrer" className="block">
+                <a href={incidentScreens[incidentView].full} target="_blank" rel="noreferrer" className="block">
                   <img
-                    src={incidentScreens[incidentView].src}
+                    src={incidentScreens[incidentView].m}
+                    srcSet={`${incidentScreens[incidentView].s} 800w, ${incidentScreens[incidentView].m} 1200w, ${incidentScreens[incidentView].full} 2000w`}
+                    sizes="(min-width: 1024px) 55vw, 92vw"
+                    loading="lazy"
                     alt={`${p.projectTitle}: ${incidentScreens[incidentView].label}`}
                     className="aspect-[16/10] w-full object-cover object-top"
                     width={2000}
@@ -407,7 +431,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                       incidentView === i ? "border-ink" : "hairline hover:border-signal"
                     }`}
                   >
-                    <img src={screen.src} alt="" className="aspect-[16/10] w-full object-cover object-left-top" loading="lazy" />
+                    <img src={screen.s} alt="" className="aspect-[16/10] w-full object-cover object-left-top" width={800} height={500} loading="lazy" />
                     <span className="block border-t hairline px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
                       {screen.label}
                     </span>
@@ -433,11 +457,13 @@ function Projects({ content, language }: { content: Content; language: Language 
                     <span className="h-2 w-2 rounded-full bg-signal" />
                   </span>
                 </div>
-                <a href={jobScreens[jobView].src} target="_blank" rel="noreferrer" className="block">
+                <a href={jobScreens[jobView].full} target="_blank" rel="noreferrer" className="block">
                   <img
                     src={jobScreens[jobView].src}
                     alt={`JobWatcher: ${jobScreens[jobView].label}`}
                     className={`aspect-[4/3] w-full ${jobView === 0 ? "object-cover object-top" : "object-contain"}`}
+                    width={900}
+                    height={675}
                     loading="lazy"
                   />
                 </a>
@@ -509,9 +535,11 @@ function Projects({ content, language }: { content: Content; language: Language 
               <Frame caption={ui.watcherCaption}>
                 <a href={watcherScreenshot} target="_blank" rel="noreferrer">
                   <img
-                    src={watcherScreenshot}
+                    src={watcherScreenshot900}
                     alt={language === "fr" ? "Capture réelle du tableau de bord PS5 Deals Watcher" : "Actual PS5 Deals Watcher dashboard screenshot"}
                     className="max-h-[560px] w-full object-cover object-top"
+                    width={900}
+                    height={1127}
                     loading="lazy"
                   />
                 </a>

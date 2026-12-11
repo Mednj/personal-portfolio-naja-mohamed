@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://personal-portfolio-naja-mohamed.vercel.app/sitemap.xml
