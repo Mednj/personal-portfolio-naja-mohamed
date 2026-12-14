@@ -13,10 +13,15 @@ import incidentPipeline from "../assets/incident-pipeline.webp";
 import incidentPipeline1200 from "../assets/incident-pipeline-1200.webp";
 import incidentPipeline800 from "../assets/incident-pipeline-800.webp";
 import jobDashboard from "../assets/jobwatcher-dashboard.webp";
-import jobDashboard900 from "../assets/jobwatcher-dashboard-900.webp";
-import jobOpportunities from "../assets/jobwatcher-opportunities.webp";
-import jobOpportunities900 from "../assets/jobwatcher-opportunities-900.webp";
+import jobDashboard1000 from "../assets/jobwatcher-dashboard-1000.webp";
+import jobLight from "../assets/jobwatcher-light.webp";
+import jobLight1000 from "../assets/jobwatcher-light-1000.webp";
+import jobSources from "../assets/jobwatcher-sources.webp";
+import jobSources1000 from "../assets/jobwatcher-sources-1000.webp";
+import jobMobile from "../assets/jobwatcher-mobile.webp";
 import jobTelegram from "../assets/jobwatcher-telegram.webp";
+import jobTelegramActions from "../assets/jobwatcher-telegram-actions.webp";
+import jobCicd from "../assets/jobwatcher-cicd.webp";
 import jobArchitecture from "../assets/jobwatcher-architecture.webp";
 import jobArchitecture1200 from "../assets/jobwatcher-architecture-1200.webp";
 import portrait240 from "../assets/portrait-240.webp";
@@ -389,10 +394,11 @@ function Projects({ content, language }: { content: Content; language: Language 
   const watcher = dealWatcher[language];
   const [jobView, setJobView] = useState(0);
   const jobScreens = [
-    { src: jobDashboard900, full: jobDashboard, label: language === "fr" ? "Tableau de bord" : "Dashboard" },
-    { src: jobOpportunities900, full: jobOpportunities, label: language === "fr" ? "Opportunités" : "Opportunities" },
-    { src: jobTelegram, full: jobTelegram, label: "Telegram" },
+    { src: jobDashboard1000, full: jobDashboard, w: 1800, label: language === "fr" ? "Radar des offres" : "Opportunity radar" },
+    { src: jobLight1000, full: jobLight, w: 1400, label: language === "fr" ? "Mode clair" : "Light mode" },
+    { src: jobSources1000, full: jobSources, w: 1400, label: language === "fr" ? "Performance des sources" : "Source performance" },
   ];
+  const jobPhones = [jobMobile, jobTelegram, jobTelegramActions];
   const [incidentView, setIncidentView] = useState(0);
   const incidentScreens = [
     { full: incidentIncidents, m: incidentIncidents1200, s: incidentIncidents800, label: "Incidents" },
@@ -489,10 +495,12 @@ function Projects({ content, language }: { content: Content; language: Language 
                 <a href={jobScreens[jobView].full} target="_blank" rel="noreferrer" className="block">
                   <img
                     src={jobScreens[jobView].src}
+                    srcSet={`${jobScreens[jobView].src} 1000w, ${jobScreens[jobView].full} ${jobScreens[jobView].w}w`}
+                    sizes="(min-width: 1024px) 55vw, 92vw"
                     alt={`JobWatcher: ${jobScreens[jobView].label}`}
-                    className={`aspect-[4/3] w-full ${jobView === 0 ? "object-cover object-top" : "object-contain"}`}
-                    width={900}
-                    height={675}
+                    className="aspect-[8/5] w-full object-cover object-left-top"
+                    width={1000}
+                    height={625}
                     loading="lazy"
                   />
                 </a>
@@ -513,7 +521,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                 ))}
               </div>
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                {language === "fr" ? "Captures réelles · 2 décembre 2026" : "Actual screenshots · 2 December 2026"}
+                {jobs.screensNote}
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -537,7 +545,32 @@ function Projects({ content, language }: { content: Content; language: Language 
               </dl>
             </div>
           </div>
-          <div className="mt-14">
+          {/* Dashboard ↔ Telegram */}
+          <div className="mt-20 grid gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <p className="label">{jobs.telegram.kicker}</p>
+              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-tightest">{jobs.telegram.title}</p>
+              <p className="mt-5 text-[17px] leading-[1.65] text-muted">{jobs.telegram.intro}</p>
+              <StepList steps={jobs.telegram.steps} />
+            </div>
+            <div className="lg:col-span-7">
+              <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
+                {jobPhones.map((src, i) => (
+                  <figure key={src} className="reveal w-[62%] shrink-0 snap-start sm:w-auto" style={delay(i * 80)}>
+                    <a href={src} target="_blank" rel="noreferrer" className="block rounded-[1.7rem] border border-white/10 bg-[#0b0f13] p-1.5 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)]">
+                      <img src={src} alt={`JobWatcher: ${jobs.telegram.phones[i]}`} className="aspect-[6/13] w-full rounded-[1.3rem] object-cover object-top" width={600} height={1300} loading="lazy" />
+                    </a>
+                    <figcaption className="mt-3 font-mono text-[11px] uppercase leading-5 tracking-[0.08em] text-muted">
+                      <span className="text-signal">{String(i + 1).padStart(2, "0")}</span> {jobs.telegram.phones[i]}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{jobs.telegram.phoneNote}</p>
+            </div>
+          </div>
+
+          <div className="mt-20 border-t hairline pt-10">
             <p className="label">{jobs.architectureTitle}</p>
             <div className="mt-5">
               <Frame caption={jobs.architectureCaption}>
@@ -552,6 +585,27 @@ function Projects({ content, language }: { content: Content; language: Language 
                     width={2080}
                     height={1090}
                   />
+                </a>
+              </Frame>
+            </div>
+          </div>
+          {/* Deployment & testing */}
+          <div className="mt-20 grid gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <p className="label">{jobs.deploy.kicker}</p>
+              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-tightest">{jobs.deploy.title}</p>
+              <p className="mt-5 text-[17px] leading-[1.65] text-muted">{jobs.deploy.intro}</p>
+              <StepList steps={jobs.deploy.steps} />
+              <div className="mt-8">
+                <ArrowLink href="https://github.com/Mednj/job-watcher/blob/main/docs/CI_CD.md" external>
+                  {jobs.deploy.docsLabel}
+                </ArrowLink>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <Frame caption={jobs.deploy.caption}>
+                <a href={jobCicd} target="_blank" rel="noreferrer" className="block">
+                  <img src={jobCicd} alt={jobs.deploy.title} className="w-full" width={1344} height={1038} loading="lazy" />
                 </a>
               </Frame>
             </div>
@@ -638,6 +692,22 @@ function Frame({ caption, children }: { caption: string; children: React.ReactNo
       <div className="overflow-hidden rounded-[0.4rem] border hairline bg-white">{children}</div>
       <figcaption className="mt-3 font-mono text-[11px] uppercase leading-5 tracking-[0.08em] text-muted">{caption}</figcaption>
     </figure>
+  );
+}
+
+function StepList({ steps }: { steps: { title: string; text: string }[] }) {
+  return (
+    <ol className="mt-8">
+      {steps.map((step, i) => (
+        <li key={step.title} className="reveal grid grid-cols-[2.5rem_1fr] border-t hairline py-4" style={delay(i * 60)}>
+          <span className="font-mono text-xs leading-6 text-signal">{String(i + 1).padStart(2, "0")}</span>
+          <span>
+            <span className="block font-medium">{step.title}</span>
+            <span className="mt-1 block text-[15px] leading-[1.6] text-muted">{step.text}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
