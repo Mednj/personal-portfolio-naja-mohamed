@@ -17,6 +17,8 @@ import jobDashboard900 from "../assets/jobwatcher-dashboard-900.webp";
 import jobOpportunities from "../assets/jobwatcher-opportunities.webp";
 import jobOpportunities900 from "../assets/jobwatcher-opportunities-900.webp";
 import jobTelegram from "../assets/jobwatcher-telegram.webp";
+import jobArchitecture from "../assets/jobwatcher-architecture.webp";
+import jobArchitecture1200 from "../assets/jobwatcher-architecture-1200.webp";
 import portrait240 from "../assets/portrait-240.webp";
 import portrait480 from "../assets/portrait-480.webp";
 import watcherScreenshot from "../assets/ps5-watcher.webp";
@@ -516,14 +518,42 @@ function Projects({ content, language }: { content: Content; language: Language 
             </div>
             <div className="lg:col-span-5">
               <p className="reveal text-xl leading-[1.6]">{jobs.description}</p>
-              <div className="reveal mt-8" style={delay(80)}>
+              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
+                <ArrowLink href="https://job-watcher.yndevs.com/" variant="solid" external>
+                  {jobs.liveLabel}
+                </ArrowLink>
                 <ArrowLink href="https://github.com/Mednj/job-watcher" external>
                   {jobs.repoLabel}
                 </ArrowLink>
+                <ArrowLink href="https://github.com/Mednj/mcp-integration-for-job-application" external>
+                  {jobs.mcpLabel}
+                </ArrowLink>
               </div>
               <dl className="mt-10 space-y-5 border-t hairline pt-6">
-                <MetaRow label={ui.stack} value={["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Telegram"].join(" · ")} />
+                <MetaRow
+                  label={ui.stack}
+                  value={["Python", "FastAPI", "SQLite", "MCP", "OAuth 2.1", "Claude", "Docker Compose", "Cloudflare", "GitHub Actions", "Telegram"].join(" · ")}
+                />
               </dl>
+            </div>
+          </div>
+          <div className="mt-14">
+            <p className="label">{jobs.architectureTitle}</p>
+            <div className="mt-5">
+              <Frame caption={jobs.architectureCaption}>
+                <a href={jobArchitecture} target="_blank" rel="noreferrer" className="block">
+                  <img
+                    src={jobArchitecture1200}
+                    srcSet={`${jobArchitecture1200} 1200w, ${jobArchitecture} 2080w`}
+                    sizes="92vw"
+                    loading="lazy"
+                    alt={jobs.architectureTitle}
+                    className="w-full"
+                    width={2080}
+                    height={1090}
+                  />
+                </a>
+              </Frame>
             </div>
           </div>
           <Notes title={ui.engineering} items={jobs.highlights} note={jobs.note} />
