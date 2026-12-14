@@ -1,33 +1,18 @@
-import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
-import { type FormEvent, useEffect, useState } from "react";
-import incidentGuided from "../assets/incident-guided.webp";
+import { ArrowRight, ArrowUpRight, Menu, Moon, Plus, Sun, X } from "lucide-react";
+import { type FormEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import incidentGuided1200 from "../assets/incident-guided-1200.webp";
-import incidentGuided800 from "../assets/incident-guided-800.webp";
-import incidentIncidents from "../assets/incident-incidents.webp";
 import incidentIncidents1200 from "../assets/incident-incidents-1200.webp";
-import incidentIncidents800 from "../assets/incident-incidents-800.webp";
-import incidentOverview from "../assets/incident-overview.webp";
 import incidentOverview1200 from "../assets/incident-overview-1200.webp";
-import incidentOverview800 from "../assets/incident-overview-800.webp";
-import incidentPipeline from "../assets/incident-pipeline.webp";
 import incidentPipeline1200 from "../assets/incident-pipeline-1200.webp";
-import incidentPipeline800 from "../assets/incident-pipeline-800.webp";
-import jobDashboard from "../assets/jobwatcher-dashboard.webp";
-import jobDashboard1000 from "../assets/jobwatcher-dashboard-1000.webp";
-import jobLight from "../assets/jobwatcher-light.webp";
-import jobLight1000 from "../assets/jobwatcher-light-1000.webp";
-import jobSources from "../assets/jobwatcher-sources.webp";
-import jobSources1000 from "../assets/jobwatcher-sources-1000.webp";
-import jobMobile from "../assets/jobwatcher-mobile.webp";
-import jobTelegram from "../assets/jobwatcher-telegram.webp";
-import jobTelegramActions from "../assets/jobwatcher-telegram-actions.webp";
-import jobCicd from "../assets/jobwatcher-cicd.webp";
 import jobArchitecture from "../assets/jobwatcher-architecture.webp";
 import jobArchitecture1200 from "../assets/jobwatcher-architecture-1200.webp";
-import portrait240 from "../assets/portrait-240.webp";
-import portrait480 from "../assets/portrait-480.webp";
-import watcherScreenshot from "../assets/ps5-watcher.webp";
-import watcherScreenshot900 from "../assets/ps5-watcher-900.webp";
+import jobCicd from "../assets/jobwatcher-cicd.webp";
+import jobDashboard1000 from "../assets/jobwatcher-dashboard-1000.webp";
+import jobLight1000 from "../assets/jobwatcher-light-1000.webp";
+import jobMobile from "../assets/jobwatcher-mobile.webp";
+import jobSources1000 from "../assets/jobwatcher-sources-1000.webp";
+import jobTelegram from "../assets/jobwatcher-telegram.webp";
+import jobTelegramActions from "../assets/jobwatcher-telegram-actions.webp";
 import absaLogo from "../assets/logos/absa.svg";
 import ersteLogo from "../assets/logos/erste.svg";
 import fnbLogo from "../assets/logos/fnb.svg";
@@ -35,14 +20,11 @@ import hpsDark from "../assets/logos/hps-dark.webp";
 import hpsLight from "../assets/logos/hps-light.webp";
 import hsbcLogo from "../assets/logos/hsbc.svg";
 import thalesLogo from "../assets/logos/thales.svg";
+import portrait240 from "../assets/portrait-240.webp";
+import watcherScreenshot900 from "../assets/ps5-watcher-900.webp";
 import cpgeLogo from "../assets/schools/cpge.webp";
 import emsiLogo from "../assets/schools/emsi.webp";
 import polytechLogo from "../assets/schools/polytech-lyon.webp";
-import { ArrowLink } from "../components/ArrowLink";
-import { Clock } from "../components/Clock";
-import { Navbar } from "../components/Navbar";
-import { Rich } from "../components/Rich";
-import { SectionHeader } from "../components/SectionHeader";
 import {
   awsLearning,
   certifications,
@@ -60,857 +42,367 @@ import {
   portfolio,
   skills,
 } from "../data/portfolio";
-import { useReveal } from "../lib/useReveal";
 
 type Content = (typeof portfolio)[Language];
-type Ui = Content["ui"];
+type CaseId = "jobwatcher" | "incident" | "ps5";
 
-const clientLogos: Record<string, { src: string; alt: string; className: string; w: number; h: number }> = {
-  hsbc: { src: hsbcLogo, alt: "HSBC UK", className: "h-5 sm:h-7", w: 392, h: 85 },
-  thales: { src: thalesLogo, alt: "Thales", className: "h-3 sm:h-5", w: 484, h: 57 },
-  absa: { src: absaLogo, alt: "Absa", className: "h-7 sm:h-9", w: 400, h: 400 },
-  erste: { src: ersteLogo, alt: "Erste Group", className: "h-8 sm:h-10", w: 268, h: 134 },
-  fnb: { src: fnbLogo, alt: "FNB, FirstRand", className: "h-7 sm:h-9", w: 33, h: 33 },
+/** Copy uses *word* to mark emphasis; this design renders it as plain text. */
+const plain = (s: string) => s.replace(/\*/g, "");
+
+const logos: Record<string, string> = { hsbc: hsbcLogo, thales: thalesLogo, absa: absaLogo, erste: ersteLogo, fnb: fnbLogo };
+const schoolLogos: Record<string, string> = { polytech: polytechLogo, emsi: emsiLogo, cpge: cpgeLogo };
+
+const t = {
+  en: {
+    nav: [["#work", "Case studies"], ["#experience", "Experience"], ["#expertise", "Expertise"], ["#education", "Education"], ["#contact", "Contact"]],
+    status: "Software Engineer · Lyon, France",
+    h1: ["Backend systems where every event ", "arrives", "."],
+    cta: "Read the case studies",
+    cv: "Download CV",
+    mapTitle: "Systems I have worked on. Select a node.",
+    banking: "Banking programmes",
+    personal: "Personal systems",
+    nodes: {
+      bank: ["Bank platforms", "4 programmes"], kafka: ["Kafka · Avro", "event streams"], spring: ["Spring Boot", "Java 17 services"],
+      cdc: ["Oracle · CDC", "change events"], k8s: ["Kubernetes", "Helm delivery"],
+      claude: ["Claude", "OAuth 2.1"], mcp: ["MCP server", "5 read-only tools"], jw: ["Job Watcher", "FastAPI · Docker"],
+      logs: ["Production logs", "any service"], inc: ["Incident platform", "Kafka · Spring"], ai: ["AI diagnosis", "grouped incidents"],
+    },
+    profile: "Profile",
+    work: "Case studies",
+    workIntro: "Personal systems I designed, built and operate end to end. Open one to read the full write-up.",
+    open: "Read the case study",
+    featured: "Featured",
+    expIntro: "Click a programme to see the scope, the numbers and the stack.",
+    clientAssignment: "Client assignment",
+    expertise: "Expertise",
+    practice: "Where I use it",
+    education: "Education",
+    certs: "Certifications",
+    verify: "Verify",
+    contactSub: "Send a message",
+    close: "Close",
+    caseNav: "Case studies",
+    screens: "Interface",
+    highlights: "Engineering notes",
+    stack: "Stack",
+    architecture: "Architecture",
+    flow: "How it works",
+    theme: "Toggle dark mode",
+    menu: "Menu",
+    top: "Back to top",
+    rights: "All rights reserved.",
+  },
+  fr: {
+    nav: [["#work", "Projets"], ["#experience", "Expérience"], ["#expertise", "Expertise"], ["#education", "Formation"], ["#contact", "Contact"]],
+    status: "Ingénieur Logiciel · Lyon, France",
+    h1: ["Des systèmes backend où chaque événement ", "arrive", "."],
+    cta: "Lire les études de cas",
+    cv: "Télécharger le CV",
+    mapTitle: "Les systèmes sur lesquels j’ai travaillé. Choisissez un nœud.",
+    banking: "Programmes bancaires",
+    personal: "Systèmes personnels",
+    nodes: {
+      bank: ["Plateformes bancaires", "4 programmes"], kafka: ["Kafka · Avro", "flux d’événements"], spring: ["Spring Boot", "services Java 17"],
+      cdc: ["Oracle · CDC", "événements"], k8s: ["Kubernetes", "livraison Helm"],
+      claude: ["Claude", "OAuth 2.1"], mcp: ["Serveur MCP", "5 outils lecture"], jw: ["Job Watcher", "FastAPI · Docker"],
+      logs: ["Logs de production", "tout service"], inc: ["Plateforme incidents", "Kafka · Spring"], ai: ["Diagnostic IA", "incidents groupés"],
+    },
+    profile: "Profil",
+    work: "Études de cas",
+    workIntro: "Des systèmes personnels que j’ai conçus, développés et que j’exploite de bout en bout. Ouvrez-en un pour lire le détail.",
+    open: "Lire l’étude de cas",
+    featured: "À la une",
+    expIntro: "Cliquez sur un programme pour voir le périmètre, les chiffres et la stack.",
+    clientAssignment: "Mission client",
+    expertise: "Expertise",
+    practice: "Mise en pratique",
+    education: "Formation",
+    certs: "Certifications",
+    verify: "Vérifier",
+    contactSub: "Envoyer un message",
+    close: "Fermer",
+    caseNav: "Études de cas",
+    screens: "Interface",
+    highlights: "Notes d’ingénierie",
+    stack: "Stack",
+    architecture: "Architecture",
+    flow: "Fonctionnement",
+    theme: "Basculer le mode sombre",
+    menu: "Menu",
+    top: "Haut de page",
+    rights: "Tous droits réservés.",
+  },
 };
-
-const schoolLogos: Record<string, { src: string; alt: string; w: number; h: number; tile: string; img: string }> = {
-  polytech: { src: polytechLogo, alt: "Polytech Lyon", w: 341, h: 106, tile: "px-3 sm:px-4", img: "h-7 w-auto sm:h-8" },
-  emsi: { src: emsiLogo, alt: "EMSI", w: 208, h: 204, tile: "w-12 justify-center sm:w-14", img: "h-9 w-auto sm:h-10" },
-  cpge: { src: cpgeLogo, alt: "CPGE", w: 225, h: 225, tile: "w-12 sm:w-14", img: "h-full w-full object-cover" },
-};
-
-const delay = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
-
-const ticker = [
-  "Java 17",
-  "Spring Boot",
-  "Kafka",
-  "Avro",
-  "Schema Registry",
-  "Kubernetes",
-  "Helm",
-  "gRPC",
-  "PostgreSQL",
-  "Oracle",
-  "Docker",
-  "Python",
-  "FastAPI",
-  "PowerCARD",
-  "Visa",
-  "Mastercard",
-];
+type T = (typeof t)["en"];
 
 function App() {
-  const [language, setLanguage] = useState<Language>(() => {
+  const [lang, setLang] = useState<Language>(() => {
     const saved = localStorage.getItem("language");
     return saved === "en" || saved === "fr" ? saved : "fr";
   });
-  const [loaded, setLoaded] = useState(false);
-  const content = portfolio[language];
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+  const [caseId, setCaseId] = useState<CaseId | null>(() => fromHash());
+  const c = portfolio[lang];
+  const tx = t[lang];
 
   useEffect(() => {
-    document.documentElement.lang = language;
-    document.title = content.metaTitle;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", content.metaDescription);
-    localStorage.setItem("language", language);
-  }, [content.metaDescription, content.metaTitle, language]);
+    document.documentElement.lang = lang;
+    document.title = c.metaTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", c.metaDescription);
+    localStorage.setItem("language", lang);
+  }, [c, lang]);
 
   useEffect(() => {
-    const id = window.requestAnimationFrame(() => setLoaded(true));
-    return () => window.cancelAnimationFrame(id);
+    document.documentElement.classList.toggle("dark", dark);
+    localStorage.setItem("theme", dark ? "dark" : "light");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0b0d12" : "#ffffff");
+  }, [dark]);
+
+  useEffect(() => {
+    const onHash = () => setCaseId(fromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  useReveal(language);
+  const openCase = useCallback((id: CaseId) => {
+    history.pushState(null, "", `#case-${id}`);
+    setCaseId(id);
+  }, []);
+  const closeCase = useCallback(() => {
+    history.pushState(null, "", "#work");
+    setCaseId(null);
+    document.getElementById("work")?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+  }, []);
 
   return (
-    <div className={`grain min-h-screen ${loaded ? "is-loaded" : ""}`}>
-      <Navbar language={language} onLanguageChange={setLanguage} />
-      <main id="home">
-        <Hero content={content} />
-        <About content={content} />
-        <Experience content={content} />
-        <Projects content={content} language={language} />
-        <Skills content={content} language={language} />
-        <Education content={content} language={language} />
-        <Contact content={content} />
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header tx={tx} lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
+      <main id="main">
+        <Hero c={c} tx={tx} openCase={openCase} />
+        <Profile c={c} tx={tx} />
+        <Work tx={tx} lang={lang} c={c} openCase={openCase} />
+        <Experience c={c} tx={tx} />
+        <Expertise c={c} tx={tx} lang={lang} />
+        <Education c={c} tx={tx} lang={lang} />
+        <Contact c={c} tx={tx} />
       </main>
-      <Footer content={content} />
-    </div>
+      <footer className="foot">
+        <div className="w">
+          <span>© {new Date().getFullYear()} Mohamed NAJA. {tx.rights}</span>
+          <span>{c.footer}</span>
+          <a href="#main">↑ {tx.top}</a>
+        </div>
+      </footer>
+      {caseId ? <CaseView id={caseId} lang={lang} c={c} tx={tx} onClose={closeCase} onSwitch={openCase} /> : null}
+    </>
   );
 }
 
-/* ------------------------------------------------------------------ Hero */
+function fromHash(): CaseId | null {
+  const h = window.location.hash.replace("#case-", "");
+  return h === "jobwatcher" || h === "incident" || h === "ps5" ? h : null;
+}
 
-function Hero({ content }: { content: Content }) {
-  const { hero, ui } = content;
+/* ------------------------------------------------------------------ Header */
+
+function Header({ tx, lang, setLang, dark, setDark }: { tx: T; lang: Language; setLang: (l: Language) => void; dark: boolean; setDark: (d: boolean) => void }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section className="relative flex flex-col pt-24 md:min-h-[100svh]">
-      <div className="shell flex flex-1 flex-col">
-        <div className="grid grid-cols-2 gap-4 border-b hairline pb-4 md:grid-cols-4">
-          <p className="label">{hero.role}</p>
-          <p className="label hidden md:block">{hero.focus}</p>
-          <p className="label hidden md:block">45.76° N, 4.88° E</p>
-          <p className="label flex items-center justify-end gap-2">
-            <span className="h-1.5 w-1.5 animate-blink rounded-full bg-signal" />
-            {hero.status}
-          </p>
-        </div>
-
-        <h1 className="mt-[4vh] select-none font-medium leading-[0.82] tracking-tightest" aria-label="Mohamed Naja">
-          <span className="mask-line text-[clamp(4.2rem,17.5vw,17rem)]">
-            <span style={delay(100)}>Mohamed</span>
-          </span>
-          <span className="mask-line text-[clamp(4.2rem,17.5vw,17rem)]">
-            <span style={delay(220)}>
-              <span className="flex items-end justify-end gap-[2vw]">
-              <span className="relative mb-[0.08em] hidden aspect-[4/5] w-[clamp(7rem,13vw,13rem)] overflow-hidden rounded-[0.4rem] md:block">
-                <img
-                  src={portrait480}
-                  srcSet={`${portrait240} 240w, ${portrait480} 480w`}
-                  sizes="13vw"
-                  alt=""
-                  className="portrait h-full w-full object-cover object-[50%_20%]"
-                  width={480}
-                  height={480}
-                  fetchPriority="high"
-                />
-              </span>
-              <span>
-                Naja<span className="text-signal">.</span>
-              </span>
-              </span>
-            </span>
-          </span>
-        </h1>
-
-        <div className="mt-auto grid gap-10 pb-8 pt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="flex items-start gap-5 lg:col-span-6">
-            <img
-              src={portrait240}
-              alt="Mohamed NAJA"
-              className="portrait aspect-[4/5] w-24 shrink-0 rounded-[0.3rem] object-cover object-[50%_20%] md:hidden"
-              width={240}
-              height={240}
-            />
-            <p className="reveal max-w-xl text-[clamp(1.35rem,2.2vw,2rem)] leading-[1.2] tracking-tight" style={delay(400)}>
-              <Rich text={hero.statement} accent />
-            </p>
-          </div>
-          <dl className="grid grid-cols-3 gap-4 lg:col-span-5 lg:col-start-8">
-            {hero.stats.map(([value, label], i) => (
-              <div key={label} className="reveal border-t hairline pt-3" style={delay(480 + i * 80)}>
-                <dt className="sr-only">{label}</dt>
-                <dd className="text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-none tracking-tightest tabular-nums">{value}</dd>
-                <dd className="mt-2 text-sm leading-snug text-muted">{label}</dd>
-              </div>
+    <header className="hdr">
+      <div className="w">
+        <a className="brand" href="#main" aria-label="Mohamed Naja">
+          <i aria-hidden="true" />
+          Mohamed Naja
+        </a>
+        <nav className="nav" aria-label="Main">
+          {tx.nav.map(([href, label]) => (
+            <a key={href} href={href} className={active === href ? "on" : ""}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="tools">
+          <div className="seg" role="group" aria-label="Language">
+            {(["fr", "en"] as const).map((l) => (
+              <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
+                {l.toUpperCase()}
+              </button>
             ))}
-          </dl>
-        </div>
-      </div>
-
-      <div className="border-y hairline">
-        <div className="shell flex items-center gap-6 py-3">
-          <a href="#about" className="label hidden shrink-0 items-center gap-2 text-ink sm:flex">
-            <ArrowDown size={12} /> {ui.scroll}
+          </div>
+          <button type="button" className="icon-btn" aria-label={tx.theme} onClick={() => setDark(!dark)}>
+            {dark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <a className="btn sm cv" href={cvHref} target="_blank" rel="noreferrer">
+            {tx.cv}
           </a>
-          <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
-            <div className="flex w-max animate-marquee gap-8 font-mono text-xs uppercase tracking-[0.1em] text-muted">
-              {[...ticker, ...ticker].map((item, i) => (
-                <span key={i} className="flex items-center gap-8 whitespace-nowrap">
-                  <span>
-                    <span className="text-signal">TX-{String((i % ticker.length) + 1).padStart(4, "0")}</span> {item}{" "}
-                    <span className="text-ink">✓</span>
-                  </span>
-                  <span aria-hidden>/</span>
-                </span>
-              ))}
-            </div>
-          </div>
-          <span className="label hidden shrink-0 md:inline">
-            {ui.localTime} <Clock />
-          </span>
+          <button type="button" className="icon-btn menu-btn" aria-label={tx.menu} aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </div>
-    </section>
-  );
-}
-
-/* ----------------------------------------------------------------- About */
-
-function About({ content }: { content: Content }) {
-  const { about } = content;
-  return (
-    <section id="about" className="scroll-mt-16 py-24 sm:py-36">
-      <div className="shell">
-        <SectionHeader index={about.index} eyebrow={about.eyebrow} title={about.title} />
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <dl className="order-2 grid grid-cols-2 gap-x-6 gap-y-8 self-start lg:order-1 lg:col-span-3 lg:grid-cols-1">
-            {about.facts.map(([label, value], i) => (
-              <div key={label} className="reveal" style={delay(i * 60)}>
-                <dt className="label">{label}</dt>
-                <dd className="mt-2 text-base leading-snug">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="order-1 lg:order-2 lg:col-span-8 lg:col-start-5">
-            <p className="reveal max-w-[40ch] text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.4]">{about.lead}</p>
-            <div className="mt-10 grid gap-8 text-[17px] leading-[1.75] text-muted md:grid-cols-2">
-              {about.paragraphs.map((paragraph, i) => (
-                <p key={paragraph} className="reveal" style={delay(100 + i * 80)}>
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------ Experience */
-
-function Experience({ content }: { content: Content }) {
-  const { experienceIntro: intro, experience, ui } = content;
-  const [open, setOpen] = useState<number | null>(0);
-
-  return (
-    <section id="experience" className="scroll-mt-16 band py-24 sm:py-36">
-      <div className="shell">
-        <SectionHeader index={intro.index} eyebrow={intro.eyebrow} title={intro.title} intro={intro.intro} />
-
-        <div className="reveal mt-16 grid gap-6 border-y border-line/15 py-8 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-3">
-            <p className="label">{ui.employer}</p>
-            <img src={hpsDark} alt="HPS" className="mt-5 h-9 w-auto dark:hidden" width={320} height={83} />
-            <img src={hpsLight} alt="HPS" className="mt-5 hidden h-9 w-auto dark:block" width={320} height={83} />
-          </div>
-          <div className="md:col-span-5">
-            <p className="text-2xl font-medium tracking-tight">{intro.employer.company}</p>
-            <p className="mt-1 font-serif text-xl italic text-signal">{intro.employer.role}</p>
-          </div>
-          <div className="text-base leading-[1.65] text-muted md:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-ink">
-              {intro.employer.period} · {intro.employer.place}
-            </p>
-            <p className="mt-3">{intro.employer.note}</p>
-          </div>
-        </div>
-
-        <ol className="mt-4">
-          {experience.map((item, i) => {
-            const isOpen = open === i;
-            return (
-              <li key={item.client} className="reveal border-b border-line/15" style={delay(i * 70)}>
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-7 text-left md:grid-cols-12 md:gap-8"
-                >
-                  <span className="font-mono text-xs text-muted md:col-span-1">02.{i + 1}</span>
-                  <span className="flex flex-col gap-4 md:col-span-4">
-                    <span className="flex flex-wrap gap-2">
-                      {item.logos.map((key) => {
-                        const logo = clientLogos[key];
-                        return (
-                          <span key={key} className="flex h-11 items-center rounded-md border border-black/5 bg-white px-3 shadow-sm sm:h-14 sm:px-4">
-                            <img src={logo.src} alt={logo.alt} className={`${logo.className} w-auto`} width={logo.w} height={logo.h} loading="lazy" />
-                          </span>
-                        );
-                      })}
-                    </span>
-                    <span className="block text-[clamp(1.8rem,3.4vw,3rem)] font-medium leading-none tracking-tightest transition-colors duration-300 group-hover:text-signal">
-                      {item.client}
-                    </span>
-                  </span>
-                  <span className="col-span-3 col-start-2 row-start-2 text-base text-ink/80 md:col-span-4 md:col-start-auto md:row-start-auto">
-                    {item.title}
-                    {item.metrics.length > 0 && (
-                      <span className="mt-2 block font-mono text-xs uppercase leading-6 tracking-[0.08em] text-signal">
-                        {item.metrics.slice(0, 2).map(([v, l]) => `${v} ${l}`).join(" · ")}
-                      </span>
-                    )}
-                  </span>
-                  <span className="hidden font-mono text-xs uppercase tracking-[0.1em] text-muted md:col-span-2 md:block">
-                    {item.region}
-                  </span>
-                  <span className="col-start-3 row-start-1 flex justify-end md:col-span-1 md:col-start-auto md:row-start-auto">
-                    <span
-                      className={`grid h-9 w-9 place-items-center rounded-full border transition-all duration-500 ${
-                        isOpen ? "rotate-45 border-signal bg-signal text-paper" : "border-line/25 group-hover:border-signal"
-                      }`}
-                    >
-                      <Plus size={16} />
-                    </span>
-                  </span>
-                </button>
-                <div className="accordion" data-open={isOpen}>
-                  <div>
-                    <div className="grid gap-8 pb-10 md:grid-cols-12 md:gap-8">
-                      <div className="md:col-span-4 md:col-start-2">
-                        <p className="font-serif text-xl italic text-ink/80">{item.period}</p>
-                        {item.metrics.length > 0 && (
-                          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
-                            {item.metrics.map(([value, label]) => (
-                              <div key={label}>
-                                <p className="text-[clamp(2rem,3.2vw,2.75rem)] font-medium leading-none tracking-tightest">{value}</p>
-                                <p className="mt-2 text-sm text-muted">{label}</p>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                      <div className="md:col-span-6">
-                        <ul className="space-y-4">
-                          {item.bullets.map((bullet, b) => (
-                            <li key={bullet} className="grid grid-cols-[2rem_1fr] text-[17px] leading-[1.7] text-ink/85">
-                              <span className="font-mono text-xs leading-7 text-signal">{String(b + 1).padStart(2, "0")}</span>
-                              <span>{bullet}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <p className="mt-6 font-mono text-[11px] uppercase leading-6 tracking-[0.1em] text-muted">
-                          {item.tags.join(" · ")}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* -------------------------------------------------------------- Projects */
-
-function Projects({ content, language }: { content: Content; language: Language }) {
-  const { projects: p, ui } = content;
-  const jobs = jobWatcher[language];
-  const watcher = dealWatcher[language];
-  const [jobView, setJobView] = useState(0);
-  const jobScreens = [
-    { src: jobDashboard1000, full: jobDashboard, w: 1800, label: language === "fr" ? "Radar des offres" : "Opportunity radar" },
-    { src: jobLight1000, full: jobLight, w: 1400, label: language === "fr" ? "Mode clair" : "Light mode" },
-    { src: jobSources1000, full: jobSources, w: 1400, label: language === "fr" ? "Performance des sources" : "Source performance" },
-  ];
-  const jobPhones = [jobMobile, jobTelegram, jobTelegramActions];
-  const [incidentView, setIncidentView] = useState(0);
-  const incidentScreens = [
-    { full: incidentIncidents, m: incidentIncidents1200, s: incidentIncidents800, label: "Incidents" },
-    { full: incidentOverview, m: incidentOverview1200, s: incidentOverview800, label: language === "fr" ? "Vue d’ensemble" : "Overview" },
-    { full: incidentGuided, m: incidentGuided1200, s: incidentGuided800, label: language === "fr" ? "Démo guidée" : "Guided demo" },
-    { full: incidentPipeline, m: incidentPipeline1200, s: incidentPipeline800, label: language === "fr" ? "Pipeline Kafka" : "Kafka pipeline" },
-  ];
-
-  return (
-    <section id="projects" className="scroll-mt-16 py-24 sm:py-36">
-      <div className="shell">
-        <SectionHeader index={p.index} eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
-
-        {/* Case 01 — Incident platform */}
-        <article className="mt-20">
-          <CaseHeader n="03.1" kicker={p.kicker} title={p.projectTitle} />
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-[1.6]">{p.description}</p>
-              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
-                <ArrowLink href={p.liveDemoUrl} variant="solid" external>
-                  {p.liveDemoLabel}
-                </ArrowLink>
-                <ArrowLink href={p.repoUrl} external>
-                  {p.repoLabel}
-                </ArrowLink>
-              </div>
-              <dl className="mt-12 grid grid-cols-3 gap-4">
-                {p.metrics.map(([value, label], i) => (
-                  <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 70)}>
-                    <dt className="sr-only">{label}</dt>
-                    <dd className="text-5xl font-medium leading-none tracking-tightest">{value}</dd>
-                    <dd className="mt-2 text-sm leading-snug text-muted">{label}</dd>
-                  </div>
-                ))}
-              </dl>
-              <dl className="mt-10 space-y-5 border-t hairline pt-6">
-                <MetaRow label={ui.status} value={p.status} />
-                <MetaRow label={ui.stack} value={p.stack.join(" · ")} />
-              </dl>
-            </div>
-            <div className="lg:col-span-7">
-              <Frame caption={ui.incidentCaption}>
-                <a href={incidentScreens[incidentView].full} target="_blank" rel="noreferrer" className="block">
-                  <img
-                    src={incidentScreens[incidentView].m}
-                    srcSet={`${incidentScreens[incidentView].s} 800w, ${incidentScreens[incidentView].m} 1200w, ${incidentScreens[incidentView].full} 2000w`}
-                    sizes="(min-width: 1024px) 55vw, 92vw"
-                    loading="lazy"
-                    alt={`${p.projectTitle}: ${incidentScreens[incidentView].label}`}
-                    className="aspect-[16/10] w-full object-cover object-top"
-                    width={2000}
-                    height={1250}
-                  />
-                </a>
-              </Frame>
-              <div className="mt-3 grid grid-cols-4 gap-2" role="group" aria-label={p.projectTitle}>
-                {incidentScreens.map((screen, i) => (
-                  <button
-                    key={screen.label}
-                    type="button"
-                    onClick={() => setIncidentView(i)}
-                    aria-pressed={incidentView === i}
-                    className={`overflow-hidden rounded-[0.35rem] border text-left transition-colors ${
-                      incidentView === i ? "border-ink" : "hairline hover:border-signal"
-                    }`}
-                  >
-                    <img src={screen.s} alt="" className="aspect-[16/10] w-full object-cover object-left-top" width={800} height={500} loading="lazy" />
-                    <span className="block border-t hairline px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                      {screen.label}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <Notes title={ui.engineering} items={p.highlights} note={p.note} />
-        </article>
-
-        {/* Case 02 — JobWatcher */}
-        <article className="mt-32">
-          <CaseHeader n="03.2" kicker={jobs.eyebrow} title="JobWatcher" />
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
-              <figure className="reveal overflow-hidden rounded-[0.4rem] border hairline bg-[#10171c]">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/60">
-                  <span>JobWatcher / {jobScreens[jobView].label}</span>
-                  <span className="flex gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-white/20" />
-                    <span className="h-2 w-2 rounded-full bg-white/20" />
-                    <span className="h-2 w-2 rounded-full bg-signal" />
-                  </span>
-                </div>
-                <a href={jobScreens[jobView].full} target="_blank" rel="noreferrer" className="block">
-                  <img
-                    src={jobScreens[jobView].src}
-                    srcSet={`${jobScreens[jobView].src} 1000w, ${jobScreens[jobView].full} ${jobScreens[jobView].w}w`}
-                    sizes="(min-width: 1024px) 55vw, 92vw"
-                    alt={`JobWatcher: ${jobScreens[jobView].label}`}
-                    className="aspect-[8/5] w-full object-cover object-left-top"
-                    width={1000}
-                    height={625}
-                    loading="lazy"
-                  />
-                </a>
-              </figure>
-              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="JobWatcher screenshots">
-                {jobScreens.map((screen, i) => (
-                  <button
-                    key={screen.label}
-                    type="button"
-                    onClick={() => setJobView(i)}
-                    aria-pressed={jobView === i}
-                    className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
-                      jobView === i ? "border-ink bg-ink text-paper" : "hairline text-muted hover:border-signal hover:text-ink"
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, "0")} {screen.label}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                {jobs.screensNote}
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-[1.6]">{jobs.description}</p>
-              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
-                <ArrowLink href="https://job-watcher.yndevs.com/" variant="solid" external>
-                  {jobs.liveLabel}
-                </ArrowLink>
-                <ArrowLink href="https://github.com/Mednj/job-watcher" external>
-                  {jobs.repoLabel}
-                </ArrowLink>
-                <ArrowLink href="https://github.com/Mednj/mcp-integration-for-job-application" external>
-                  {jobs.mcpLabel}
-                </ArrowLink>
-              </div>
-              <dl className="mt-10 space-y-5 border-t hairline pt-6">
-                <MetaRow
-                  label={ui.stack}
-                  value={["Python", "FastAPI", "SQLite", "MCP", "OAuth 2.1", "Claude", "Docker Compose", "Cloudflare", "GitHub Actions", "Telegram"].join(" · ")}
-                />
-              </dl>
-            </div>
-          </div>
-          {/* Dashboard ↔ Telegram */}
-          <div className="mt-20 grid gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="label">{jobs.telegram.kicker}</p>
-              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-tightest">{jobs.telegram.title}</p>
-              <p className="mt-5 text-[17px] leading-[1.65] text-muted">{jobs.telegram.intro}</p>
-              <StepList steps={jobs.telegram.steps} />
-            </div>
-            <div className="lg:col-span-7">
-              <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
-                {jobPhones.map((src, i) => (
-                  <figure key={src} className="reveal w-[62%] shrink-0 snap-start sm:w-auto" style={delay(i * 80)}>
-                    <a href={src} target="_blank" rel="noreferrer" className="block rounded-[1.7rem] border border-white/10 bg-[#0b0f13] p-1.5 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)]">
-                      <img src={src} alt={`JobWatcher: ${jobs.telegram.phones[i]}`} className="aspect-[6/13] w-full rounded-[1.3rem] object-cover object-top" width={600} height={1300} loading="lazy" />
-                    </a>
-                    <figcaption className="mt-3 font-mono text-[11px] uppercase leading-5 tracking-[0.08em] text-muted">
-                      <span className="text-signal">{String(i + 1).padStart(2, "0")}</span> {jobs.telegram.phones[i]}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{jobs.telegram.phoneNote}</p>
-            </div>
-          </div>
-
-          <div className="mt-20 border-t hairline pt-10">
-            <p className="label">{jobs.architectureTitle}</p>
-            <div className="mt-5">
-              <Frame caption={jobs.architectureCaption}>
-                <a href={jobArchitecture} target="_blank" rel="noreferrer" className="block">
-                  <img
-                    src={jobArchitecture1200}
-                    srcSet={`${jobArchitecture1200} 1200w, ${jobArchitecture} 2080w`}
-                    sizes="92vw"
-                    loading="lazy"
-                    alt={jobs.architectureTitle}
-                    className="w-full"
-                    width={2080}
-                    height={1090}
-                  />
-                </a>
-              </Frame>
-            </div>
-          </div>
-          {/* Deployment & testing */}
-          <div className="mt-20 grid gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="label">{jobs.deploy.kicker}</p>
-              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-tightest">{jobs.deploy.title}</p>
-              <p className="mt-5 text-[17px] leading-[1.65] text-muted">{jobs.deploy.intro}</p>
-              <StepList steps={jobs.deploy.steps} />
-              <div className="mt-8">
-                <ArrowLink href="https://github.com/Mednj/job-watcher/blob/main/docs/CI_CD.md" external>
-                  {jobs.deploy.docsLabel}
-                </ArrowLink>
-              </div>
-            </div>
-            <div className="lg:col-span-7">
-              <Frame caption={jobs.deploy.caption}>
-                <a href={jobCicd} target="_blank" rel="noreferrer" className="block">
-                  <img src={jobCicd} alt={jobs.deploy.title} className="w-full" width={1344} height={1038} loading="lazy" />
-                </a>
-              </Frame>
-            </div>
-          </div>
-          <Notes title={ui.engineering} items={jobs.highlights} note={jobs.note} />
-        </article>
-
-        {/* Case 03 — PS5 Deals Watcher */}
-        <article className="mt-32">
-          <CaseHeader n="03.3" kicker={watcher.eyebrow} title={watcher.title} />
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-[1.6]">{watcher.description}</p>
-              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
-                <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher" external>
-                  {watcher.repoLabel}
-                </ArrowLink>
-                <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher#readme" external>
-                  README
-                </ArrowLink>
-              </div>
-              <div className="mt-12 border-t hairline pt-6">
-                <p className="label">{ui.architecture}</p>
-                <ol className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-                  {watcher.flow.map((step, i) => (
-                    <li key={step} className="flex items-center gap-3">
-                      <span className="rounded-full border hairline px-3 py-1.5">{step}</span>
-                      {i < watcher.flow.length - 1 ? <span className="text-signal">→</span> : null}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <dl className="mt-10 space-y-5 border-t hairline pt-6">
-                <MetaRow label={ui.stack} value={["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Playwright", "Telegram"].join(" · ")} />
-              </dl>
-            </div>
-            <div className="lg:col-span-7">
-              <Frame caption={ui.watcherCaption}>
-                <a href={watcherScreenshot} target="_blank" rel="noreferrer">
-                  <img
-                    src={watcherScreenshot900}
-                    alt={language === "fr" ? "Capture réelle du tableau de bord PS5 Deals Watcher" : "Actual PS5 Deals Watcher dashboard screenshot"}
-                    className="max-h-[560px] w-full object-cover object-top"
-                    width={900}
-                    height={1127}
-                    loading="lazy"
-                  />
-                </a>
-              </Frame>
-            </div>
-          </div>
-          <Notes title={ui.engineering} items={watcher.highlights} note={watcher.note} />
-        </article>
-      </div>
-    </section>
-  );
-}
-
-function CaseHeader({ n, kicker, title }: { n: string; kicker: string; title: string }) {
-  return (
-    <header className="grid gap-4 border-t border-line/40 pt-5 lg:grid-cols-12 lg:gap-8">
-      <p className="label lg:col-span-3">
-        <span className="text-ink">{n}</span>
-        <span className="mx-2">—</span>
-        {kicker}
-      </p>
-      <h3 className="reveal text-[clamp(2.2rem,4.6vw,4.4rem)] font-medium leading-[0.95] tracking-tightest lg:col-span-9">{title}</h3>
+      <nav className={`mobile-nav ${open ? "open" : ""}`} aria-label="Mobile">
+        {tx.nav.map(([href, label]) => (
+          <a key={href} href={href} onClick={() => setOpen(false)}>
+            {label}
+          </a>
+        ))}
+        <a className="btn" href={cvHref} target="_blank" rel="noreferrer">
+          {tx.cv}
+        </a>
+      </nav>
     </header>
   );
 }
 
-function MetaRow({ label, value }: { label: string; value: string }) {
+/* -------------------------------------------------------------------- Hero */
+
+function Hero({ c, tx, openCase }: { c: Content; tx: T; openCase: (id: CaseId) => void }) {
   return (
-    <div className="grid grid-cols-[6rem_1fr] gap-4 text-sm">
-      <dt className="label pt-0.5">{label}</dt>
-      <dd className="leading-relaxed">{value}</dd>
-    </div>
-  );
-}
-
-function Frame({ caption, children }: { caption: string; children: React.ReactNode }) {
-  return (
-    <figure className="reveal">
-      <div className="overflow-hidden rounded-[0.4rem] border hairline bg-white">{children}</div>
-      <figcaption className="mt-3 font-mono text-[11px] uppercase leading-5 tracking-[0.08em] text-muted">{caption}</figcaption>
-    </figure>
-  );
-}
-
-function StepList({ steps }: { steps: { title: string; text: string }[] }) {
-  return (
-    <ol className="mt-8">
-      {steps.map((step, i) => (
-        <li key={step.title} className="reveal grid grid-cols-[2.5rem_1fr] border-t hairline py-4" style={delay(i * 60)}>
-          <span className="font-mono text-xs leading-6 text-signal">{String(i + 1).padStart(2, "0")}</span>
-          <span>
-            <span className="block font-medium">{step.title}</span>
-            <span className="mt-1 block text-[15px] leading-[1.6] text-muted">{step.text}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function Notes({ title, items, note }: { title: string; items: string[]; note: string }) {
-  return (
-    <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-8">
-      <p className="label lg:col-span-3">{title}</p>
-      <div className="lg:col-span-9">
-        <ol className="grid gap-x-8 md:grid-cols-2">
-          {items.map((item, i) => (
-            <li key={item} className="reveal grid grid-cols-[2.5rem_1fr] border-t hairline py-5 text-[17px] leading-[1.65]" style={delay((i % 2) * 60)}>
-              <span className="font-mono text-xs leading-6 text-signal">{String(i + 1).padStart(2, "0")}</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-6 max-w-3xl text-base leading-[1.65] text-muted">{note}</p>
-      </div>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- Skills */
-
-function Skills({ content, language }: { content: Content; language: Language }) {
-  const { skillsIntro: intro } = content;
-  return (
-    <section id="skills" className="scroll-mt-16 border-t hairline py-24 sm:py-36">
-      <div className="shell">
-        <SectionHeader index={intro.index} eyebrow={intro.eyebrow} title={intro.title} />
-
-        <div className="mt-16 grid gap-px overflow-hidden rounded-[0.4rem] border hairline bg-line/15 md:grid-cols-3">
-          {cloudPractice[language].map((item, i) => (
-            <article key={item.title} className="reveal flex flex-col bg-paper p-7" style={delay(i * 80)}>
-              <span className="font-mono text-xs text-signal">0{i + 1}</span>
-              <h3 className="mt-10 text-2xl font-medium tracking-tight">{item.title}</h3>
-              <p className="mt-3 text-base leading-[1.65] text-muted">{item.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-16">
-          {skills.map((group, i) => (
-            <div key={group.group} className="reveal group grid gap-3 border-t hairline py-6 md:grid-cols-12 md:gap-8" style={delay(i * 40)}>
-              <p className="label pt-2 md:col-span-3">
-                <span className="text-ink">{String(i + 1).padStart(2, "0")}</span>
-                <span className="mx-2">—</span>
-                {group.group}
-              </p>
-              <p className="text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.45] md:col-span-9">
-                {group.items.map((item, j) => (
-                  <span key={item}>
-                    <span className="transition-colors duration-300 hover:text-signal">{item}</span>
-                    {j < group.items.length - 1 ? (
-                      <>
-                        {"\u00a0"}
-                        <span className="font-serif italic text-muted">/</span>{" "}
-                      </>
-                    ) : null}
-                  </span>
-                ))}
-              </p>
+    <>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="w">
+          <div className="hero-t">
+            <span className="status mono">
+              <b aria-hidden="true" />
+              {tx.status}
+            </span>
+            <h1 id="hero-title">
+              {tx.h1[0]}
+              <em>{tx.h1[1]}</em>
+              {tx.h1[2]}
+            </h1>
+            <p className="lead">{plain(c.hero.statement)}</p>
+            <div className="btns">
+              <a className="btn" href="#work">
+                {tx.cta} <ArrowRight size={17} />
+              </a>
+              <a className="btn line" href={cvHref} target="_blank" rel="noreferrer">
+                {tx.cv}
+              </a>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------- Education */
-
-function Education({ content, language }: { content: Content; language: Language }) {
-  const { educationIntro: intro, ui } = content;
-  const aws = awsLearning[language];
-  return (
-    <section id="education" className="scroll-mt-16 py-24 sm:py-36">
-      <div className="shell">
-        <SectionHeader index={intro.index} eyebrow={intro.eyebrow} title={intro.title} />
-
-        <ol className="mt-16">
-          {education[language].map((item, i) => (
-            <li key={item.title} className="reveal grid gap-2 border-t hairline py-7 md:grid-cols-12 md:items-center md:gap-8" style={delay(i * 60)}>
-              <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted md:col-span-3">{item.period}</span>
-              <span className="text-[clamp(1.5rem,2.8vw,2.5rem)] font-medium leading-tight tracking-tightest md:col-span-6">{item.title}</span>
-              <span className="flex items-center gap-3 text-muted md:col-span-3 md:justify-end">
-                <span>{item.school}</span>
-                <SchoolLogo id={item.logo} />
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-24 grid gap-8 lg:grid-cols-12">
-          <p className="label lg:col-span-3">{intro.certTitle}</p>
-          <ul className="lg:col-span-9">
-            <li className="reveal grid gap-3 border-t hairline py-6 md:grid-cols-9 md:items-baseline md:gap-8">
-              <span className="md:col-span-5">
-                <span className="text-lg font-medium tracking-tight">{aws.title}</span>
-                <span className="mt-2 block text-base leading-[1.65] text-muted">{aws.description}</span>
-              </span>
-              <span className="text-sm text-muted md:col-span-2">Amazon Web Services</span>
-              <span className="md:col-span-2 md:text-right">
-                <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-signal">
-                  <span className="h-1.5 w-1.5 animate-blink rounded-full bg-signal" />
-                  {ui.inProgress}
-                </span>
-              </span>
-            </li>
-            {certifications.map((cert, i) => (
-              <li key={cert.title} className="reveal border-t hairline last:border-b" style={delay(i * 50)}>
-                <a
-                  href={cert.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group grid gap-2 py-6 md:grid-cols-9 md:items-baseline md:gap-8"
-                >
-                  <span className="text-lg font-medium tracking-tight transition-colors group-hover:text-signal md:col-span-5">{cert.title}</span>
-                  <span className="text-sm text-muted md:col-span-2">{cert.issuer}</span>
-                  <span className="label flex items-center gap-1 text-ink md:col-span-2 md:justify-end">
-                    {ui.viewCertificate}
-                    <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SchoolLogo({ id }: { id: string }) {
-  const logo = schoolLogos[id];
-  if (!logo) return null;
-  return (
-    <span className={`flex h-12 shrink-0 items-center overflow-hidden rounded-md border border-black/5 bg-white shadow-sm sm:h-14 ${logo.tile}`}>
-      <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} loading="lazy" className={logo.img} />
-    </span>
-  );
-}
-
-/* --------------------------------------------------------------- Contact */
-
-function Contact({ content }: { content: Content }) {
-  const { contact, ui } = content;
-  const items = [
-    { label: contact.labels.email, value: email, href: `mailto:${email}` },
-    { label: contact.labels.linkedin, value: "in/mohamed-naja", href: linkedin },
-    { label: contact.labels.github, value: "Mednj", href: github },
-    { label: contact.labels.phone, value: phone.label, href: phone.href },
-    { label: contact.labels.location, value: "Lyon, France", href: null },
-  ];
-
-  return (
-    <section id="contact" className="scroll-mt-16 band py-24 sm:py-36">
-      <div className="shell">
-        <p className="label">
-          <span className="text-ink">({contact.index})</span>
-          <span className="mx-2">—</span>
-          {contact.eyebrow}
-        </p>
-        <h2 className="reveal mt-10 text-[clamp(3.5rem,13vw,13rem)] font-medium leading-[0.85] tracking-tightest">
-          <Rich text={contact.title} accent />
-        </h2>
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-6">
-            <p className="reveal max-w-xl text-xl leading-[1.6] text-ink/85">{contact.paragraph}</p>
-            <ContactForm content={content} />
-            <div className="reveal mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <span className="label">{contact.form.orDirect}</span>
-              <a href={`mailto:${email}`} className="link-underline text-lg">
-                {email}
-              </a>
-              <a
-                href={cvHref}
-                download
-                className="group inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-signal hover:text-paper"
-              >
-                {ui.downloadCv}
-                <ArrowDown size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
-              </a>
+            <div className="who">
+              <img src={portrait240} alt="" width={52} height={52} />
+              <div>
+                <strong>Mohamed Naja</strong>
+                <span className="mute">{c.hero.focus}</span>
+              </div>
             </div>
           </div>
-          <dl className="lg:col-span-5 lg:col-start-8">
-            {items.map(({ label, value, href }, i) => (
-              <div key={label} className="reveal grid grid-cols-[7rem_1fr] items-baseline gap-4 border-t border-line/15 py-4 last:border-b" style={delay(i * 50)}>
-                <dt className="label">{label}</dt>
-                <dd>
-                  {href ? (
-                    <a
-                      href={href}
-                      target={href.startsWith("http") ? "_blank" : undefined}
-                      rel="noreferrer"
-                      className="link-underline break-all text-lg"
-                    >
-                      {value}
-                    </a>
-                  ) : (
-                    <span className="text-lg">{value}</span>
-                  )}
-                </dd>
+          <div className="map">
+            <span className="mono mute">{tx.mapTitle}</span>
+            <div className="map-scroll">
+              <SystemMap tx={tx} openCase={openCase} />
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="strip">
+        <div className="w">
+          {c.hero.stats.map(([n, label]) => (
+            <div key={label}>
+              <b>{Number(n)}</b>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function SystemMap({ tx, openCase }: { tx: T; openCase: (id: CaseId) => void }) {
+  const N = tx.nodes;
+  const go = (target: CaseId | "experience") => () => {
+    if (target === "experience") document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
+    else openCase(target);
+  };
+  const nodes: [keyof T["nodes"], number, number, number, CaseId | "experience"][] = [
+    ["bank", 10, 45, 150, "experience"], ["kafka", 240, 45, 150, "experience"], ["spring", 470, 45, 140, "experience"],
+    ["cdc", 10, 125, 150, "experience"], ["k8s", 470, 125, 140, "experience"],
+    ["claude", 10, 230, 150, "jobwatcher"], ["mcp", 240, 230, 150, "jobwatcher"], ["jw", 470, 230, 140, "jobwatcher"],
+    ["logs", 10, 320, 150, "incident"], ["inc", 240, 320, 150, "incident"], ["ai", 470, 320, 140, "incident"],
+  ];
+  const edges = ["M160 70 H240", "M390 70 H470", "M160 150 H315 V95", "M540 95 V125", "M160 255 H240", "M390 255 H470", "M160 345 H240", "M390 345 H470"];
+  return (
+    <svg className="sys" viewBox="0 0 620 385" role="group" aria-label={tx.mapTitle}>
+      <text className="g" x="10" y="30">{tx.banking}</text>
+      <text className="g" x="10" y="215">{tx.personal}</text>
+      {edges.map((d, i) => (
+        <g key={d} aria-hidden="true">
+          <path id={`e${i}`} d={d} />
+          <circle r="4">
+            <animateMotion dur={`${1.8 + 0.3 * (i % 3)}s`} begin={`-${0.3 * i}s`} repeatCount="indefinite">
+              <mpath href={`#e${i}`} />
+            </animateMotion>
+          </circle>
+        </g>
+      ))}
+      {nodes.map(([k, x, y, w, target]) => (
+        <g
+          key={k}
+          className="n"
+          role="button"
+          tabIndex={0}
+          aria-label={`${N[k][0]}, ${N[k][1]}`}
+          onClick={go(target)}
+          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go(target)())}
+        >
+          <rect x={x} y={y} width={w} height={50} />
+          <text x={x + 12} y={y + 22}>{N[k][0]}</text>
+          <text className="s" x={x + 12} y={y + 39}>{N[k][1]}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* ----------------------------------------------------------------- Profile */
+
+function SecHead({ k, title, intro }: { k: string; title: string; intro?: string }) {
+  return (
+    <div className="sec-h">
+      <span className="k">{k}</span>
+      <h2>{plain(title)}</h2>
+      {intro ? <p>{intro}</p> : <span />}
+    </div>
+  );
+}
+
+function Profile({ c, tx }: { c: Content; tx: T }) {
+  return (
+    <section className="sec" id="profile">
+      <div className="w">
+        <SecHead k={tx.profile} title={c.about.title} />
+        <div className="prof">
+          <div>
+            <p className="lead">{c.about.lead}</p>
+            {c.about.paragraphs.map((p) => (
+              <p key={p} className="mute">{p}</p>
+            ))}
+          </div>
+          <dl className="facts">
+            {c.about.facts.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
               </div>
             ))}
           </dl>
@@ -920,8 +412,252 @@ function Contact({ content }: { content: Content }) {
   );
 }
 
-function ContactForm({ content }: { content: Content }) {
-  const f = content.contact.form;
+/* -------------------------------------------------------------------- Work */
+
+function Work({ tx, lang, c, openCase }: { tx: T; lang: Language; c: Content; openCase: (id: CaseId) => void }) {
+  const jw = jobWatcher[lang];
+  const ps = dealWatcher[lang];
+  const cards: { id: CaseId; img: string; kicker: string; title: string; text: string; tags: string[] }[] = [
+    { id: "jobwatcher", img: jobDashboard1000, kicker: jw.eyebrow, title: "Job Watcher + MCP", text: jw.description, tags: ["Python", "FastAPI", "MCP", "OAuth 2.1", "Docker", "GitHub Actions"] },
+    { id: "incident", img: incidentOverview1200, kicker: c.projects.kicker, title: c.projects.projectTitle, text: c.projects.description, tags: ["Java 17", "Kafka", "Avro", "PostgreSQL"] },
+    { id: "ps5", img: watcherScreenshot900, kicker: ps.eyebrow, title: ps.title, text: ps.description, tags: ["Python", "FastAPI", "SQLite", "Telegram"] },
+  ];
+  return (
+    <section className="sec" id="work">
+      <div className="w">
+        <SecHead k={tx.work} title={c.projects.title} intro={tx.workIntro} />
+        <div className="cases">
+          {cards.map((card, i) => (
+            <button key={card.id} type="button" className={`case ${i === 0 ? "feat" : ""}`} onClick={() => openCase(card.id)}>
+              <span className="img">
+                <img src={card.img} alt="" loading="lazy" />
+              </span>
+              <span className="body">
+                <small>{i === 0 ? `${tx.featured} · ${card.kicker}` : card.kicker}</small>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+                {i === 0 ? (
+                  <span className="tags">
+                    {card.tags.map((x) => (
+                      <span key={x}>{x}</span>
+                    ))}
+                  </span>
+                ) : null}
+                <span className="go">
+                  {tx.open} <ArrowRight size={16} />
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------- Experience */
+
+function Experience({ c, tx }: { c: Content; tx: T }) {
+  const [open, setOpen] = useState(0);
+  const e = c.experienceIntro;
+  return (
+    <section className="sec" id="experience">
+      <div className="w">
+        <SecHead k={e.eyebrow} title={e.title} intro={`${e.intro} ${tx.expIntro}`} />
+        <div className="employer">
+          <img className="hps-on-light" src={hpsDark} alt="HPS" width={116} height={30} />
+          <img className="hps-on-dark" src={hpsLight} alt="HPS" width={116} height={30} />
+          <div className="meta">
+            <strong>{e.employer.role}</strong>
+            <span className="mute">
+              {e.employer.period} · {e.employer.place}
+            </span>
+          </div>
+          <p className="note">{e.employer.note}</p>
+        </div>
+        {c.experience.map((x, i) => {
+          const isOpen = open === i;
+          return (
+            <div key={x.client} className={`row ${isOpen ? "open" : ""}`}>
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)}>
+                <span className="logo">
+                  {x.logos.map((l) => (
+                    <img key={l} src={logos[l]} alt="" />
+                  ))}
+                </span>
+                <span>
+                  <h3>{x.title}</h3>
+                  <span className="c">
+                    {x.client} · {x.period}
+                  </span>
+                </span>
+                <span className="r">{x.region}</span>
+                <span className="pm" aria-hidden="true">
+                  <Plus size={17} />
+                </span>
+              </button>
+              <div className="fold">
+                <div>
+                  <div className="in">
+                    <span className="sp mono mute">{tx.clientAssignment}</span>
+                    <div className="met">
+                      {x.metrics.length ? (
+                        x.metrics.map(([v, l]) => (
+                          <div key={l}>
+                            <b>{v}</b>
+                            <span>{l}</span>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="mute">{x.region}</p>
+                      )}
+                    </div>
+                    <div>
+                      <ul className="bul">
+                        {x.bullets.map((b) => (
+                          <li key={b}>{b}</li>
+                        ))}
+                      </ul>
+                      <div className="tags">
+                        {x.tags.map((tg) => (
+                          <span key={tg}>{tg}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------------------------------------- Expertise */
+
+function Expertise({ c, tx, lang }: { c: Content; tx: T; lang: Language }) {
+  const aws = awsLearning[lang];
+  return (
+    <section className="sec" id="expertise">
+      <div className="w">
+        <SecHead k={tx.expertise} title={c.skillsIntro.title} />
+        <div className="sk">
+          {skills.map((g) => (
+            <div key={g.group}>
+              <h3>{g.group}</h3>
+              <p>{g.items.join(" · ")}</p>
+            </div>
+          ))}
+        </div>
+        <div className="practice">
+          {cloudPractice[lang].map((p, i) => (
+            <div key={p.title}>
+              <h3>
+                <span className="mono acc">0{i + 1}</span>
+                {p.title}
+              </h3>
+              <p>{p.description}</p>
+            </div>
+          ))}
+        </div>
+        <div className="aws">
+          <div>
+            <span className="mono acc">{aws.status}</span>
+            <h3>{aws.title}</h3>
+          </div>
+          <div>
+            <p className="mute">{aws.description}</p>
+            <div className="tags" style={{ marginTop: 14 }}>
+              {aws.tags.map((x) => (
+                <span key={x}>{x}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------------------------------------- Education */
+
+function Education({ c, tx, lang }: { c: Content; tx: T; lang: Language }) {
+  return (
+    <section className="sec" id="education">
+      <div className="w">
+        <SecHead k={tx.education} title={c.educationIntro.title} />
+        <div className="edu">
+          {education[lang].map((d) => (
+            <div key={d.title}>
+              <span className="lg">
+                <img src={schoolLogos[d.logo]} alt={d.school} />
+              </span>
+              <span className="mono mute">{d.period}</span>
+              <h3>{d.title}</h3>
+              <span className="mute">{d.school}</span>
+            </div>
+          ))}
+        </div>
+        <div className="certs">
+          <h3 style={{ fontSize: 22, padding: "20px 0 8px" }}>{tx.certs}</h3>
+          {certifications.map((x) => (
+            <div key={x.title} className="cert">
+              <div>
+                <strong>{x.title}</strong>
+                <div className="mute" style={{ fontSize: 15 }}>{x.issuer}</div>
+              </div>
+              <div className="tags">
+                {x.tags.map((tg) => (
+                  <span key={tg}>{tg}</span>
+                ))}
+              </div>
+              <a href={x.url} target="_blank" rel="noreferrer">
+                {tx.verify} <ArrowUpRight size={15} />
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------- Contact */
+
+function Contact({ c, tx }: { c: Content; tx: T }) {
+  const k = c.contact;
+  const items: [string, string, string | null][] = [
+    [k.labels.email, email, `mailto:${email}`],
+    [k.labels.phone, phone.label, phone.href],
+    [k.labels.linkedin, "in/mohamed-naja", linkedin],
+    [k.labels.github, "Mednj", github],
+    [k.labels.location, "Lyon, France", null],
+  ];
+  return (
+    <section className="contact" id="contact">
+      <div className="w">
+        <div>
+          <h2>{plain(k.title)}</h2>
+          <p className="lead">{k.paragraph}</p>
+          <dl className="direct">
+            {items.map(([label, value, href]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{href ? <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{value}</a> : value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <ContactForm c={c} title={tx.contactSub} />
+      </div>
+    </section>
+  );
+}
+
+function ContactForm({ c, title }: { c: Content; title: string }) {
+  const f = c.contact.form;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -932,26 +668,16 @@ function ContactForm({ content }: { content: Content }) {
     const name = String(data.get("name") ?? "");
     const from = String(data.get("email") ?? "");
     const message = String(data.get("message") ?? "");
-
     if (!contactFormKey) {
-      const body = `${message}\n\n${name} · ${from}`;
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Portfolio · ${name}`)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Portfolio · ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name} · ${from}`)}`;
       return;
     }
-
     setState("sending");
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: contactFormKey,
-          subject: `Portfolio · ${name}`,
-          from_name: "mohamednaja.com",
-          name,
-          email: from,
-          message,
-        }),
+        body: JSON.stringify({ access_key: contactFormKey, subject: `Portfolio · ${name}`, from_name: "mohamednaja.com", name, email: from, message }),
       });
       const json = await res.json();
       if (!json.success) throw new Error(json.message);
@@ -962,37 +688,29 @@ function ContactForm({ content }: { content: Content }) {
     }
   }
 
-  const field =
-    "mt-2 block w-full border-0 border-b border-line/30 bg-transparent px-0 py-2 text-lg text-ink placeholder:text-muted/70 focus:border-signal focus:outline-none focus:ring-0";
-
   return (
-    <form onSubmit={onSubmit} className="reveal mt-12 max-w-xl">
-      <p className="label">{f.intro}</p>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2">
-        <label className="block">
-          <span className="label">{f.name}</span>
-          <input name="name" required autoComplete="name" className={field} />
+    <form className="form" onSubmit={onSubmit}>
+      <h3>{title}</h3>
+      <div className="two">
+        <label>
+          {f.name}
+          <input name="name" required autoComplete="name" />
         </label>
-        <label className="block">
-          <span className="label">{f.email}</span>
-          <input name="email" type="email" required autoComplete="email" className={field} />
+        <label>
+          {f.email}
+          <input name="email" type="email" required autoComplete="email" />
         </label>
       </div>
-      <label className="mt-6 block">
-        <span className="label">{f.message}</span>
-        <textarea name="message" required rows={4} placeholder={f.messagePlaceholder} className={`${field} resize-y`} />
+      <label>
+        {f.message}
+        <textarea name="message" required rows={5} placeholder={f.messagePlaceholder} />
       </label>
-      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <div className="mt-8 flex flex-wrap items-center gap-5">
-        <button
-          type="submit"
-          disabled={state === "sending"}
-          className="group inline-flex items-center gap-3 rounded-full border border-ink px-6 py-3 text-sm font-medium transition-colors hover:border-signal hover:bg-signal hover:text-paper disabled:opacity-60"
-        >
-          {state === "sending" ? f.sending : f.send}
-          <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
+      <div className="btns" style={{ alignItems: "center" }}>
+        <button className="btn" type="submit" disabled={state === "sending"}>
+          {state === "sending" ? f.sending : f.send} <ArrowRight size={16} />
         </button>
-        <p role="status" aria-live="polite" className={`text-base ${state === "error" ? "text-signal" : "text-ink/80"}`}>
+        <p role="status" aria-live="polite" style={{ color: state === "error" ? "var(--accent)" : "var(--mute)", fontSize: 15 }}>
           {state === "sent" ? f.sent : state === "error" ? f.error : ""}
         </p>
       </div>
@@ -1000,31 +718,249 @@ function ContactForm({ content }: { content: Content }) {
   );
 }
 
-/* ---------------------------------------------------------------- Footer */
+/* -------------------------------------------------------------- Case view */
 
-function Footer({ content }: { content: Content }) {
-  const ui: Ui = content.ui;
+function CaseView({ id, lang, c, tx, onClose, onSwitch }: { id: CaseId; lang: Language; c: Content; tx: T; onClose: () => void; onSwitch: (id: CaseId) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+  useEffect(() => {
+    ref.current?.scrollTo({ top: 0 });
+  }, [id]);
+  const names: [CaseId, string][] = [["jobwatcher", "Job Watcher"], ["incident", lang === "fr" ? "Plateforme incidents" : "Incident platform"], ["ps5", "PS5 Deals Watcher"]];
+
   return (
-    <footer className="overflow-hidden pt-16">
-      <div className="shell">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline pb-6">
-          <p className="label">{content.footer}</p>
-          <a href="#home" className="label link-underline text-ink">
-            ↑ {ui.backToTop}
-          </a>
-        </div>
-        <p
-          aria-hidden
-          className="select-none whitespace-nowrap pb-[5vw] pt-8 text-center text-[clamp(6rem,30vw,30rem)] font-medium leading-[0.8] tracking-tightest text-ink"
-        >
-          naja<span className="font-serif font-normal italic text-signal">.</span>
-        </p>
-        <div className="flex flex-wrap justify-between gap-4 border-t hairline py-6">
-          <p className="label">© {new Date().getFullYear()} Mohamed NAJA. {ui.allRights}</p>
-          <p className="label">{ui.builtWith}</p>
+    <div className="full" ref={ref} role="dialog" aria-modal="true" aria-label={names.find((n) => n[0] === id)?.[1]}>
+      <div className="bar">
+        <div className="w">
+          <nav aria-label={tx.caseNav}>
+            {names.map(([k, label]) => (
+              <button key={k} type="button" aria-current={k === id} onClick={() => onSwitch(k)}>
+                {label}
+              </button>
+            ))}
+          </nav>
+          <button ref={closeRef} type="button" className="btn sm" onClick={onClose}>
+            {tx.close} <X size={16} />
+          </button>
         </div>
       </div>
-    </footer>
+      <article className="art">
+        {id === "jobwatcher" ? <JobWatcherCase lang={lang} tx={tx} /> : id === "incident" ? <IncidentCase c={c} lang={lang} tx={tx} /> : <Ps5Case lang={lang} tx={tx} />}
+      </article>
+    </div>
+  );
+}
+
+function Fig({ src, alt, caption, href }: { src: string; alt: string; caption?: string; href?: string }) {
+  const img = <img src={src} alt={alt} loading="lazy" />;
+  return (
+    <figure className="fig">
+      <div className="frame">{href ? <a href={href} target="_blank" rel="noreferrer">{img}</a> : img}</div>
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+function Gallery({ shots, label }: { shots: { src: string; label: string }[]; label: string }) {
+  const [i, setI] = useState(0);
+  return (
+    <>
+      <Fig src={shots[i].src} alt={`${label}: ${shots[i].label}`} href={shots[i].src} />
+      <div className="tabs" role="group" aria-label={label}>
+        {shots.map((s, j) => (
+          <button key={s.label} type="button" aria-pressed={i === j} onClick={() => setI(j)}>
+            {s.label}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="bul">
+      {items.map((b) => (
+        <li key={b}>{b}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Tags({ items }: { items: string[] }) {
+  return (
+    <div className="tags">
+      {items.map((x) => (
+        <span key={x}>{x}</span>
+      ))}
+    </div>
+  );
+}
+
+function Links({ items }: { items: [string, string, boolean?][] }) {
+  return (
+    <div className="btns" style={{ marginTop: 28 }}>
+      {items.map(([label, href, primary]) => (
+        <a key={href} className={`btn ${primary ? "" : "line"}`} href={href} target="_blank" rel="noreferrer">
+          {label} <ArrowUpRight size={16} />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function Steps({ steps }: { steps: { title: string; text: string }[] }) {
+  return (
+    <ol className="steps">
+      {steps.map((s) => (
+        <li key={s.title}>
+          <div>
+            <strong>{s.title}</strong>
+            <span>{s.text}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function JobWatcherCase({ lang, tx }: { lang: Language; tx: T }): ReactNode {
+  const j = jobWatcher[lang];
+  const fr = lang === "fr";
+  return (
+    <>
+      <small>{j.eyebrow}</small>
+      <h1>Job Watcher + MCP</h1>
+      <p className="lead">{j.description}</p>
+      <Links
+        items={[
+          [j.liveLabel, "https://job-watcher.yndevs.com/", true],
+          [j.repoLabel, "https://github.com/Mednj/job-watcher"],
+          [j.mcpLabel, "https://github.com/Mednj/mcp-integration-for-job-application"],
+        ]}
+      />
+      <Gallery
+        label="Job Watcher"
+        shots={[
+          { src: jobDashboard1000, label: fr ? "Radar des offres" : "Opportunity radar" },
+          { src: jobLight1000, label: fr ? "Mode clair" : "Light mode" },
+          { src: jobSources1000, label: fr ? "Performance des sources" : "Source performance" },
+        ]}
+      />
+      <p className="mute" style={{ fontSize: 14, marginTop: 8 }}>{j.screensNote}</p>
+
+      <h2>{j.architectureTitle}</h2>
+      <Fig src={jobArchitecture1200} alt={j.architectureTitle} caption={j.architectureCaption} href={jobArchitecture} />
+
+      <h2>{j.telegram.title}</h2>
+      <div className="two-col">
+        <div>
+          <p className="sub">{j.telegram.intro}</p>
+          <Steps steps={j.telegram.steps} />
+        </div>
+        <div className="phones">
+          {[jobMobile, jobTelegram, jobTelegramActions].map((src, i) => (
+            <figure key={src}>
+              <a href={src} target="_blank" rel="noreferrer">
+                <img src={src} alt={`Job Watcher: ${j.telegram.phones[i]}`} loading="lazy" />
+              </a>
+              <figcaption>{j.telegram.phones[i]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <h2>{j.deploy.title}</h2>
+      <div className="two-col">
+        <div>
+          <p className="sub">{j.deploy.intro}</p>
+          <Steps steps={j.deploy.steps} />
+          <Links items={[[j.deploy.docsLabel, "https://github.com/Mednj/job-watcher/blob/main/docs/CI_CD.md"]]} />
+        </div>
+        <Fig src={jobCicd} alt={j.deploy.title} caption={j.deploy.caption} href={jobCicd} />
+      </div>
+
+      <h2>{tx.highlights}</h2>
+      <Bullets items={j.highlights} />
+      <Tags items={["Python", "FastAPI", "SQLite", "MCP", "OAuth 2.1", "Claude", "Docker Compose", "Cloudflare", "GitHub Actions", "Telegram"]} />
+      <p className="note">{j.note}</p>
+    </>
+  );
+}
+
+function IncidentCase({ c, lang, tx }: { c: Content; lang: Language; tx: T }): ReactNode {
+  const p = c.projects;
+  const fr = lang === "fr";
+  return (
+    <>
+      <small>{p.kicker}</small>
+      <h1>{p.projectTitle}</h1>
+      <p className="lead">{p.description}</p>
+      <Links items={[[p.liveDemoLabel, p.liveDemoUrl, true], [p.repoLabel, p.repoUrl]]} />
+      <div className="kv">
+        {p.metrics.map(([v, l]) => (
+          <div key={l}>
+            <b>{v}</b>
+            <span>{l}</span>
+          </div>
+        ))}
+      </div>
+      <Gallery
+        label={p.projectTitle}
+        shots={[
+          { src: incidentIncidents1200, label: "Incidents" },
+          { src: incidentOverview1200, label: fr ? "Vue d’ensemble" : "Overview" },
+          { src: incidentGuided1200, label: fr ? "Démo guidée" : "Guided demo" },
+          { src: incidentPipeline1200, label: fr ? "Pipeline Kafka" : "Kafka pipeline" },
+        ]}
+      />
+      <p className="mute" style={{ fontSize: 14, marginTop: 8 }}>{c.ui.incidentCaption}</p>
+      <h2>{tx.highlights}</h2>
+      <Bullets items={p.highlights} />
+      <Tags items={p.stack} />
+      <p className="note">
+        {p.status}. {p.note}
+      </p>
+    </>
+  );
+}
+
+function Ps5Case({ lang, tx }: { lang: Language; tx: T }): ReactNode {
+  const w = dealWatcher[lang];
+  return (
+    <>
+      <small>{w.eyebrow}</small>
+      <h1>{w.title}</h1>
+      <p className="lead">{w.description}</p>
+      <Links items={[[w.repoLabel, "https://github.com/Mednj/ps5-deal-watcher", true], ["README", "https://github.com/Mednj/ps5-deal-watcher#readme"]]} />
+      <h2>{tx.flow}</h2>
+      <div className="flow">
+        {w.flow.map((s, i) => (
+          <span key={s} style={{ border: 0, padding: 0, display: "flex", gap: 8, alignItems: "center" }}>
+            <span>{s}</span>
+            {i < w.flow.length - 1 ? <i>→</i> : null}
+          </span>
+        ))}
+      </div>
+      <div className="two-col" style={{ marginTop: 32 }}>
+        <div>
+          <Bullets items={w.highlights} />
+          <Tags items={["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Playwright", "Telegram"]} />
+          <p className="note">{w.note}</p>
+        </div>
+        <Fig src={watcherScreenshot900} alt={lang === "fr" ? "Capture du tableau de bord PS5 Deals Watcher" : "PS5 Deals Watcher dashboard screenshot"} href={watcherScreenshot900} />
+      </div>
+    </>
   );
 }
 
