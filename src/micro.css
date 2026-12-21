@@ -1,0 +1,360 @@
+/* Micro-interactions. Colours come from the theme variables in styles.css. */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Toggle squash: each edge of the knob has its own timing, so it stretches on the way. */
+.squash-toggle {
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--line) / 0.3);
+  transition: border-color 0.3s;
+}
+.squash-toggle:hover {
+  border-color: rgb(var(--signal));
+}
+.squash-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -0.6rem -0.3rem;
+}
+.squash-knob {
+  position: absolute;
+  top: 0.1875rem;
+  bottom: 0.1875rem;
+  left: 0.1875rem;
+  right: 1.4375rem;
+  border-radius: 999px;
+  transition:
+    left 0.2s cubic-bezier(0.3, 0, 0.2, 1),
+    right 0.42s cubic-bezier(0.5, 0, 0.1, 1),
+    background-color 0.3s;
+}
+.squash-toggle[data-on="true"] .squash-knob {
+  left: 1.4375rem;
+  right: 0.1875rem;
+  transition:
+    left 0.42s cubic-bezier(0.5, 0, 0.1, 1),
+    right 0.2s cubic-bezier(0.3, 0, 0.2, 1),
+    background-color 0.3s;
+}
+.squash-toggle[data-touched="true"][data-on="true"] .squash-knob {
+  animation: squash-on 0.5s ease-out;
+}
+.squash-toggle[data-touched="true"][data-on="false"] .squash-knob {
+  animation: squash-off 0.5s ease-out;
+}
+@keyframes squash-on {
+  35% { transform: scaleY(0.72); }
+  80% { transform: scaleY(1.06); }
+}
+@keyframes squash-off {
+  35% { transform: scaleY(0.72); }
+  80% { transform: scaleY(1.06); }
+}
+
+/* Hold to confirm */
+.hold-button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--line) / 0.25);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgb(var(--muted));
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  animation: fade-in 0.3s ease-out;
+}
+.hold-fill {
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--signal));
+  color: rgb(var(--paper));
+  clip-path: inset(0 calc(100% - var(--hold, 0) * 100%) 0 0);
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* Magnetic button */
+.magnetic {
+  display: inline-flex;
+}
+.magnetic > * {
+  transform: translate(calc(var(--mx, 0) * 9px), calc(var(--my, 0) * 7px));
+}
+.magnetic .magnetic-label {
+  transform: translate(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 4px));
+}
+.magnetic > *,
+.magnetic .magnetic-label {
+  transition:
+    transform 0.6s var(--ease-spring),
+    color 0.3s,
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.magnetic[data-near="true"] > *,
+.magnetic[data-near="true"] .magnetic-label {
+  transition-duration: 0.14s, 0.3s, 0.3s, 0.3s;
+  transition-timing-function: ease-out;
+}
+
+/* Skeleton handoff: the band is centred on the soft edge of the mask that uncovers the image.
+   While loading, the image is only transparent: a clip or mask here would stop lazy loading. */
+.handoff {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: rgb(var(--paper));
+}
+.handoff::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ink) / 0.09);
+}
+.handoff > img {
+  position: relative;
+  opacity: 0;
+}
+.handoff:not([data-phase="loading"]) > img {
+  opacity: 1;
+}
+.handoff[data-phase="done"]::before {
+  display: none;
+}
+.handoff-shimmer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -30%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+}
+:root:not(.dark) .handoff-shimmer {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.9), transparent);
+}
+.handoff[data-phase="loading"][data-visible="true"] .handoff-shimmer {
+  animation: shimmer 1.2s linear infinite;
+}
+.handoff[data-phase="reveal"] .handoff-shimmer {
+  animation: shimmer 0.8s cubic-bezier(0.45, 0.1, 0.4, 1) both;
+}
+.handoff[data-phase="reveal"] > img {
+  -webkit-mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 300% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 300% 100% no-repeat;
+  animation: handoff 0.8s cubic-bezier(0.45, 0.1, 0.4, 1) both;
+}
+@keyframes shimmer {
+  from { left: -30%; }
+  to { left: 100%; }
+}
+@keyframes handoff {
+  from { -webkit-mask-position: 82.5% 0; mask-position: 82.5% 0; }
+  to { -webkit-mask-position: 17.5% 0; mask-position: 17.5% 0; }
+}
+
+/* Button to progress */
+.progress-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+.progress-button[data-phase="busy"] {
+  cursor: progress;
+}
+.progress-shape {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--ink));
+  transition:
+    inset 0.45s var(--ease-spring),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.progress-shape[data-variant="solid"] {
+  background: rgb(var(--ink));
+}
+.progress-button:hover .progress-shape,
+.progress-button[data-phase="done"] .progress-shape {
+  background: rgb(var(--signal));
+  border-color: rgb(var(--signal));
+}
+.progress-button[data-phase="busy"] .progress-shape {
+  inset: calc(50% - 4px) 0;
+  background: rgb(var(--ink) / 0.18);
+  border-color: transparent;
+  transition-timing-function: var(--ease-out);
+}
+.progress-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: rgb(var(--signal));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.progress-button[data-phase="busy"] .progress-fill {
+  opacity: 1;
+  transition: transform 0.12s linear;
+}
+.progress-text {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.92);
+  color: rgb(var(--ink));
+  transition:
+    opacity 0.2s,
+    transform 0.35s var(--ease-out),
+    color 0.3s;
+}
+.progress-text[data-show="true"] {
+  opacity: 1;
+  transform: none;
+}
+.progress-shape[data-variant="solid"] ~ * .progress-text,
+.progress-button:hover .progress-text,
+.progress-button[data-phase="done"] .progress-text {
+  color: rgb(var(--paper));
+}
+
+/* Origin-aware menus */
+.origin-menu {
+  position: absolute;
+  top: calc(100% + 0.9rem);
+  right: -1rem;
+  width: 17rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgb(var(--line) / 0.18);
+  background: rgb(var(--paper));
+  padding: 0.4rem;
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.08);
+  transition:
+    transform 0.22s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.18s,
+    visibility 0s 0.22s;
+}
+.origin-menu[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    transform 0.42s var(--ease-out),
+    opacity 0.16s;
+}
+.origin-sheet {
+  visibility: hidden;
+  clip-path: circle(0 at var(--ox, 100%) var(--oy, 0));
+  transition:
+    clip-path 0.4s cubic-bezier(0.5, 0, 0.75, 0),
+    visibility 0s 0.4s;
+}
+.origin-sheet[data-open="true"] {
+  visibility: visible;
+  clip-path: circle(var(--or, 150vmax) at var(--ox, 100%) var(--oy, 0));
+  transition: clip-path 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Search expand */
+.search-expand {
+  position: relative;
+  width: 2.875rem;
+  height: 2.875rem;
+  flex: none;
+  max-width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--line) / 0.3);
+  transition:
+    width 0.55s var(--ease-out),
+    border-color 0.3s;
+}
+.search-expand:hover,
+.search-expand:focus-within {
+  border-color: rgb(var(--signal));
+}
+.search-expand[data-open="true"] {
+  width: min(22rem, calc(100vw - 2.5rem));
+}
+.search-expand input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 3rem 0 1.25rem;
+  font-size: 1rem;
+  outline: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+.search-expand[data-open="true"] input {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s 0.18s;
+}
+.search-expand input::placeholder {
+  color: rgb(var(--muted) / 0.8);
+}
+.search-expand button {
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  display: grid;
+  width: 2.875rem;
+  height: 2.875rem;
+  place-items: center;
+  border-radius: 999px;
+}
+.search-icon {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+  transition:
+    opacity 0.2s,
+    transform 0.35s var(--ease-out);
+}
+.search-icon[data-show="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.squash-toggle:focus-visible,
+.hold-button:focus-visible,
+.progress-button:focus-visible,
+.search-expand button:focus-visible {
+  outline: 2px solid rgb(var(--signal));
+  outline-offset: 3px;
+}
+
+/* Jumping to a mission opens it at once, so the scroll target does not move on the way. */
+.instant-accordion .accordion,
+.instant-accordion .reveal {
+  transition: none;
+}

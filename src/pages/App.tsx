@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import incidentGuided from "../assets/incident-guided.webp";
 import incidentGuided1200 from "../assets/incident-guided-1200.webp";
 import incidentGuided800 from "../assets/incident-guided-800.webp";
@@ -40,6 +41,13 @@ import emsiLogo from "../assets/schools/emsi.webp";
 import polytechLogo from "../assets/schools/polytech-lyon.webp";
 import { ArrowLink } from "../components/ArrowLink";
 import { Clock } from "../components/Clock";
+import { DownloadButton } from "../components/motion/DownloadButton";
+import { Glide } from "../components/motion/Glide";
+import { HandoffImage } from "../components/motion/HandoffImage";
+import { HoldButton } from "../components/motion/HoldButton";
+import { Magnetic } from "../components/motion/Magnetic";
+import { ProgressFace } from "../components/motion/ProgressFace";
+import { SearchExpand } from "../components/motion/SearchExpand";
 import { Navbar } from "../components/Navbar";
 import { Rich } from "../components/Rich";
 import { SectionHeader } from "../components/SectionHeader";
@@ -50,16 +58,20 @@ import {
   contactFormKey,
   cvHref,
   dealWatcher,
+  dealWatcherStack,
   education,
   email,
   github,
   jobWatcher,
+  jobWatcherStack,
   type Language,
   linkedin,
   phone,
   portfolio,
   skills,
 } from "../data/portfolio";
+import { trackProgress } from "../lib/motion";
+import { findUsage } from "../lib/techSearch";
 import { useReveal } from "../lib/useReveal";
 
 type Content = (typeof portfolio)[Language];
@@ -106,6 +118,7 @@ function App() {
     return saved === "en" || saved === "fr" ? saved : "fr";
   });
   const [loaded, setLoaded] = useState(false);
+  const [mission, setMission] = useState<number | null>(0);
   const content = portfolio[language];
 
   useEffect(() => {
@@ -122,15 +135,25 @@ function App() {
 
   useReveal(language);
 
+  function goToMission(index: number) {
+    const root = document.documentElement;
+    root.classList.add("instant-accordion");
+    flushSync(() => setMission(index));
+    const target = document.getElementById(`mission-${index}`);
+    target?.classList.add("is-in");
+    target?.scrollIntoView();
+    root.classList.remove("instant-accordion");
+  }
+
   return (
     <div className={`grain min-h-screen ${loaded ? "is-loaded" : ""}`}>
       <Navbar language={language} onLanguageChange={setLanguage} />
       <main id="home">
         <Hero content={content} />
         <About content={content} />
-        <Experience content={content} />
+        <Experience content={content} open={mission} setOpen={setMission} />
         <Projects content={content} language={language} />
-        <Skills content={content} language={language} />
+        <Skills content={content} language={language} onMission={goToMission} />
         <Education content={content} language={language} />
         <Contact content={content} />
       </main>
@@ -270,9 +293,8 @@ function About({ content }: { content: Content }) {
 
 /* ------------------------------------------------------------ Experience */
 
-function Experience({ content }: { content: Content }) {
+function Experience({ content, open, setOpen }: { content: Content; open: number | null; setOpen: (index: number | null) => void }) {
   const { experienceIntro: intro, experience, ui } = content;
-  const [open, setOpen] = useState<number | null>(0);
 
   return (
     <section id="experience" className="scroll-mt-16 band py-24 sm:py-36">
@@ -301,7 +323,7 @@ function Experience({ content }: { content: Content }) {
           {experience.map((item, i) => {
             const isOpen = open === i;
             return (
-              <li key={item.client} className="reveal border-b border-line/15" style={delay(i * 70)}>
+              <li key={item.client} id={`mission-${i}`} className="reveal scroll-mt-20 border-b border-line/15" style={delay(i * 70)}>
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
@@ -413,7 +435,7 @@ function Projects({ content, language }: { content: Content; language: Language 
         <SectionHeader index={p.index} eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
 
         {/* Case 01 — Incident platform */}
-        <article className="mt-20">
+        <article id="incident-platform" className="scroll-mt-20 mt-20">
           <CaseHeader n="03.1" kicker={p.kicker} title={p.projectTitle} />
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
@@ -443,7 +465,8 @@ function Projects({ content, language }: { content: Content; language: Language 
             <div className="lg:col-span-7">
               <Frame caption={ui.incidentCaption}>
                 <a href={incidentScreens[incidentView].full} target="_blank" rel="noreferrer" className="block">
-                  <img
+                  <HandoffImage
+                    key={incidentScreens[incidentView].m}
                     src={incidentScreens[incidentView].m}
                     srcSet={`${incidentScreens[incidentView].s} 800w, ${incidentScreens[incidentView].m} 1200w, ${incidentScreens[incidentView].full} 2000w`}
                     sizes="(min-width: 1024px) 55vw, 92vw"
@@ -455,16 +478,15 @@ function Projects({ content, language }: { content: Content; language: Language 
                   />
                 </a>
               </Frame>
-              <div className="mt-3 grid grid-cols-4 gap-2" role="group" aria-label={p.projectTitle}>
+              <div className="relative mt-3 grid grid-cols-4 gap-2" role="group" aria-label={p.projectTitle}>
                 {incidentScreens.map((screen, i) => (
                   <button
-                    key={screen.label}
+                    key={i}
+                    data-glide
                     type="button"
                     onClick={() => setIncidentView(i)}
                     aria-pressed={incidentView === i}
-                    className={`overflow-hidden rounded-[0.35rem] border text-left transition-colors ${
-                      incidentView === i ? "border-ink" : "hairline hover:border-signal"
-                    }`}
+                    className="overflow-hidden rounded-[0.35rem] border hairline text-left transition-colors hover:border-signal"
                   >
                     <img src={screen.s} alt="" className="aspect-[16/10] w-full object-cover object-left-top" width={800} height={500} loading="lazy" />
                     <span className="block border-t hairline px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
@@ -472,6 +494,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                     </span>
                   </button>
                 ))}
+                <Glide active={incidentView} className="rounded-[0.35rem] border-2 border-ink" />
               </div>
             </div>
           </div>
@@ -479,7 +502,7 @@ function Projects({ content, language }: { content: Content; language: Language 
         </article>
 
         {/* Case 02 — JobWatcher */}
-        <article className="mt-32">
+        <article id="jobwatcher" className="scroll-mt-20 mt-32">
           <CaseHeader n="03.2" kicker={jobs.eyebrow} title="JobWatcher" />
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
@@ -493,7 +516,8 @@ function Projects({ content, language }: { content: Content; language: Language 
                   </span>
                 </div>
                 <a href={jobScreens[jobView].full} target="_blank" rel="noreferrer" className="block">
-                  <img
+                  <HandoffImage
+                    key={jobScreens[jobView].src}
                     src={jobScreens[jobView].src}
                     srcSet={`${jobScreens[jobView].src} 1000w, ${jobScreens[jobView].full} ${jobScreens[jobView].w}w`}
                     sizes="(min-width: 1024px) 55vw, 92vw"
@@ -505,15 +529,17 @@ function Projects({ content, language }: { content: Content; language: Language 
                   />
                 </a>
               </figure>
-              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="JobWatcher screenshots">
+              <div className="relative mt-3 flex flex-wrap gap-2" role="group" aria-label="JobWatcher screenshots">
+                <Glide active={jobView} className="rounded-full bg-ink" />
                 {jobScreens.map((screen, i) => (
                   <button
-                    key={screen.label}
+                    key={i}
+                    data-glide
                     type="button"
                     onClick={() => setJobView(i)}
                     aria-pressed={jobView === i}
-                    className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
-                      jobView === i ? "border-ink bg-ink text-paper" : "hairline text-muted hover:border-signal hover:text-ink"
+                    className={`relative rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-300 ${
+                      jobView === i ? "border-transparent text-paper" : "hairline text-muted hover:border-signal hover:text-ink"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")} {screen.label}
@@ -540,7 +566,7 @@ function Projects({ content, language }: { content: Content; language: Language 
               <dl className="mt-10 space-y-5 border-t hairline pt-6">
                 <MetaRow
                   label={ui.stack}
-                  value={["Python", "FastAPI", "SQLite", "MCP", "OAuth 2.1", "Claude", "Docker Compose", "Cloudflare", "GitHub Actions", "Telegram"].join(" · ")}
+                  value={jobWatcherStack.join(" · ")}
                 />
               </dl>
             </div>
@@ -558,7 +584,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                 {jobPhones.map((src, i) => (
                   <figure key={src} className="reveal w-[62%] shrink-0 snap-start sm:w-auto" style={delay(i * 80)}>
                     <a href={src} target="_blank" rel="noreferrer" className="block rounded-[1.7rem] border border-white/10 bg-[#0b0f13] p-1.5 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)]">
-                      <img src={src} alt={`JobWatcher: ${jobs.telegram.phones[i]}`} className="aspect-[6/13] w-full rounded-[1.3rem] object-cover object-top" width={600} height={1300} loading="lazy" />
+                      <HandoffImage wrapperClassName="rounded-[1.3rem]" src={src} alt={`JobWatcher: ${jobs.telegram.phones[i]}`} className="aspect-[6/13] w-full rounded-[1.3rem] object-cover object-top" width={600} height={1300} loading="lazy" />
                     </a>
                     <figcaption className="mt-3 font-mono text-[11px] uppercase leading-5 tracking-[0.08em] text-muted">
                       <span className="text-signal">{String(i + 1).padStart(2, "0")}</span> {jobs.telegram.phones[i]}
@@ -575,7 +601,7 @@ function Projects({ content, language }: { content: Content; language: Language 
             <div className="mt-5">
               <Frame caption={jobs.architectureCaption}>
                 <a href={jobArchitecture} target="_blank" rel="noreferrer" className="block">
-                  <img
+                  <HandoffImage
                     src={jobArchitecture1200}
                     srcSet={`${jobArchitecture1200} 1200w, ${jobArchitecture} 2080w`}
                     sizes="92vw"
@@ -605,7 +631,7 @@ function Projects({ content, language }: { content: Content; language: Language 
             <div className="lg:col-span-7">
               <Frame caption={jobs.deploy.caption}>
                 <a href={jobCicd} target="_blank" rel="noreferrer" className="block">
-                  <img src={jobCicd} alt={jobs.deploy.title} className="w-full" width={1344} height={1038} loading="lazy" />
+                  <HandoffImage src={jobCicd} alt={jobs.deploy.title} className="w-full" width={1344} height={1038} loading="lazy" />
                 </a>
               </Frame>
             </div>
@@ -614,7 +640,7 @@ function Projects({ content, language }: { content: Content; language: Language 
         </article>
 
         {/* Case 03 — PS5 Deals Watcher */}
-        <article className="mt-32">
+        <article id="ps5-watcher" className="scroll-mt-20 mt-32">
           <CaseHeader n="03.3" kicker={watcher.eyebrow} title={watcher.title} />
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
@@ -639,13 +665,13 @@ function Projects({ content, language }: { content: Content; language: Language 
                 </ol>
               </div>
               <dl className="mt-10 space-y-5 border-t hairline pt-6">
-                <MetaRow label={ui.stack} value={["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Playwright", "Telegram"].join(" · ")} />
+                <MetaRow label={ui.stack} value={dealWatcherStack.join(" · ")} />
               </dl>
             </div>
             <div className="lg:col-span-7">
               <Frame caption={ui.watcherCaption}>
                 <a href={watcherScreenshot} target="_blank" rel="noreferrer">
-                  <img
+                  <HandoffImage
                     src={watcherScreenshot900}
                     alt={language === "fr" ? "Capture réelle du tableau de bord PS5 Deals Watcher" : "Actual PS5 Deals Watcher dashboard screenshot"}
                     className="max-h-[560px] w-full object-cover object-top"
@@ -732,8 +758,12 @@ function Notes({ title, items, note }: { title: string; items: string[]; note: s
 
 /* ---------------------------------------------------------------- Skills */
 
-function Skills({ content, language }: { content: Content; language: Language }) {
+function Skills({ content, language, onMission }: { content: Content; language: Language; onMission: (index: number) => void }) {
   const { skillsIntro: intro } = content;
+  const [query, setQuery] = useState("");
+  const { isMatch, usage, listed } = findUsage(query, content, language);
+  const searching = query.trim() !== "";
+  const chip = "inline-block rounded-full border border-line/25 px-3 py-1.5 text-sm transition-colors hover:border-signal hover:text-signal";
   return (
     <section id="skills" className="scroll-mt-16 border-t hairline py-24 sm:py-36">
       <div className="shell">
@@ -750,6 +780,42 @@ function Skills({ content, language }: { content: Content; language: Language })
         </div>
 
         <div className="mt-16">
+          <SearchExpand
+            label={intro.search.label}
+            placeholder={intro.search.placeholder}
+            clearLabel={intro.search.clear}
+            value={query}
+            onChange={setQuery}
+          />
+          <div className="accordion" data-open={searching}>
+            <div role="status">
+              {searching && (
+                <div className="flex flex-wrap items-center gap-2 pt-5">
+                  {usage.length > 0 ? (
+                    <>
+                      <span className="label mr-2">{intro.search.usedIn}</span>
+                      {usage.map((hit) =>
+                        hit.mission === undefined ? (
+                          <a key={hit.label} href={hit.href} className={chip}>
+                            {hit.label}
+                          </a>
+                        ) : (
+                          <button key={hit.label} type="button" onClick={() => onMission(hit.mission!)} className={chip}>
+                            {hit.label}
+                          </button>
+                        ),
+                      )}
+                    </>
+                  ) : (
+                    <span className="text-base text-muted">{listed ? intro.search.listed : intro.search.none}</span>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8">
           {skills.map((group, i) => (
             <div key={group.group} className="reveal group grid gap-3 border-t hairline py-6 md:grid-cols-12 md:gap-8" style={delay(i * 40)}>
               <p className="label pt-2 md:col-span-3">
@@ -760,7 +826,13 @@ function Skills({ content, language }: { content: Content; language: Language })
               <p className="text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.45] md:col-span-9">
                 {group.items.map((item, j) => (
                   <span key={item}>
-                    <span className="transition-colors duration-300 hover:text-signal">{item}</span>
+                    <span
+                      className={`transition-[color,opacity] duration-300 hover:text-signal ${
+                        searching ? (isMatch(item) ? "text-signal" : "opacity-30") : ""
+                      }`}
+                    >
+                      {item}
+                    </span>
                     {j < group.items.length - 1 ? (
                       <>
                         {"\u00a0"}
@@ -883,14 +955,7 @@ function Contact({ content }: { content: Content }) {
               <a href={`mailto:${email}`} className="link-underline text-lg">
                 {email}
               </a>
-              <a
-                href={cvHref}
-                download
-                className="group inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-signal hover:text-paper"
-              >
-                {ui.downloadCv}
-                <ArrowDown size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
-              </a>
+              <DownloadButton href={cvHref} label={ui.downloadCv} busyLabel={ui.downloadingCv} doneLabel={ui.downloadedCv} />
             </div>
           </div>
           <dl className="lg:col-span-5 lg:col-start-8">
@@ -922,10 +987,31 @@ function Contact({ content }: { content: Content }) {
 
 function ContactForm({ content }: { content: Content }) {
   const f = content.contact.form;
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "cleared" | "error">("idle");
+  const [progress, setProgress] = useState(0);
+  const [celebrate, setCelebrate] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const phase = state === "sending" ? "busy" : celebrate ? "done" : "idle";
+
+  useEffect(() => {
+    if (!celebrate) return;
+    const id = window.setTimeout(() => setCelebrate(false), 1800);
+    return () => window.clearTimeout(id);
+  }, [celebrate]);
+
+  function clear() {
+    const form = formRef.current;
+    if (!form) return;
+    form.reset();
+    setDirty(false);
+    setState("cleared");
+    form.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (state === "sending") return;
     const form = e.currentTarget;
     const data = new FormData(form);
     if (data.get("botcheck")) return;
@@ -939,8 +1025,9 @@ function ContactForm({ content }: { content: Content }) {
       return;
     }
 
+    setProgress(0);
     setState("sending");
-    try {
+    const send = async () => {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -955,8 +1042,13 @@ function ContactForm({ content }: { content: Content }) {
       });
       const json = await res.json();
       if (!json.success) throw new Error(json.message);
+    };
+    try {
+      await trackProgress(send(), setProgress);
       setState("sent");
+      setCelebrate(true);
       form.reset();
+      setDirty(false);
     } catch {
       setState("error");
     }
@@ -966,7 +1058,15 @@ function ContactForm({ content }: { content: Content }) {
     "mt-2 block w-full border-0 border-b border-line/30 bg-transparent px-0 py-2 text-lg text-ink placeholder:text-muted/70 focus:border-signal focus:outline-none focus:ring-0";
 
   return (
-    <form onSubmit={onSubmit} className="reveal mt-12 max-w-xl">
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      onInput={(e) => {
+        const data = new FormData(e.currentTarget);
+        setDirty(["name", "email", "message"].some((key) => data.get(key)));
+        if (state !== "sending") setState("idle");
+      }}
+      className="reveal mt-12 max-w-xl">
       <p className="label">{f.intro}</p>
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <label className="block">
@@ -984,16 +1084,26 @@ function ContactForm({ content }: { content: Content }) {
       </label>
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="mt-8 flex flex-wrap items-center gap-5">
-        <button
-          type="submit"
-          disabled={state === "sending"}
-          className="group inline-flex items-center gap-3 rounded-full border border-ink px-6 py-3 text-sm font-medium transition-colors hover:border-signal hover:bg-signal hover:text-paper disabled:opacity-60"
-        >
-          {state === "sending" ? f.sending : f.send}
-          <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </button>
+        <Magnetic>
+          <button type="submit" aria-disabled={state === "sending"} className="progress-button group" data-phase={phase}>
+            <ProgressFace
+              phase={phase}
+              progress={progress}
+              variant="outline"
+              doneLabel={f.sentShort}
+              label={
+                <>
+                  {f.send}
+                  <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </>
+              }
+            />
+          </button>
+        </Magnetic>
+        {dirty && state !== "sending" && <HoldButton label={f.clear} confirmLabel={f.clearConfirm} onConfirm={clear} />}
         <p role="status" aria-live="polite" className={`text-base ${state === "error" ? "text-signal" : "text-ink/80"}`}>
-          {state === "sent" ? f.sent : state === "error" ? f.error : ""}
+          {state === "sending" ? <span className="sr-only">{f.sending}</span> : null}
+          {state === "sent" ? f.sent : state === "cleared" ? f.cleared : state === "error" ? f.error : ""}
         </p>
       </div>
     </form>
