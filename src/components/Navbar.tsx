@@ -1,6 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type Language, navItems, portfolio } from "../data/portfolio";
 import { Clock } from "./Clock";
+import { ContactMenu } from "./ContactMenu";
+import { Glide } from "./motion/Glide";
+import { ThemeToggle } from "./motion/ThemeToggle";
+
+const languages = ["fr", "en"] as const;
 
 type NavbarProps = {
   language: Language;
@@ -10,6 +15,8 @@ type NavbarProps = {
 export function Navbar({ language, onLanguageChange }: NavbarProps) {
   const ui = portfolio[language].ui;
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [dark, setDark] = useState(() => localStorage.getItem("theme") !== "light");
 
@@ -28,12 +35,33 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+
+  function toggleMenu() {
+    if (!open && menuButton.current && sheet.current) {
+      const b = menuButton.current.getBoundingClientRect();
+      const s = sheet.current.getBoundingClientRect();
+      const x = b.left + b.width / 2 - s.left;
+      const y = b.top + b.height / 2 - s.top;
+      sheet.current.style.setProperty("--ox", `${x}px`);
+      sheet.current.style.setProperty("--oy", `${y}px`);
+      sheet.current.style.setProperty("--or", `${Math.hypot(Math.max(x, s.width - x), s.height - y)}px`);
+    }
+    setOpen(!open);
+  }
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${
-        scrolled || open ? "border-b hairline bg-paper/85 backdrop-blur-md" : "border-b border-transparent"
+        scrolled || open ? `border-b hairline ${open ? "bg-paper" : "bg-paper/85 backdrop-blur-md"}` : "border-b border-transparent"
       }`}
     >
       <nav className="shell flex h-16 items-center justify-between gap-6">
@@ -47,10 +75,14 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
         <ol className="hidden items-center gap-7 lg:flex">
           {navItems[language].map((item, i) => (
             <li key={item.href}>
-              <a href={item.href} className="flex items-baseline gap-1.5 text-sm">
-                <span className="font-mono text-[10px] text-muted">0{i + 1}</span>
-                <span className="link-underline">{item.label}</span>
-              </a>
+              {item.href === "#contact" ? (
+                <ContactMenu language={language} index={i + 1} label={item.label} />
+              ) : (
+                <a href={item.href} className="flex items-baseline gap-1.5 text-sm">
+                  <span className="font-mono text-[10px] text-muted">0{i + 1}</span>
+                  <span className="link-underline">{item.label}</span>
+                </a>
+              )}
             </li>
           ))}
         </ol>
@@ -59,44 +91,29 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
           <span className="label hidden xl:inline-flex xl:items-center xl:gap-2">
             {ui.localTime} <Clock />
           </span>
-          <div className="flex items-center font-mono text-[11px] uppercase tracking-[0.14em]">
-            {(["fr", "en"] as const).map((item, i) => (
-              <span key={item} className="flex items-center">
-                {i > 0 ? <span className="px-1 text-muted">/</span> : null}
-                <button
-                  type="button"
-                  onClick={() => onLanguageChange(item)}
-                  className={`transition-colors ${language === item ? "text-ink" : "text-muted hover:text-ink"}`}
-                  aria-pressed={language === item}
-                >
-                  {item}
-                </button>
-              </span>
+          <div className="relative flex items-center rounded-full border border-line/20 p-0.5 font-mono text-[11px] uppercase tracking-[0.1em]">
+            <Glide active={languages.indexOf(language)} className="rounded-full bg-ink" />
+            {languages.map((item) => (
+              <button
+                key={item}
+                type="button"
+                data-glide
+                onClick={() => onLanguageChange(item)}
+                className={`relative rounded-full px-2.5 py-1 leading-4 transition-colors duration-300 ${language === item ? "text-paper" : "text-muted hover:text-ink"}`}
+                aria-pressed={language === item}
+              >
+                {item}
+              </button>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => setDark((value) => !value)}
-            className="group relative h-5 w-9 rounded-full border border-line/30 transition-colors hover:border-signal"
-            aria-label={ui.theme}
-          >
-            <span
-              className={`absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-ink transition-all duration-500 group-hover:bg-signal ${
-                dark ? "left-[1.15rem]" : "left-1"
-              }`}
-            />
-          </button>
-          <button type="button" onClick={() => setOpen((value) => !value)} className="label text-ink lg:hidden" aria-expanded={open}>
+          <ThemeToggle on={dark} onToggle={() => setDark((value) => !value)} label={ui.theme} />
+          <button type="button" ref={menuButton} onClick={toggleMenu} className="label text-ink lg:hidden" aria-expanded={open}>
             {open ? ui.close : ui.menu}
           </button>
         </div>
       </nav>
 
-      <div
-        className={`overflow-hidden transition-[max-height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
-          open ? "max-h-[100svh]" : "max-h-0"
-        }`}
-      >
+      <div ref={sheet} className="origin-sheet absolute inset-x-0 top-full bg-paper lg:hidden" data-open={open}>
         <ol className="shell flex h-[calc(100svh-4rem)] flex-col justify-center gap-2 pb-16">
           {navItems[language].map((item, i) => (
             <li key={item.href} className="border-b hairline">

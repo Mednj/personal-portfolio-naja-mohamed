@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { Analytics } from "@vercel/analytics/react";
 import App from "./pages/App";
 import "./styles.css";
+import "./micro.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

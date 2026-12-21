@@ -44,6 +44,11 @@ export const portfolio = {
       theme: "Theme",
       backToTop: "Back to top",
       downloadCv: "Download CV",
+      downloadingCv: "Downloading the CV",
+      downloadedCv: "Downloaded",
+      sendMessage: "Send a message",
+      copyEmail: "Copy email address",
+      copied: "Copied",
       illustration: "Illustration",
       incidentCaption: "Actual screenshots of the live demo (offline demo mode), December 2026. Select a view; click to enlarge.",
       watcherCaption: "Actual screenshot of an empty local instance (October 2026). Click to open the full capture.",
@@ -168,6 +173,14 @@ export const portfolio = {
       index: "04",
       eyebrow: "Expertise",
       title: "A backend toolkit for systems that *cannot* go down.",
+      search: {
+        label: "Search a technology",
+        placeholder: "Kafka, Java, Docker…",
+        clear: "Clear and close the search",
+        usedIn: "Used in",
+        listed: "Part of the everyday toolkit, highlighted below.",
+        none: "Nothing on this site matches that search.",
+      },
     },
     educationIntro: {
       index: "05",
@@ -220,6 +233,10 @@ export const portfolio = {
         messagePlaceholder: "A role, a project or a question.",
         send: "Send message",
         sending: "Sending…",
+        sentShort: "Sent",
+        clear: "Hold to clear",
+        clearConfirm: "Press again to clear",
+        cleared: "The form is empty again.",
         sent: "Thanks, your message is on its way. I'll reply by email.",
         error: "Something went wrong. Please email me directly.",
         orDirect: "Or write directly",
@@ -241,6 +258,11 @@ export const portfolio = {
       theme: "Thème",
       backToTop: "Haut de page",
       downloadCv: "Télécharger le CV",
+      downloadingCv: "Téléchargement du CV",
+      downloadedCv: "Téléchargé",
+      sendMessage: "Envoyer un message",
+      copyEmail: "Copier l’adresse email",
+      copied: "Copié",
       illustration: "Illustration",
       incidentCaption: "Captures réelles de la démo en ligne (mode démo hors ligne), décembre 2026. Choisir une vue ; cliquer pour agrandir.",
       watcherCaption: "Capture réelle d’une instance locale vide (octobre 2026). Cliquer pour ouvrir la capture complète.",
@@ -365,6 +387,14 @@ export const portfolio = {
       index: "04",
       eyebrow: "Expertise",
       title: "Une boîte à outils backend pour des systèmes qui ne *peuvent* pas tomber.",
+      search: {
+        label: "Chercher une technologie",
+        placeholder: "Kafka, Java, Docker…",
+        clear: "Effacer et fermer la recherche",
+        usedIn: "Utilisé dans",
+        listed: "Fait partie de la boîte à outils, en évidence ci-dessous.",
+        none: "Rien sur ce site ne correspond à cette recherche.",
+      },
     },
     educationIntro: {
       index: "05",
@@ -417,6 +447,10 @@ export const portfolio = {
         messagePlaceholder: "Un poste, un projet ou une question.",
         send: "Envoyer",
         sending: "Envoi…",
+        sentShort: "Envoyé",
+        clear: "Maintenir pour effacer",
+        clearConfirm: "Appuyer encore pour effacer",
+        cleared: "Le formulaire est de nouveau vide.",
         sent: "Merci, votre message est bien parti. Je vous réponds par email.",
         error: "Une erreur est survenue. Écrivez-moi directement par email.",
         orDirect: "Ou écrivez directement",
@@ -462,6 +496,9 @@ export const skills = [
     items: ["Angular", "TypeScript"],
   },
 ];
+
+export const jobWatcherStack = ["Python", "FastAPI", "SQLite", "MCP", "OAuth 2.1", "Claude", "Docker Compose", "Cloudflare", "GitHub Actions", "Telegram"];
+export const dealWatcherStack = ["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Playwright", "Telegram"];
 
 export const education = {
   en: [
