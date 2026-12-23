@@ -5,14 +5,15 @@ import sheetUrl from "../../assets/portrait-points.webp";
 import { prefersReducedMotion } from "../../lib/motion";
 
 /*
- * portrait-points.webp holds two squares side by side: the photo, and its depth map
- * (black = background, brighter = closer to the viewer).
+ * portrait-points.webp holds three squares side by side: the photo with its backdrop removed, its
+ * depth map (brighter = closer to the viewer) and its cutout mask.
  */
 
 const vertexShader = `
 attribute vec2 aPlace;
 attribute vec3 aColor;
 attribute float aDepth;
+attribute float aCover;
 attribute vec3 aSeed;
 uniform vec2 uTurn;
 uniform vec2 uPointer;
@@ -23,7 +24,9 @@ uniform float uDark;
 varying vec3 vColor;
 
 void main() {
-  vec3 p = vec3(aPlace, (aDepth - 0.6) * 0.72);
+  vec3 p = vec3(aPlace, (aDepth - 0.6) * 0.6);
+  // Cancels the perspective when the portrait faces forward, so at rest it matches the photo exactly.
+  p.xy *= 1.0 - p.z * 0.2;
 
   float s = clamp(uSpread * 1.7 - aSeed.x * 0.7, 0.0, 1.0);
   float angle = aSeed.y * 6.2832;
@@ -34,22 +37,24 @@ void main() {
   p = vec3(p.x, cx * p.y + sx * p.z, cx * p.z - sx * p.y);
 
   vec2 away = p.xy - uPointer;
-  float push = uPush * exp(-dot(away, away) / 0.05);
-  p.xy += away / (length(away) + 0.05) * push * 0.045;
-  p.z += push * (0.1 + 0.4 * aSeed.z);
+  // Only the neck and shoulders ripple under the pointer; the face and hair stay intact.
+  float push = uPush * exp(-dot(away, away) / 0.05) * smoothstep(0.02, -0.12, aPlace.y);
+  p.xy += vec2(cos(angle), sin(angle)) * push * aSeed.z * 0.09;
+  p.z += push * aSeed.z * 0.12;
 
-  float w = 1.0 - p.z * 0.28;
+  float w = 1.0 - p.z * 0.2;
   gl_Position = vec4(p.xy * 0.8, -p.z * 0.4 * w, w);
 
   float edge = smoothstep(-1.0, -0.62, aPlace.y) * smoothstep(1.0, 0.8, abs(aPlace.x));
-  float tone = dot(aColor, vec3(0.3, 0.59, 0.11));
-  float ink = mix(1.12 - 0.42 * tone, 0.68 + 0.42 * tone, uDark);
   vec2 border = abs(gl_Position.xy / w);
   float inside = smoothstep(1.0, 0.7, max(border.x, border.y));
-  gl_PointSize = uSize * ink * step(aSeed.z * 0.92, edge) * mix(1.0, 0.55 * inside, s) / w;
+  // GL draws a size of 0 as one pixel, so faded points move out of view instead.
+  if (aSeed.z * 0.92 > edge) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+  float stretch = 1.0 + abs(uTurn.x) * 1.8;
+  gl_PointSize = uSize * aCover * stretch * mix(1.0, inside, s) / w;
 
-  vec3 onDark = pow(aColor, vec3(0.62)) * 0.94 + 0.05;
-  vec3 onLight = aColor * 0.86;
+  vec3 onDark = pow(aColor, vec3(0.9));
+  vec3 onLight = aColor * 0.97;
   vColor = mix(onLight, onDark, uDark);
 }`;
 
@@ -67,26 +72,27 @@ function loadImage(src: string) {
   return image.decode().then(() => image);
 }
 
-/** Samples the sheet on a jittered grid: x, y, r, g, b, depth, then three random seeds per point. */
+/** Samples the sheet on a jittered grid: x, y, r, g, b, depth, cover, then three random seeds per point. */
 function samplePoints(image: HTMLImageElement, grid: number) {
   const size = image.naturalHeight;
   const canvas = document.createElement("canvas");
-  canvas.width = size * 2;
+  canvas.width = size * 3;
   canvas.height = size;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("2D canvas unavailable");
   context.drawImage(image, 0, 0);
-  const { data } = context.getImageData(0, 0, size * 2, size);
+  const { data } = context.getImageData(0, 0, size * 3, size);
   const points: number[] = [];
   for (let row = 0; row < grid; row++) {
     for (let column = 0; column < grid; column++) {
-      const x = (column + 0.5 + (Math.random() - 0.5) * 0.5) / grid;
-      const y = (row + 0.5 + (Math.random() - 0.5) * 0.5) / grid;
-      const pixel = (Math.floor(y * size) * size * 2 + Math.floor(x * size)) * 4;
+      const x = (column + 0.5 + (Math.random() - 0.5) * 0.15) / grid;
+      const y = (row + 0.5 + (Math.random() - 0.5) * 0.15) / grid;
+      const pixel = (Math.floor(y * size) * size * 3 + Math.floor(x * size)) * 4;
       const depth = data[pixel + size * 4];
-      if (depth < 14) continue;
+      const cover = data[pixel + size * 8] / 255;
+      if (cover < 0.15) continue;
       points.push(x * 2 - 1, 1 - y * 2, data[pixel] / 255, data[pixel + 1] / 255, data[pixel + 2] / 255);
-      points.push(depth / 255, Math.random(), Math.random(), Math.random());
+      points.push(depth / 255, 0.45 + 0.55 * cover, Math.random(), Math.random(), Math.random());
     }
   }
   return new Float32Array(points);
@@ -114,18 +120,18 @@ const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, v
 function startPortrait(canvas: HTMLCanvasElement, image: HTMLImageElement, onLost: () => void) {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false });
   if (!gl) throw new Error("WebGL unavailable");
-  const grid = canvas.clientWidth < 480 ? 170 : 220;
+  const grid = canvas.clientWidth < 520 ? 300 : 440;
   const points = samplePoints(image, grid);
-  const count = points.length / 9;
+  const count = points.length / 10;
   const program = createProgram(gl);
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
   let offset = 0;
-  for (const [name, length] of [["aPlace", 2], ["aColor", 3], ["aDepth", 1], ["aSeed", 3]] as const) {
+  for (const [name, length] of [["aPlace", 2], ["aColor", 3], ["aDepth", 1], ["aCover", 1], ["aSeed", 3]] as const) {
     const location = gl.getAttribLocation(program, name);
     gl.enableVertexAttribArray(location);
-    gl.vertexAttribPointer(location, length, gl.FLOAT, false, 36, offset * 4);
+    gl.vertexAttribPointer(location, length, gl.FLOAT, false, 40, offset * 4);
     offset += length;
   }
   gl.enable(gl.DEPTH_TEST);
@@ -139,7 +145,7 @@ function startPortrait(canvas: HTMLCanvasElement, image: HTMLImageElement, onLos
 
   const pointer = { x: 0, y: 0 };
   const target = { turnX: 0, turnY: 0, x: 0, y: 0, push: 0 };
-  const now = { turnX: -0.5, turnY: 0, x: 0, y: 0, push: 0, intro: 1 };
+  const now = { turnX: -0.3, turnY: 0, x: 0, y: 0, push: 0, intro: 1 };
   let swayFrom = 0;
   let scrolled = 0;
   let frame = 0;
@@ -161,16 +167,16 @@ function startPortrait(canvas: HTMLCanvasElement, image: HTMLImageElement, onLos
 
     // A slow turn that fades out, so the depth shows even before anyone touches it.
     const age = (time - swayFrom) / 1000;
-    const swaying = age < 9 ? Math.sin(age * 1.5) * 0.34 * Math.exp(-age / 3.2) : 0;
+    const swaying = age < 9 ? Math.sin(age * 1.5) * 0.2 * Math.exp(-age / 3.2) : 0;
     const spread = Math.max(now.intro ** 3, scrolled * 0.75);
 
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform2f(uTurn, now.turnX + swaying + scrolled * 0.6, now.turnY);
+    gl.uniform2f(uTurn, now.turnX + swaying + scrolled * 0.4, now.turnY);
     gl.uniform2f(uPointer, now.x, now.y);
     gl.uniform1f(uPush, now.push);
     gl.uniform1f(uSpread, spread);
-    gl.uniform1f(uSize, (canvas.width * 0.8 * 1.12) / grid);
+    gl.uniform1f(uSize, (canvas.width * 0.8 * 1.6) / grid);
     gl.uniform1f(uDark, document.documentElement.classList.contains("dark") ? 1 : 0);
     gl.drawArrays(gl.POINTS, 0, count);
 
@@ -192,8 +198,8 @@ function startPortrait(canvas: HTMLCanvasElement, image: HTMLImageElement, onLos
     pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     pointer.y = 1 - ((e.clientY - r.top) / r.height) * 2;
     const inside = Math.abs(pointer.x) < 1 && Math.abs(pointer.y) < 1;
-    target.turnX = clamp(pointer.x * 0.32, -0.42, 0.42);
-    target.turnY = clamp(-pointer.y * 0.2, -0.24, 0.24);
+    target.turnX = clamp(pointer.x * 0.15, -0.2, 0.2);
+    target.turnY = clamp(-pointer.y * 0.07, -0.09, 0.09);
     target.x = pointer.x / 0.8;
     target.y = pointer.y / 0.8;
     if (now.push < 0.02) Object.assign(now, { x: target.x, y: target.y });
