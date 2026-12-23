@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import incidentGuided from "../assets/incident-guided.webp";
@@ -25,8 +25,6 @@ import jobTelegramActions from "../assets/jobwatcher-telegram-actions.webp";
 import jobCicd from "../assets/jobwatcher-cicd.webp";
 import jobArchitecture from "../assets/jobwatcher-architecture.webp";
 import jobArchitecture1200 from "../assets/jobwatcher-architecture-1200.webp";
-import portrait240 from "../assets/portrait-240.webp";
-import portrait480 from "../assets/portrait-480.webp";
 import watcherScreenshot from "../assets/ps5-watcher.webp";
 import watcherScreenshot900 from "../assets/ps5-watcher-900.webp";
 import absaLogo from "../assets/logos/absa.svg";
@@ -40,14 +38,16 @@ import cpgeLogo from "../assets/schools/cpge.webp";
 import emsiLogo from "../assets/schools/emsi.webp";
 import polytechLogo from "../assets/schools/polytech-lyon.webp";
 import { ArrowLink } from "../components/ArrowLink";
-import { Clock } from "../components/Clock";
 import { DownloadButton } from "../components/motion/DownloadButton";
 import { Glide } from "../components/motion/Glide";
 import { HandoffImage } from "../components/motion/HandoffImage";
 import { HoldButton } from "../components/motion/HoldButton";
 import { Magnetic } from "../components/motion/Magnetic";
+import { ParticlePortrait } from "../components/motion/ParticlePortrait";
 import { ProgressFace } from "../components/motion/ProgressFace";
 import { SearchExpand } from "../components/motion/SearchExpand";
+import { SplitFlap } from "../components/motion/SplitFlap";
+import { JobWatcherLayers } from "../components/JobWatcherLayers";
 import { Navbar } from "../components/Navbar";
 import { Rich } from "../components/Rich";
 import { SectionHeader } from "../components/SectionHeader";
@@ -92,25 +92,6 @@ const schoolLogos: Record<string, { src: string; alt: string; w: number; h: numb
 };
 
 const delay = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
-
-const ticker = [
-  "Java 17",
-  "Spring Boot",
-  "Kafka",
-  "Avro",
-  "Schema Registry",
-  "Kubernetes",
-  "Helm",
-  "gRPC",
-  "PostgreSQL",
-  "Oracle",
-  "Docker",
-  "Python",
-  "FastAPI",
-  "PowerCARD",
-  "Visa",
-  "Mastercard",
-];
 
 function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -167,91 +148,30 @@ function App() {
 function Hero({ content }: { content: Content }) {
   const { hero, ui } = content;
   return (
-    <section className="relative flex flex-col pt-24 md:min-h-[100svh]">
-      <div className="shell flex flex-1 flex-col">
-        <div className="grid grid-cols-2 gap-4 border-b hairline pb-4 md:grid-cols-4">
-          <p className="label">{hero.role}</p>
-          <p className="label hidden md:block">{hero.focus}</p>
-          <p className="label hidden md:block">45.76° N, 4.88° E</p>
-          <p className="label flex items-center justify-end gap-2">
-            <span className="h-1.5 w-1.5 animate-blink rounded-full bg-signal" />
-            {hero.status}
-          </p>
-        </div>
-
-        <h1 className="mt-[4vh] select-none font-medium leading-[0.82] tracking-tightest" aria-label="Mohamed Naja">
-          <span className="mask-line text-[clamp(4.2rem,17.5vw,17rem)]">
-            <span style={delay(100)}>Mohamed</span>
-          </span>
-          <span className="mask-line text-[clamp(4.2rem,17.5vw,17rem)]">
-            <span style={delay(220)}>
-              <span className="flex items-end justify-end gap-[2vw]">
-              <span className="relative mb-[0.08em] hidden aspect-[4/5] w-[clamp(7rem,13vw,13rem)] overflow-hidden rounded-[0.4rem] md:block">
-                <img
-                  src={portrait480}
-                  srcSet={`${portrait240} 240w, ${portrait480} 480w`}
-                  sizes="13vw"
-                  alt=""
-                  className="portrait h-full w-full object-cover object-[50%_20%]"
-                  width={480}
-                  height={480}
-                  fetchPriority="high"
-                />
-              </span>
-              <span>
-                Naja<span className="text-signal">.</span>
-              </span>
-              </span>
+    <section className="overflow-x-clip pb-16 pt-24 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-12">
+      <div className="shell grid gap-x-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+        <div className="relative z-10 lg:col-span-6 lg:self-end">
+          <h1 className="text-[clamp(2.9rem,min(7vw,12vh),6.5rem)] font-medium leading-[0.95] tracking-tightest">
+            <span className="mask-line !pb-[0.2em]">
+              <span style={delay(100)}>Mohamed Naja</span>
             </span>
-          </span>
-        </h1>
-
-        <div className="mt-auto grid gap-10 pb-8 pt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="flex items-start gap-5 lg:col-span-6">
-            <img
-              src={portrait240}
-              alt="Mohamed NAJA"
-              className="portrait aspect-[4/5] w-24 shrink-0 rounded-[0.3rem] object-cover object-[50%_20%] md:hidden"
-              width={240}
-              height={240}
-            />
-            <p className="reveal max-w-xl text-[clamp(1.35rem,2.2vw,2rem)] leading-[1.2] tracking-tight" style={delay(400)}>
-              <Rich text={hero.statement} accent />
-            </p>
+          </h1>
+          <p className="text-[clamp(1.35rem,2.4vw,2.1rem)] leading-tight tracking-tight text-muted">{hero.role}</p>
+          <div className="mt-5 lg:mt-7">
+            <SplitFlap words={hero.flaps} nextLabel={hero.nextFlap} />
           </div>
-          <dl className="grid grid-cols-3 gap-4 lg:col-span-5 lg:col-start-8">
-            {hero.stats.map(([value, label], i) => (
-              <div key={label} className="reveal border-t hairline pt-3" style={delay(480 + i * 80)}>
-                <dt className="sr-only">{label}</dt>
-                <dd className="text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-none tracking-tightest tabular-nums">{value}</dd>
-                <dd className="mt-2 text-sm leading-snug text-muted">{label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
-      </div>
 
-      <div className="border-y hairline">
-        <div className="shell flex items-center gap-6 py-3">
-          <a href="#about" className="label hidden shrink-0 items-center gap-2 text-ink sm:flex">
-            <ArrowDown size={12} /> {ui.scroll}
-          </a>
-          <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
-            <div className="flex w-max animate-marquee gap-8 font-mono text-xs uppercase tracking-[0.1em] text-muted">
-              {[...ticker, ...ticker].map((item, i) => (
-                <span key={i} className="flex items-center gap-8 whitespace-nowrap">
-                  <span>
-                    <span className="text-signal">TX-{String((i % ticker.length) + 1).padStart(4, "0")}</span> {item}{" "}
-                    <span className="text-ink">✓</span>
-                  </span>
-                  <span aria-hidden>/</span>
-                </span>
-              ))}
-            </div>
+        <div className="mx-auto mt-6 w-[min(86%,25rem)] lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mr-0 lg:mt-0 lg:w-full lg:max-w-[min(42rem,74vh)] lg:self-center">
+          <ParticlePortrait alt="Mohamed Naja" />
+        </div>
+
+        <div className="relative z-10 mt-6 lg:col-span-6 lg:mt-8">
+          <p className="max-w-[36ch] text-[clamp(1.2rem,1.7vw,1.5rem)] leading-[1.45]">{hero.statement.replaceAll("*", "")}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <DownloadButton href={cvHref} label={ui.downloadCv} busyLabel={ui.downloadingCv} doneLabel={ui.downloadedCv} />
+            <ArrowLink href="#projects">{hero.projectsLabel}</ArrowLink>
           </div>
-          <span className="label hidden shrink-0 md:inline">
-            {ui.localTime} <Clock />
-          </span>
         </div>
       </div>
     </section>
@@ -261,11 +181,20 @@ function Hero({ content }: { content: Content }) {
 /* ----------------------------------------------------------------- About */
 
 function About({ content }: { content: Content }) {
-  const { about } = content;
+  const { about, hero } = content;
   return (
     <section id="about" className="scroll-mt-16 py-24 sm:py-36">
       <div className="shell">
         <SectionHeader index={about.index} eyebrow={about.eyebrow} title={about.title} />
+        <dl className="mt-14 grid grid-cols-3 gap-4 lg:gap-8">
+          {hero.stats.map(([value, label], i) => (
+            <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 80)}>
+              <dt className="sr-only">{label}</dt>
+              <dd className="text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-none tracking-tightest tabular-nums">{value}</dd>
+              <dd className="mt-2 text-sm leading-snug text-muted">{label}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
           <dl className="order-2 grid grid-cols-2 gap-x-6 gap-y-8 self-start lg:order-1 lg:col-span-3 lg:grid-cols-1">
             {about.facts.map(([label, value], i) => (
@@ -570,6 +499,9 @@ function Projects({ content, language }: { content: Content; language: Language 
                 />
               </dl>
             </div>
+          </div>
+          <div className="-mx-5 mt-16 sm:-mx-8 lg:-mx-12">
+            <JobWatcherLayers language={language} />
           </div>
           {/* Dashboard ↔ Telegram */}
           <div className="mt-20 grid gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-8">

@@ -70,6 +70,9 @@ export const portfolio = {
     },
     hero: {
       role: "Software Engineer",
+      flaps: ["BACKEND", "PAYMENTS", "KAFKA", "CLOUD", "MCP + AI"],
+      nextFlap: "Show the next word",
+      projectsLabel: "See my projects",
       focus: "Cloud & Distributed Systems",
       status: "Based in Lyon, France",
       statement:
@@ -284,6 +287,9 @@ export const portfolio = {
     },
     hero: {
       role: "Ingénieur Logiciel",
+      flaps: ["BACKEND", "PAIEMENTS", "KAFKA", "CLOUD", "MCP + IA"],
+      nextFlap: "Afficher le mot suivant",
+      projectsLabel: "Voir mes projets",
       focus: "Cloud & Systèmes Distribués",
       status: "Basé à Lyon, France",
       statement:
@@ -641,7 +647,7 @@ export const jobWatcher = {
       "Durable alert queue with delivery retries and discovery-to-delivery timing.",
       "Application tracking with statuses, dates, notes and change history.",
       "Per-source health reporting that distinguishes unavailable sources from empty results.",
-      "Remote MCP endpoint at /mcp: Claude on the web or a phone answers \"today's DevOps offers\" or \"is the app healthy?\" through five read-only tools.",
+      "Remote MCP endpoint at /mcp: Claude on the web or a phone answers \"today's DevOps offers\" or \"is the app healthy?\" through six read-only tools.",
       "OAuth 2.1 sign-in with the Job Watcher account (dynamic client registration, PKCE, rotating refresh tokens); each user sees only their own data.",
     ],
     note: "Source coverage depends on result limits and availability. JobTeaser uses an experimental browser adapter; some integrations remain unavailable placeholders.",
@@ -651,6 +657,19 @@ export const jobWatcher = {
     architectureTitle: "Architecture: devices, Claude, Cloudflare and the home server",
     architectureCaption: "Docker Compose on an Ubuntu VM at home, published by Cloudflare. Claude reaches /mcp with an OAuth token; the MCP layer calls the REST API as the signed-in user. Click to enlarge.",
     screensNote: "Current interface · demo data · December 2026",
+    exploded: {
+      title: "What's inside JobWatcher",
+      intro: "You only see one screen, but there are six layers. Scroll to take it apart.",
+      outro: "Back together: six layers, one screen.",
+      layers: [
+        {short: "Dashboard", name: "Dashboard", text: "The part people see: matching offers, saved searches, application tracking and the health of every source."},
+        {short: "Telegram", name: "Telegram alerts", text: "Each match goes straight to the user's own bot. Applied, Not relevant and Block company buttons write back to the account."},
+        {short: "MCP", name: "MCP server for Claude", text: "Claude answers questions about the offers through six read-only tools, signed in with OAuth 2.1."},
+        {short: "API", name: "FastAPI application", text: "One worker per job board scans, matches and removes duplicates, then feeds a queue that retries failed deliveries."},
+        {short: "SQLite", name: "SQLite database", text: "Offers, searches, accounts and the log of every source check, backed up and integrity-checked before each deployment."},
+        {short: "Server", name: "Home server", text: "Docker Compose runs the app and a dedicated Chromium for JobTeaser. Cloudflare publishes it over HTTPS."},
+      ],
+    },
     telegram: {
       kicker: "Dashboard ↔ Telegram",
       title: "The app finds it, your phone acts on it.",
@@ -686,7 +705,7 @@ export const jobWatcher = {
       "File d'alertes persistante avec nouvelles tentatives et mesure du délai entre découverte et livraison.",
       "Suivi des candidatures avec statuts, dates, notes et historique des modifications.",
       "Suivi de santé par source distinguant une source indisponible d'une recherche sans résultat.",
-      "Endpoint MCP distant sur /mcp : depuis le web ou un téléphone, Claude répond à « les offres DevOps du jour » ou « l'application va-t-elle bien ? » via cinq outils en lecture seule.",
+      "Endpoint MCP distant sur /mcp : depuis le web ou un téléphone, Claude répond à « les offres DevOps du jour » ou « l'application va-t-elle bien ? » via six outils en lecture seule.",
       "Connexion OAuth 2.1 avec le compte Job Watcher (enregistrement dynamique du client, PKCE, jetons de rafraîchissement renouvelés) ; chaque utilisateur ne voit que ses propres données.",
     ],
     note: "La couverture dépend des limites de résultats et de la disponibilité des sources. JobTeaser utilise un adaptateur navigateur expérimental ; certaines intégrations restent indisponibles.",
@@ -696,6 +715,19 @@ export const jobWatcher = {
     architectureTitle: "Architecture : appareils, Claude, Cloudflare et serveur maison",
     architectureCaption: "Docker Compose sur une VM Ubuntu à domicile, publiée par Cloudflare. Claude atteint /mcp avec un jeton OAuth ; la couche MCP appelle l'API REST au nom de l'utilisateur connecté. Cliquer pour agrandir.",
     screensNote: "Interface actuelle · données de démonstration · décembre 2026",
+    exploded: {
+      title: "Sous le capot de JobWatcher",
+      intro: "On ne voit qu'un écran, mais il y a six couches. Faites défiler pour le démonter.",
+      outro: "Tout est remonté : six couches, un seul écran.",
+      layers: [
+        {short: "Interface", name: "Tableau de bord", text: "La partie visible : offres pertinentes, recherches enregistrées, suivi des candidatures et santé de chaque source."},
+        {short: "Telegram", name: "Alertes Telegram", text: "Chaque offre pertinente part aussitôt vers le bot de l'utilisateur. Les boutons Applied, Not relevant et Block company mettent à jour le compte."},
+        {short: "MCP", name: "Serveur MCP pour Claude", text: "Claude répond aux questions sur les offres via six outils en lecture seule, avec une connexion OAuth 2.1."},
+        {short: "API", name: "Application FastAPI", text: "Un worker par site d'emploi scanne, compare et écarte les doublons, puis alimente une file qui relance les envois échoués."},
+        {short: "SQLite", name: "Base SQLite", text: "Offres, recherches, comptes et journal de chaque vérification, sauvegardés et contrôlés avant chaque déploiement."},
+        {short: "Serveur", name: "Serveur maison", text: "Docker Compose fait tourner l'application et un Chromium dédié à JobTeaser. Cloudflare la publie en HTTPS."},
+      ],
+    },
     telegram: {
       kicker: "Tableau de bord ↔ Telegram",
       title: "L'application trouve, le téléphone agit.",

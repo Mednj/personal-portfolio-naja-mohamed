@@ -20,17 +20,12 @@ export default {
         tightest: "-0.035em",
       },
       keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.25" },
         },
       },
       animation: {
-        marquee: "marquee 110s linear infinite",
         blink: "blink 2.4s ease-in-out infinite",
       },
     },
