@@ -85,6 +85,8 @@ export const showcase = {
     details: {
       screens: "Les écrans",
       telegram: "Le lien avec Telegram",
+      replies: "Les réponses des recruteurs",
+      oncall: "La surveillance et l’astreinte",
       architecture: "L’architecture",
       deploy: "Le déploiement et les tests",
       notes: "Les notes d’ingénierie",
@@ -158,6 +160,8 @@ export const showcase = {
     details: {
       screens: "Screens",
       telegram: "The Telegram link",
+      replies: "Recruiters’ replies",
+      oncall: "Monitoring and on-call",
       architecture: "Architecture",
       deploy: "Deployment and testing",
       notes: "Engineering notes",

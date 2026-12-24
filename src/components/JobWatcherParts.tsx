@@ -151,7 +151,51 @@ const ServerArt = (
   </Island>
 );
 
-const arts = [DashboardArt, TelegramArt, McpArt, ApiArt, SqliteArt, ServerArt];
+/** A reply comes out of its envelope; the status stamps wait in front. */
+const RepliesArt = (
+  <Island color="#a85fd0">
+    <g className="iso-float">
+      <Box x={20} y={34} z={16} w={48} d={3} h={66} color="#fffaf5" />
+      <Face side="left" x={20} y={37} z={82}>
+        <rect x="6" y="8" width="20" height="4" rx="2" fill="#a85fd0" />
+        {[18, 25, 32].map((y, i) => (
+          <rect key={y} x="6" y={y} width={[36, 32, 24][i]} height="3" rx="1.5" fill="#cbb3d8" />
+        ))}
+      </Face>
+    </g>
+    <Box x={12} y={42} w={64} d={8} h={44} color="#f3ddff" />
+    <Face side="left" x={12} y={50} z={44}>
+      <path d="M1 1 32 25 63 1M1 43 24 20M63 43 40 20" fill="none" stroke="#a85fd0" strokeWidth="2.4" strokeLinejoin="round" />
+    </Face>
+    {["#ff7b6b", "#ffd166", "#8fd0ff"].map((color, i) => (
+      <g key={color}>
+        <Box x={14 + i * 27} y={70} w={20} d={20} h={7} color="#5b2b78" />
+        <Can x={24 + i * 27} y={80} z={7} r={6} h={9} color={color} />
+      </g>
+    ))}
+  </Island>
+);
+
+/** The siren turns, and the phone shows the scanner's pulse going flat. */
+const OnCallArt = (
+  <Island color="#d9473f">
+    <polygon points="0,-6 -78,-46 -86,-8" fill="#ffe27a" opacity="0.5" className="iso-beam" />
+    <polygon points="0,-6 56,-62 82,-36" fill="#ffe27a" opacity="0.5" className="iso-beam" />
+    <Can x={36} y={36} r={27} h={12} color="#5a1518" />
+    <Can x={36} y={36} z={12} r={19} h={32} color="#ff8d7a" />
+    <Can x={36} y={36} z={44} r={12} h={7} color="#ffd0c4" />
+    <Box x={42} y={74} w={48} d={7} h={58} color="#1d1420" />
+    <Face side="left" x={42} y={81} z={58}>
+      <rect x="3" y="3" width="42" height="52" rx="3" fill="#3a2030" />
+      <rect x="6" y="7" width="36" height="13" rx="2.5" fill="#fff" />
+      <circle cx="12" cy="13.5" r="3" fill="#d9473f" className="iso-led" />
+      <path d="M18 11.5h20M18 15.5h13" stroke="#b79aa6" strokeWidth="2" strokeLinecap="round" />
+      <path d="M6 38h7l4-11 5 20 4-9h16" fill="none" stroke="#ffb58a" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" className="iso-wire" />
+    </Face>
+  </Island>
+);
+
+const arts = [DashboardArt, TelegramArt, McpArt, ApiArt, SqliteArt, ServerArt, RepliesArt, OnCallArt];
 const hub = 3;
 
 type Plan = { width: number; height: number; lines: string[]; style: CSSProperties };
@@ -187,7 +231,7 @@ function measure(stage: HTMLElement): Plan {
 
 /**
  * JobWatcher taken apart. The app fills the stage; pointing at it, tapping it or using the button
- * shrinks it onto its own island while the five parts behind it move out to theirs.
+ * shrinks it onto its own island while the seven parts behind it move out to theirs.
  */
 export function JobWatcherParts({ language }: { language: Language }) {
   const t = jobWatcher[language].exploded;

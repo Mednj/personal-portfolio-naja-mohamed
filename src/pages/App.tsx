@@ -21,9 +21,18 @@ import jobSources1000 from "../assets/jobwatcher-sources-1000.webp";
 import jobMobile from "../assets/jobwatcher-mobile.webp";
 import jobTelegram from "../assets/jobwatcher-telegram.webp";
 import jobTelegramActions from "../assets/jobwatcher-telegram-actions.webp";
-import jobCicd from "../assets/jobwatcher-cicd.webp";
+import jobApplications from "../assets/jobwatcher-applications.webp";
+import jobArchitectureFlow from "../assets/jobwatcher-architecture-flow.webp";
 import jobArchitecture from "../assets/jobwatcher-architecture.webp";
-import jobArchitecture1200 from "../assets/jobwatcher-architecture-1200.webp";
+import jobCicdFlow from "../assets/jobwatcher-cicd-flow.webp";
+import jobCicd from "../assets/jobwatcher-cicd.webp";
+import jobHostingFlow from "../assets/jobwatcher-hosting-flow.webp";
+import jobHosting from "../assets/jobwatcher-hosting.webp";
+import jobOauthFlow from "../assets/jobwatcher-oauth-flow.webp";
+import jobOauth from "../assets/jobwatcher-oauth.webp";
+import jobRepliesFlow from "../assets/jobwatcher-replies-flow.webp";
+import jobRepliesTelegram from "../assets/jobwatcher-replies-telegram.webp";
+import jobReplies from "../assets/jobwatcher-replies.webp";
 import watcherScreenshot from "../assets/ps5-watcher.webp";
 import watcherScreenshot900 from "../assets/ps5-watcher-900.webp";
 import cpgeLogo from "../assets/schools/cpge.webp";
@@ -38,12 +47,15 @@ import { Magnetic } from "../components/motion/Magnetic";
 import { ProgressFace } from "../components/motion/ProgressFace";
 import { SearchExpand } from "../components/motion/SearchExpand";
 import { EngravedPortrait } from "../components/EngravedPortrait";
+import { Diagram, type DiagramImage } from "../components/Diagram";
 import { Fold } from "../components/Fold";
 import { Hero } from "../components/Hero";
 import { JobWatcherDemo } from "../components/JobWatcherDemo";
 import { JobWatcherParts } from "../components/JobWatcherParts";
 import { Missions } from "../components/Missions";
 import { Navbar } from "../components/Navbar";
+import { OnCallPhone } from "../components/OnCallPhone";
+import { Pills } from "../components/Pills";
 import { Rich } from "../components/Rich";
 import { SectionHeader } from "../components/SectionHeader";
 import { WindowStage } from "../components/WindowStage";
@@ -79,6 +91,19 @@ const schoolLogos: Record<string, { src: string; alt: string; w: number; h: numb
   emsi: { src: emsiLogo, alt: "EMSI", w: 208, h: 204, tile: "w-12 justify-center sm:w-14", img: "h-9 w-auto sm:h-10" },
   cpge: { src: cpgeLogo, alt: "CPGE", w: 225, h: 225, tile: "w-12 sm:w-14", img: "h-full w-full object-cover" },
 };
+
+// Diagrams from the documentation of the job-watcher repository.
+const architectureDiagrams: DiagramImage[] = [
+  { still: jobArchitecture, flow: jobArchitectureFlow, width: 2501, height: 1322 },
+  { still: jobHosting, flow: jobHostingFlow, width: 2710, height: 1140 },
+  { still: jobOauth, flow: jobOauthFlow, width: 1648, height: 1640 },
+];
+const repliesDiagram: DiagramImage = { still: jobReplies, flow: jobRepliesFlow, width: 2020, height: 825 };
+const cicdDiagram: DiagramImage = { still: jobCicd, flow: jobCicdFlow, width: 1420, height: 1070 };
+const replyShots = [
+  { src: jobRepliesTelegram, width: 760, height: 1541, className: "aspect-[3/4] w-full object-cover object-top" },
+  { src: jobApplications, width: 1290, height: 1014, className: "h-auto w-full" },
+];
 
 const delay = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
 
@@ -188,6 +213,7 @@ function Projects({ content, language }: { content: Content; language: Language 
   const watcher = dealWatcher[language];
   const folds = showcase[language].details;
   const [jobView, setJobView] = useState(0);
+  const [diagramView, setDiagramView] = useState(0);
   const jobScreens = [
     { src: jobDashboard1000, full: jobDashboard, w: 1800, label: language === "fr" ? "Radar des offres" : "Opportunity radar" },
     { src: jobLight1000, full: jobLight, w: 1400, label: language === "fr" ? "Mode clair" : "Light mode" },
@@ -257,23 +283,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                   />
                 </a>
               </figure>
-              <div className="relative mt-3 flex flex-wrap gap-2" role="group" aria-label="JobWatcher screenshots">
-                <Glide active={jobView} className="rounded-full bg-ink" />
-                {jobScreens.map((screen, i) => (
-                  <button
-                    key={i}
-                    data-glide
-                    type="button"
-                    onClick={() => setJobView(i)}
-                    aria-pressed={jobView === i}
-                    className={`relative rounded-full border px-4 py-2 text-[0.9375rem] transition-colors duration-300 ${
-                      jobView === i ? "border-transparent text-paper" : "hairline text-muted hover:border-signal hover:text-ink"
-                    }`}
-                  >
-                    {screen.label}
-                  </button>
-                ))}
-              </div>
+              <Pills className="mt-3" label="JobWatcher screenshots" items={jobScreens.map((screen) => screen.label)} active={jobView} onSelect={setJobView} />
               <p className="mt-3 text-[0.9375rem] text-muted">
                 {jobs.screensNote}
               </p>
@@ -281,10 +291,7 @@ function Projects({ content, language }: { content: Content; language: Language 
             <Fold title={folds.telegram}>
               <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
-              <p className="label">{jobs.telegram.kicker}</p>
-              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-[1.05] tracking-tightest">{jobs.telegram.title}</p>
-              <p className="mt-5 leading-[1.65] text-muted">{jobs.telegram.intro}</p>
-              <StepList steps={jobs.telegram.steps} />
+              <FoldIntro {...jobs.telegram} />
             </div>
             <div className="lg:col-span-7">
               <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
@@ -303,41 +310,66 @@ function Projects({ content, language }: { content: Content; language: Language 
             </div>
               </div>
             </Fold>
+            <Fold title={folds.replies}>
+              <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+                <div className="lg:col-span-5">
+                  <FoldIntro {...jobs.replies} />
+                  <div className="mt-8">
+                    <ArrowLink href="https://github.com/Mednj/n8n-gmail-job-watcher" external>
+                      {jobs.replies.repoLabel}
+                    </ArrowLink>
+                  </div>
+                </div>
+                <div className="min-w-0 lg:col-span-7">
+                  <Diagram image={repliesDiagram} {...jobs.replies.diagram} />
+                  <div className="mt-8 grid items-start gap-6 sm:grid-cols-[1fr_1.7fr]">
+                    {replyShots.map((shot, i) => (
+                      <figure key={shot.src} className="reveal" style={delay(i * 80)}>
+                        <a href={shot.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-[0.9rem] border border-white/10 bg-[#0b0f13]">
+                          <HandoffImage {...shot} alt={jobs.replies.shots[i]} loading="lazy" />
+                        </a>
+                        <figcaption className="mt-3 text-[0.9375rem] leading-snug text-muted">{jobs.replies.shots[i]}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-[0.9375rem] text-muted">{jobs.replies.shotsNote}</p>
+                </div>
+              </div>
+            </Fold>
+            <Fold title={folds.oncall}>
+              <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+                <div className="lg:col-span-6">
+                  <FoldIntro {...jobs.oncall} />
+                  <div className="mt-8">
+                    <ArrowLink href="https://github.com/Mednj/job-watcher/blob/main/docs/ONCALL.md" external>
+                      {jobs.oncall.docsLabel}
+                    </ArrowLink>
+                  </div>
+                </div>
+                <div className="lg:col-span-6">
+                  <OnCallPhone label={jobs.oncall.phoneLabel} messages={jobs.oncall.messages} />
+                  <p className="mt-4 text-[0.9375rem] leading-snug text-muted">{jobs.oncall.note}</p>
+                </div>
+              </div>
+            </Fold>
             <Fold title={folds.architecture}>
-              <Frame caption={jobs.architectureCaption}>
-                <a href={jobArchitecture} target="_blank" rel="noreferrer" className="block">
-                  <HandoffImage
-                    src={jobArchitecture1200}
-                    srcSet={`${jobArchitecture1200} 1200w, ${jobArchitecture} 2080w`}
-                    sizes="92vw"
-                    loading="lazy"
-                    alt={jobs.architectureTitle}
-                    className="w-full"
-                    width={2080}
-                    height={1090}
-                  />
-                </a>
-              </Frame>
+              <Pills className="mb-4" label={jobs.diagramsLabel} items={jobs.diagrams.map((diagram) => diagram.label)} active={diagramView} onSelect={setDiagramView} />
+              <div className={architectureDiagrams[diagramView].height > 1500 ? "mx-auto max-w-3xl" : ""}>
+                <Diagram image={architectureDiagrams[diagramView]} alt={jobs.diagrams[diagramView].alt} caption={jobs.diagrams[diagramView].caption} />
+              </div>
             </Fold>
             <Fold title={folds.deploy}>
               <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
-              <p className="label">{jobs.deploy.kicker}</p>
-              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-[1.05] tracking-tightest">{jobs.deploy.title}</p>
-              <p className="mt-5 leading-[1.65] text-muted">{jobs.deploy.intro}</p>
-              <StepList steps={jobs.deploy.steps} />
+              <FoldIntro {...jobs.deploy} />
               <div className="mt-8">
                 <ArrowLink href="https://github.com/Mednj/job-watcher/blob/main/docs/CI_CD.md" external>
                   {jobs.deploy.docsLabel}
                 </ArrowLink>
               </div>
             </div>
-            <div className="lg:col-span-7">
-              <Frame caption={jobs.deploy.caption}>
-                <a href={jobCicd} target="_blank" rel="noreferrer" className="block">
-                  <HandoffImage src={jobCicd} alt={jobs.deploy.title} className="w-full" width={1344} height={1038} loading="lazy" />
-                </a>
-              </Frame>
+            <div className="min-w-0 lg:col-span-7">
+              <Diagram image={cicdDiagram} alt={jobs.deploy.title} caption={jobs.deploy.caption} />
             </div>
               </div>
             </Fold>
@@ -479,12 +511,14 @@ function MetaRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Frame({ caption, children }: { caption: string; children: React.ReactNode }) {
+function FoldIntro({ kicker, title, intro, steps }: { kicker: string; title: string; intro: string; steps: { title: string; text: string }[] }) {
   return (
-    <figure className="reveal">
-      <div className="overflow-hidden rounded-[0.4rem] border hairline bg-white">{children}</div>
-      <figcaption className="mt-3 text-[0.9375rem] leading-snug text-muted">{caption}</figcaption>
-    </figure>
+    <>
+      <p className="label">{kicker}</p>
+      <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-[1.05] tracking-tightest">{title}</p>
+      <p className="mt-5 leading-[1.65] text-muted">{intro}</p>
+      <StepList steps={steps} />
+    </>
   );
 }
 

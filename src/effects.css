@@ -196,7 +196,7 @@
 }
 .parts-stage {
   position: relative;
-  height: 40rem;
+  height: 45rem;
   overflow: hidden;
   border-radius: clamp(1.25rem, 2.4vw, 2rem);
   background:
@@ -244,11 +244,11 @@
   position: absolute;
   inset: 0.5rem 0 11rem;
   display: grid;
-  grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
 }
 .part {
   --col: -0.5;
-  --row: calc(var(--i) - 2.5);
+  --row: calc(var(--i) - 3.5);
   position: relative;
   display: flex;
   min-width: 0;
@@ -414,46 +414,57 @@
     align-items: baseline;
   }
   .parts-stage {
-    height: clamp(40rem, 86svh, 47rem);
+    height: clamp(42rem, 88svh, 48rem);
   }
   .parts-lines {
     display: block;
   }
   .parts-list {
-    inset: 1.25rem 1.5rem 1rem;
-    grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    inset: 1.25rem 1rem 1rem;
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
   }
   .part:nth-child(1) {
-    --col: 0;
+    --col: -0.5;
     --row: -0.5;
     grid-area: 1 / 2;
   }
   .part:nth-child(2) {
-    --col: -1;
+    --col: -1.5;
     --row: -0.5;
     grid-area: 1 / 1;
   }
   .part:nth-child(3) {
-    --col: 1;
+    --col: 0.5;
     --row: -0.5;
     grid-area: 1 / 3;
   }
   .part:nth-child(4) {
-    --col: 0;
+    --col: -0.5;
     --row: 0.5;
     grid-area: 2 / 2;
   }
   .part:nth-child(5) {
-    --col: 1;
+    --col: 0.5;
     --row: 0.5;
     grid-area: 2 / 3;
   }
   .part:nth-child(6) {
-    --col: -1;
+    --col: -1.5;
     --row: 0.5;
     grid-area: 2 / 1;
   }
-  .part:nth-child(-n + 3) {
+  .part:nth-child(7) {
+    --col: 1.5;
+    --row: -0.5;
+    grid-area: 1 / 4;
+  }
+  .part:nth-child(8) {
+    --col: 1.5;
+    --row: 0.5;
+    grid-area: 2 / 4;
+  }
+  .part:nth-child(-n + 3),
+  .part:nth-child(7) {
     flex-direction: column-reverse;
   }
   .part-box {
@@ -462,7 +473,8 @@
   }
   .part-copy {
     max-width: 24rem;
-    padding: 0.25rem 1rem;
+    min-height: 6.1rem;
+    padding: 0.25rem 0.75rem;
   }
   .part-name,
   .part-text {
@@ -472,7 +484,7 @@
     clip-path: none;
   }
   .part-name {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-weight: 700;
     line-height: 1.3;
   }
@@ -514,6 +526,59 @@
     opacity: 0;
     pointer-events: none;
   }
+}
+
+/* One incident on the administrator's phone */
+.oncall {
+  padding: clamp(1.5rem, 5vw, 3.5rem) 1rem 0;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+}
+.oncall-phone {
+  display: grid;
+  max-width: 25rem;
+  align-content: start;
+  gap: 0.6rem;
+  min-height: 30rem;
+  margin: 0 auto;
+  padding: 3.5rem 0.75rem 2rem;
+  border: 0.45rem solid #14060c;
+  border-bottom: 0;
+  border-radius: 2.5rem 2.5rem 0 0;
+  background: linear-gradient(170deg, #7a2146, #2a0a18 70%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 2rem 4rem -1rem rgb(20 0 8 / 0.8);
+}
+.oncall-message {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 1.1rem;
+  background: #fff7f3;
+  color: #2a0a18;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.oncall-message svg {
+  margin-top: 0.1rem;
+  color: #a35a12;
+}
+.oncall-message[data-kind="page"] {
+  background: #ffd9d3;
+}
+.oncall-message[data-kind="page"] svg {
+  color: #b3261e;
+}
+.oncall-message[data-kind="ok"] svg {
+  color: #1b7a45;
+}
+.oncall-title {
+  font-weight: 700;
+}
+.oncall-title time {
+  font-weight: 400;
+  white-space: nowrap;
+  opacity: 0.7;
 }
 
 /* Small movements inside the illustrations, only while they can be seen */

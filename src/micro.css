@@ -124,11 +124,11 @@
   inset: 0;
   background: rgb(var(--ink) / 0.09);
 }
-.handoff > img {
+.handoff img {
   position: relative;
   opacity: 0;
 }
-.handoff:not([data-phase="loading"]) > img {
+.handoff:not([data-phase="loading"]) img {
   opacity: 1;
 }
 .handoff[data-phase="done"]::before {
@@ -151,7 +151,7 @@
 .handoff[data-phase="reveal"] .handoff-shimmer {
   animation: shimmer 0.8s cubic-bezier(0.45, 0.1, 0.4, 1) both;
 }
-.handoff[data-phase="reveal"] > img {
+.handoff[data-phase="reveal"] img {
   -webkit-mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 300% 100% no-repeat;
   mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 300% 100% no-repeat;
   animation: handoff 0.8s cubic-bezier(0.45, 0.1, 0.4, 1) both;
