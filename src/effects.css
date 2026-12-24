@@ -277,7 +277,7 @@
   aspect-ratio: 208 / 186;
   max-width: 100%;
 }
-.part-art {
+.iso-art {
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -485,12 +485,12 @@
   .parts-detail {
     display: none;
   }
-  .part:hover .part-art {
+  .part:hover .iso-art {
     transform: translateY(-0.5rem);
     filter: brightness(1.12);
   }
   /* The dashboard screen is a separate element, so its island stays put under it. */
-  .part:first-child:hover .part-art {
+  .part:first-child:hover .iso-art {
     transform: none;
   }
   .parts-app {

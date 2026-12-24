@@ -43,3 +43,17 @@ export function Face({ side, x, y, z = 0, children }: { side: "left" | "right" |
   const m = { left: `${C} 0.5 0 1`, right: `${C} -0.5 0 1`, top: `${C} 0.5 ${-C} 0.5` }[side];
   return <g transform={`matrix(${m} ${tx} ${ty})`}>{children}</g>;
 }
+
+/** The square base every illustration stands on. */
+export function Island({ color, className = "", children }: { color: string; className?: string; children?: ReactNode }) {
+  return (
+    <svg viewBox="-104 -70 208 186" className={`iso-art ${className}`} aria-hidden="true">
+      <ellipse cx="0" cy="68" rx="98" ry="44" fill="#1c0009" opacity="0.4" />
+      <Box x={0} y={0} z={-12} w={100} d={100} h={12} color={color} />
+      <Face side="top" x={0} y={0}>
+        <rect x="6" y="6" width="88" height="88" rx="7" fill="#fff" fillOpacity="0.13" stroke="#fff" strokeOpacity="0.4" strokeWidth="0.8" />
+      </Face>
+      {children}
+    </svg>
+  );
+}

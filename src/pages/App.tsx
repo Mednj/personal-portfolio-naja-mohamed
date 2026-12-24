@@ -1,6 +1,5 @@
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import incidentGuided from "../assets/incident-guided.webp";
 import incidentGuided1200 from "../assets/incident-guided-1200.webp";
 import incidentGuided800 from "../assets/incident-guided-800.webp";
@@ -27,13 +26,6 @@ import jobArchitecture from "../assets/jobwatcher-architecture.webp";
 import jobArchitecture1200 from "../assets/jobwatcher-architecture-1200.webp";
 import watcherScreenshot from "../assets/ps5-watcher.webp";
 import watcherScreenshot900 from "../assets/ps5-watcher-900.webp";
-import absaLogo from "../assets/logos/absa.svg";
-import ersteLogo from "../assets/logos/erste.svg";
-import fnbLogo from "../assets/logos/fnb.svg";
-import hpsDark from "../assets/logos/hps-dark.webp";
-import hpsLight from "../assets/logos/hps-light.webp";
-import hsbcLogo from "../assets/logos/hsbc.svg";
-import thalesLogo from "../assets/logos/thales.svg";
 import cpgeLogo from "../assets/schools/cpge.webp";
 import emsiLogo from "../assets/schools/emsi.webp";
 import polytechLogo from "../assets/schools/polytech-lyon.webp";
@@ -50,6 +42,7 @@ import { Fold } from "../components/Fold";
 import { Hero } from "../components/Hero";
 import { JobWatcherDemo } from "../components/JobWatcherDemo";
 import { JobWatcherParts } from "../components/JobWatcherParts";
+import { Missions } from "../components/Missions";
 import { Navbar } from "../components/Navbar";
 import { Rich } from "../components/Rich";
 import { SectionHeader } from "../components/SectionHeader";
@@ -81,14 +74,6 @@ import { useReveal } from "../lib/useReveal";
 type Content = (typeof portfolio)[Language];
 type Ui = Content["ui"];
 
-const clientLogos: Record<string, { src: string; alt: string; className: string; w: number; h: number }> = {
-  hsbc: { src: hsbcLogo, alt: "HSBC UK", className: "h-5 sm:h-7", w: 392, h: 85 },
-  thales: { src: thalesLogo, alt: "Thales", className: "h-3 sm:h-5", w: 484, h: 57 },
-  absa: { src: absaLogo, alt: "Absa", className: "h-7 sm:h-9", w: 400, h: 400 },
-  erste: { src: ersteLogo, alt: "Erste Group", className: "h-8 sm:h-10", w: 268, h: 134 },
-  fnb: { src: fnbLogo, alt: "FNB, FirstRand", className: "h-7 sm:h-9", w: 33, h: 33 },
-};
-
 const schoolLogos: Record<string, { src: string; alt: string; w: number; h: number; tile: string; img: string }> = {
   polytech: { src: polytechLogo, alt: "Polytech Lyon", w: 341, h: 106, tile: "px-3 sm:px-4", img: "h-7 w-auto sm:h-8" },
   emsi: { src: emsiLogo, alt: "EMSI", w: 208, h: 204, tile: "w-12 justify-center sm:w-14", img: "h-9 w-auto sm:h-10" },
@@ -102,7 +87,7 @@ function App() {
     const saved = localStorage.getItem("language");
     return saved === "en" || saved === "fr" ? saved : "fr";
   });
-  const [mission, setMission] = useState<number | null>(0);
+  const [mission, setMission] = useState(0);
   const content = portfolio[language];
 
   useEffect(() => {
@@ -115,13 +100,8 @@ function App() {
   useReveal(language);
 
   function goToMission(index: number) {
-    const root = document.documentElement;
-    root.classList.add("instant-accordion");
-    flushSync(() => setMission(index));
-    const target = document.getElementById(`mission-${index}`);
-    target?.classList.add("is-in");
-    target?.scrollIntoView();
-    root.classList.remove("instant-accordion");
+    setMission(index);
+    document.getElementById("missions")?.scrollIntoView();
   }
 
   return (
@@ -130,7 +110,7 @@ function App() {
       <main id="home">
         <Hero language={language} />
         <Projects content={content} language={language} />
-        <Experience content={content} open={mission} setOpen={setMission} />
+        <Experience content={content} mission={mission} setMission={setMission} />
         <About content={content} />
         <Skills content={content} language={language} onMission={goToMission} />
         <Education content={content} language={language} />
@@ -188,114 +168,13 @@ function About({ content }: { content: Content }) {
 
 /* ------------------------------------------------------------ Experience */
 
-function Experience({ content, open, setOpen }: { content: Content; open: number | null; setOpen: (index: number | null) => void }) {
-  const { experienceIntro: intro, experience, ui } = content;
-
+function Experience({ content, mission, setMission }: { content: Content; mission: number; setMission: (index: number) => void }) {
+  const { experienceIntro: intro, experience } = content;
   return (
     <section id="experience" className="scroll-mt-16 band py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={intro.eyebrow} title={intro.title} intro={intro.intro} />
-
-        <div className="reveal mt-8 grid gap-6 border-y border-line/15 py-6 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-3">
-            <p className="label">{ui.employer}</p>
-            <img src={hpsDark} alt="HPS" className="mt-5 h-9 w-auto dark:hidden" width={320} height={83} />
-            <img src={hpsLight} alt="HPS" className="mt-5 hidden h-9 w-auto dark:block" width={320} height={83} />
-          </div>
-          <div className="md:col-span-5">
-            <p className="text-2xl font-medium tracking-tight">{intro.employer.company}</p>
-            <p className="mt-1 text-xl text-signal">{intro.employer.role}</p>
-          </div>
-          <div className="text-base leading-[1.65] text-muted md:col-span-4">
-            <p className="text-[0.9375rem] text-ink">
-              {intro.employer.period} · {intro.employer.place}
-            </p>
-            <p className="mt-3">{intro.employer.note}</p>
-          </div>
-        </div>
-
-        <ol className="mt-4">
-          {experience.map((item, i) => {
-            const isOpen = open === i;
-            return (
-              <li key={item.client} id={`mission-${i}`} className="reveal scroll-mt-20 border-b border-line/15" style={delay(i * 70)}>
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-4 py-5 text-left md:grid-cols-12 md:gap-8"
-                >
-                  <span className="flex flex-col gap-4 md:col-span-5">
-                    <span className="flex flex-wrap gap-2">
-                      {item.logos.map((key) => {
-                        const logo = clientLogos[key];
-                        return (
-                          <span key={key} className="flex h-11 items-center rounded-md border border-black/5 bg-white px-3 shadow-sm sm:h-14 sm:px-4">
-                            <img src={logo.src} alt={logo.alt} className={`${logo.className} w-auto`} width={logo.w} height={logo.h} loading="lazy" />
-                          </span>
-                        );
-                      })}
-                    </span>
-                    <span className="block text-[clamp(1.8rem,3.4vw,3rem)] font-bold leading-none tracking-tightest transition-colors duration-300 group-hover:text-signal">
-                      {item.client}
-                    </span>
-                  </span>
-                  <span className="col-span-2 row-start-2 text-base text-ink/80 md:col-span-4 md:col-start-auto md:row-start-auto">
-                    {item.title}
-                    {item.metrics.length > 0 && (
-                      <span className="mt-2 block text-[0.9375rem] leading-snug text-signal">
-                        {item.metrics.slice(0, 2).map(([v, l]) => `${v} ${l}`).join(" · ")}
-                      </span>
-                    )}
-                  </span>
-                  <span className="hidden text-[0.9375rem] text-muted md:col-span-2 md:block">
-                    {item.region}
-                  </span>
-                  <span className="col-start-2 row-start-1 flex justify-end md:col-span-1 md:col-start-auto md:row-start-auto">
-                    <span
-                      className={`grid h-9 w-9 place-items-center rounded-full border transition-all duration-500 ${
-                        isOpen ? "rotate-45 border-signal bg-signal text-paper" : "border-line/25 group-hover:border-signal"
-                      }`}
-                    >
-                      <Plus size={16} />
-                    </span>
-                  </span>
-                </button>
-                <div className="accordion" data-open={isOpen}>
-                  <div>
-                    <div className="grid gap-8 pb-8 md:grid-cols-12 md:gap-8">
-                      <div className="md:col-span-5">
-                        <p className="text-xl text-ink/80">{item.period}</p>
-                        {item.metrics.length > 0 && (
-                          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
-                            {item.metrics.map(([value, label]) => (
-                              <div key={label}>
-                                <p className="text-[clamp(2rem,3.2vw,2.75rem)] font-bold leading-none tracking-tightest">{value}</p>
-                                <p className="mt-2 text-[0.9375rem] text-muted">{label}</p>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                      <div className="md:col-span-7">
-                        <ul className="space-y-4">
-                          {item.bullets.map((bullet) => (
-                            <li key={bullet} className="border-l-2 border-signal pl-4 leading-[1.6]">
-                              {bullet}
-                            </li>
-                          ))}
-                        </ul>
-                        <p className="mt-6 text-[0.9375rem] leading-snug text-muted">
-                          {item.tags.join(" · ")}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <Missions employer={intro.employer} missions={experience} active={mission} onSelect={setMission} />
       </div>
     </section>
   );

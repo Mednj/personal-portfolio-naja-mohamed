@@ -13,6 +13,7 @@ Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud
 - French and English versions, light and dark themes (both remembered in `localStorage`)
 - Experience shown as an expandable index of client programmes, with official client and employer logos
 - Case studies for three personal projects, with real screenshots: AI Incident & Log Investigation Platform, JobWatcher and PS5 Deals Watcher
+- Experience as a map: each client mission flies out from HPS and plays its own illustrated scene
 - Line-engraved portrait that reveals the photo, JobWatcher view that comes apart into six illustrated parts, live Lyon clock and scroll reveals, with motion disabled for visitors who prefer reduced motion
 - Self-hosted fonts and WebP images, link-preview card (Open Graph and Twitter tags) and a downloadable CV
 

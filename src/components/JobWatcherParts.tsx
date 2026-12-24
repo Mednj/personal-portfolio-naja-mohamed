@@ -1,24 +1,11 @@
 import { Layers, Shrink } from "lucide-react";
-import { type CSSProperties, type PointerEvent, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, type PointerEvent, useLayoutEffect, useRef, useState } from "react";
 import dashboard1000 from "../assets/jobwatcher-dashboard-1000.webp";
 import dashboard from "../assets/jobwatcher-dashboard.webp";
 import mobile from "../assets/jobwatcher-mobile.webp";
 import telegram from "../assets/jobwatcher-telegram.webp";
 import { jobWatcher, type Language } from "../data/portfolio";
-import { Box, Can, Face, at } from "./iso";
-
-function Island({ color, children }: { color: string; children?: ReactNode }) {
-  return (
-    <svg viewBox="-104 -70 208 186" className="part-art" aria-hidden="true">
-      <ellipse cx="0" cy="68" rx="98" ry="44" fill="#1c0009" opacity="0.4" />
-      <Box x={0} y={0} z={-12} w={100} d={100} h={12} color={color} />
-      <Face side="top" x={0} y={0}>
-        <rect x="6" y="6" width="88" height="88" rx="7" fill="#fff" fillOpacity="0.13" stroke="#fff" strokeOpacity="0.4" strokeWidth="0.8" />
-      </Face>
-      {children}
-    </svg>
-  );
-}
+import { Box, Can, Face, Island, at } from "./iso";
 
 /** The live dashboard lands on this one, so it only holds the stand. */
 const DashboardArt = (
@@ -171,7 +158,7 @@ type Plan = { width: number; height: number; lines: string[]; style: CSSProperti
 
 /** Measured from layout offsets, which ignore the transforms in progress. */
 function measure(stage: HTMLElement): Plan {
-  const centres = [...stage.querySelectorAll<SVGElement>(".part-art")].map((art) => {
+  const centres = [...stage.querySelectorAll<SVGElement>(".iso-art")].map((art) => {
     const box = art.parentElement as HTMLElement;
     const part = box.offsetParent as HTMLElement;
     return { x: part.offsetLeft + box.offsetLeft + box.offsetWidth / 2, y: part.offsetTop + box.offsetTop + box.offsetHeight / 2, w: box.offsetWidth };
