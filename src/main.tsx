@@ -4,6 +4,9 @@ import { Analytics } from "@vercel/analytics/react";
 import App from "./pages/App";
 import "./styles.css";
 import "./micro.css";
+import "./effects.css";
+import "./showcase.css";
+import "./missions.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

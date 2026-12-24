@@ -1,0 +1,437 @@
+/* Experience: a map of the missions, and one illustrated panel for each. */
+.missions {
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  background:
+    radial-gradient(70rem 46rem at 0% 10%, rgb(200 60 100 / 0.75), transparent),
+    radial-gradient(60rem 44rem at 105% 110%, rgb(240 121 79 / 0.5), transparent),
+    #4a0a22;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  line-height: 1.45;
+}
+.missions-employer {
+  display: grid;
+  gap: 1rem 2.5rem;
+  padding: 1.5rem 1.25rem;
+}
+.missions-employer img {
+  width: auto;
+  height: 2rem;
+}
+.missions-employer :is(b, span) {
+  display: block;
+}
+.missions-employer span,
+.missions-note {
+  font-size: 0.9375rem;
+  color: rgb(var(--muted));
+}
+
+/* One tab per mission */
+.missions-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 0 1.25rem;
+}
+.missions-tabs button {
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.09);
+  text-align: left;
+  transition: background-color 0.3s, color 0.3s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.missions-tabs button:hover {
+  background: rgb(255 255 255 / 0.18);
+  transform: translateY(-3px);
+}
+.missions-tabs button[aria-pressed="true"] {
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+}
+.missions-logos {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+.missions-logos > span {
+  display: flex;
+  min-width: 0;
+  height: 2.5rem;
+  align-items: center;
+  padding: 0 0.5rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+.missions-logos img {
+  width: auto;
+  min-width: 0;
+  object-fit: contain;
+}
+.missions-tabs b {
+  display: block;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+.missions-tabs b + span {
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+/* Map: beside the drawing on small screens, in its own column on large ones */
+.mission-map {
+  --map: min(42%, 17rem);
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  width: var(--map);
+  perspective: 1100px;
+}
+.mission-map svg {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+  transform: rotateX(calc(14deg - var(--ty, 0) * 5deg)) rotateY(calc(var(--tx, 0) * 7deg));
+  transition: transform 0.4s ease-out;
+}
+.mission-land,
+.mission-country {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.26);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke 0.5s;
+}
+.mission-country[data-on="true"] {
+  stroke: rgb(var(--accent));
+}
+.mission-arc,
+.mission-comet {
+  fill: none;
+  stroke: rgb(var(--accent));
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.mission-arc {
+  stroke-dasharray: 100;
+  animation: mission-fly 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes mission-fly {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+.mission-comet {
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-dasharray: 4 104;
+  animation: mission-comet 2.4s 0.9s linear infinite both;
+}
+@keyframes mission-comet {
+  from {
+    stroke-dashoffset: 4;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.mission-pin {
+  fill: #fff;
+  stroke: rgb(var(--accent));
+  stroke-width: 2.5;
+}
+.mission-ping {
+  fill: rgb(var(--accent) / 0.55);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mission-ping 1.8s 0.8s ease-out infinite both;
+}
+@keyframes mission-ping {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+.mission-home {
+  fill: #fff;
+  font-size: 21px;
+  font-weight: 800;
+}
+.mission-map p {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.mission-map p span {
+  color: rgb(var(--accent));
+}
+.mission-map b,
+.mission[data-on="true"] .mission-art,
+.mission[data-on="true"] .mission-metrics > div {
+  animation: mission-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.mission-map b {
+  display: inline-block;
+}
+@keyframes mission-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.missions-stage {
+  position: relative;
+  padding: 1.5rem 1.25rem 1.75rem;
+}
+.missions-panels {
+  display: grid;
+  min-width: 0;
+}
+.mission {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.mission[data-on="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+.mission:not([data-on="true"]) * {
+  animation: none !important;
+}
+.mission h3 {
+  font-size: clamp(1.75rem, 2.7vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.mission-period {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  color: rgb(var(--accent));
+}
+.mission-points {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.mission-points > li {
+  padding-left: 1rem;
+  border-left: 2px solid rgb(var(--accent) / 0.7);
+}
+.mission-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+.mission-tags > li {
+  padding: 0.25rem 0.8rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 0.9375rem;
+}
+.mission-show {
+  min-width: 0;
+  order: -1;
+}
+.mission-art {
+  display: grid;
+  min-height: min(68vw, 27rem);
+  align-items: center;
+  margin-left: min(42%, 17rem);
+}
+.mission-art > svg {
+  max-width: 24rem;
+  margin: 0 auto;
+}
+.mission-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 0.9rem 2.25rem;
+  margin-top: 0.75rem;
+}
+.mission-metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  animation-delay: calc(0.25s + var(--n) * 0.09s) !important;
+}
+.mission-metrics dd {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: rgb(var(--accent));
+  white-space: nowrap;
+}
+.mission-metrics dt {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 1023px) {
+  .mission:not([data-on="true"]) {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .missions-employer,
+  .missions-tabs,
+  .missions-stage {
+    padding-inline: 1.75rem;
+  }
+  .missions-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .missions-tabs button {
+    padding: 1rem;
+  }
+  .missions-employer {
+    grid-template-columns: auto auto 1fr;
+  }
+  .missions-note {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .missions-employer {
+    grid-template-columns: auto auto auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .missions-note {
+    grid-column: auto;
+    max-width: 62ch;
+    justify-self: end;
+  }
+  .missions-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+    align-items: center;
+    gap: 2rem;
+  }
+  .mission-map {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  .mission-home {
+    font-size: 13px;
+  }
+  /* The panels share one cell, so the page does not jump between missions. */
+  .mission {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    align-content: center;
+    gap: 1.5rem;
+  }
+  .mission-show {
+    order: 0;
+  }
+  .mission-art {
+    display: block;
+    min-height: 0;
+    margin: 0;
+  }
+}
+
+/* Movements of the four illustrations */
+.mission-wave {
+  animation: mission-wave 4s linear infinite;
+}
+@keyframes mission-wave {
+  to {
+    transform: translateX(-66px);
+  }
+}
+.mission-drop {
+  animation: mission-drop 6s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+@keyframes mission-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-30px, -60px);
+  }
+  14%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+.mission-event {
+  stroke: #fff1cf;
+  stroke-dasharray: 9 120;
+  animation: mission-event 1.8s linear infinite;
+}
+@keyframes mission-event {
+  from {
+    stroke-dashoffset: 9;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.mission-card {
+  animation: mission-card 4s ease-in-out infinite;
+}
+@keyframes mission-card {
+  0%,
+  15%,
+  90%,
+  100% {
+    transform: translate(-10.4px, -6px);
+  }
+  30%,
+  75% {
+    transform: translate(6px, 3.5px);
+  }
+}
+.mission-ok {
+  stroke-dasharray: 24;
+  animation: mission-ok 4s ease-out infinite;
+}
+@keyframes mission-ok {
+  0%,
+  34% {
+    stroke-dashoffset: 24;
+  }
+  46%,
+  88% {
+    stroke-dashoffset: 0;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+/* Without motion every drawing shows its finished state. */
+@media (prefers-reduced-motion: reduce) {
+  .missions *,
+  .missions *::before {
+    animation: none !important;
+  }
+  .mission-comet,
+  .mission-ping {
+    display: none;
+  }
+}

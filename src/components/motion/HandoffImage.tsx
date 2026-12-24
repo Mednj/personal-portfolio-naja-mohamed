@@ -1,15 +1,15 @@
-import { type ImgHTMLAttributes, useEffect, useRef, useState } from "react";
+import { type ImgHTMLAttributes, type ReactNode, useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../../lib/motion";
 
 const loopMs = 1200;
 
-type Props = ImgHTMLAttributes<HTMLImageElement> & { wrapperClassName?: string };
+type Props = ImgHTMLAttributes<HTMLImageElement> & { wrapperClassName?: string; sources?: ReactNode };
 
 /**
  * Skeleton handoff: a shimmer loops while the image loads, then its next pass uncovers the image.
- * Give it `key={src}` when the source can change.
+ * Give it `key={src}` when the source can change, and `<source>` elements to pick a picture by screen.
  */
-export function HandoffImage({ wrapperClassName = "", ...img }: Props) {
+export function HandoffImage({ wrapperClassName = "", sources, ...img }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
@@ -47,12 +47,15 @@ export function HandoffImage({ wrapperClassName = "", ...img }: Props) {
 
   return (
     <span ref={ref} className={`handoff ${wrapperClassName}`} data-phase={phase} data-visible={visible}>
-      <img
-        {...img}
-        onLoad={() => setReady(true)}
-        onError={() => setPhase("done")}
-        onAnimationEnd={() => setPhase("done")}
-      />
+      <picture className="contents">
+        {sources}
+        <img
+          {...img}
+          onLoad={() => setReady(true)}
+          onError={() => setPhase("done")}
+          onAnimationEnd={() => setPhase("done")}
+        />
+      </picture>
       {phase !== "done" && <span className="handoff-shimmer" aria-hidden="true" />}
     </span>
   );

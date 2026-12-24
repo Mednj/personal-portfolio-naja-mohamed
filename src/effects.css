@@ -1,0 +1,636 @@
+/* Windows, portrait and the JobWatcher parts. Colours come from the theme variables in styles.css.
+   `--tx` and `--ty` follow the pointer from -1 to 1 and `--gx` places the light, see lib/pointerLight.ts. */
+
+/* A screenshot shown as an object: lit edge, deep shadow and a band of light that follows the pointer */
+.win {
+  --radius: 0.9rem;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #0b0d12;
+  box-shadow: 0 2px 4px rgb(30 0 12 / 0.22), 0 2.2rem 3.6rem -1.2rem rgb(30 0 12 / 0.65);
+}
+.win::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -60%;
+  background: linear-gradient(115deg, transparent 41%, rgb(255 255 255 / 0.1) 46%, rgb(255 255 255 / 0.34) 49.5%, rgb(255 255 255 / 0.08) 52.5%, transparent 60%);
+  transform: translate(calc(var(--gx, -1.7) * 25%), calc(var(--ty, 0) * 10%));
+  transition: transform 0.35s ease-out;
+  pointer-events: none;
+}
+/* White light does not show on a white screen, so light windows get a tinted reflection. */
+.win-light::before {
+  background: linear-gradient(115deg, transparent 40%, rgb(255 150 110 / 0.16) 45%, rgb(255 255 255 / 0.75) 49.5%, rgb(130 120 255 / 0.18) 54%, transparent 60%);
+}
+.win::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  pointer-events: none;
+}
+[data-seen="true"] .win::before {
+  animation: win-sweep 1.5s 0.25s cubic-bezier(0.4, 0, 0.3, 1);
+}
+@keyframes win-sweep {
+  from {
+    transform: translateX(-42%);
+  }
+  to {
+    transform: translateX(42%);
+  }
+}
+
+/* Project stage */
+.stage {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.28;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  perspective: 1200px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+.stage[data-tone="blue"] {
+  background: linear-gradient(140deg, #b9c8ff, #4b62d8 52%, #1a2468);
+}
+.stage[data-tone="coral"] {
+  background: linear-gradient(140deg, #ffd3b0, #ee7449 50%, #8a2230);
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.42), transparent 60%);
+  transform: translate(calc(var(--tx, -0.5) * 26%), calc(var(--ty, -0.5) * 26%));
+  transition: transform 0.4s ease-out;
+}
+.stage-in {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(calc(7deg - var(--ty, 0) * 6deg)) rotateY(calc(var(--side) + var(--tx, 0) * 8deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease-out;
+}
+.stage .win {
+  position: absolute;
+}
+.stage .win-light {
+  background: #eef1f8;
+}
+.stage .win-front {
+  transform: translateZ(90px);
+}
+.stage .win > img {
+  max-width: none;
+  height: auto;
+  animation: stage-swap 0.45s ease-out;
+}
+@keyframes stage-swap {
+  from {
+    opacity: 0;
+  }
+}
+.stage-open {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 99px;
+  background: rgb(45 8 23 / 0.88);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 0.3s;
+}
+.stage:hover .stage-open {
+  background: #9e1642;
+}
+.stage:focus-visible,
+.engraved:focus-visible {
+  outline: 3px solid rgb(var(--signal));
+  outline-offset: 4px;
+}
+
+/* Portrait: ink on banknote paper, the photo under the pointer */
+.engraved {
+  --x: 50%;
+  --y: 42%;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  background: radial-gradient(circle at 50% 40%, #fff1e6, #ffd9bf 75%);
+  cursor: crosshair;
+}
+.engraved-rosette {
+  position: absolute;
+  inset: -4%;
+  fill: none;
+  stroke: #c4476a;
+  stroke-width: 0.16;
+  opacity: 0.6;
+}
+.engraved-paper,
+.engraved-lines,
+.engraved-photo {
+  position: absolute;
+  inset: 0;
+}
+/* Keeps the rosette behind the person */
+.engraved-paper {
+  background: #ffeadb;
+  -webkit-mask: var(--shape) 0 0 / 100% 100%;
+  mask: var(--shape) 0 0 / 100% 100%;
+}
+.engraved-lines {
+  background: #5a0d29;
+  -webkit-mask: var(--art) 0 0 / 100% 100%;
+  mask: var(--art) 0 0 / 100% 100%;
+}
+.engraved-photo {
+  background: linear-gradient(150deg, #a8294f, #6b1030 70%);
+  clip-path: circle(0% at var(--x) var(--y));
+  transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.engraved-photo > img {
+  width: 100%;
+  height: 100%;
+}
+@media (hover: hover) {
+  .engraved:hover .engraved-photo {
+    clip-path: circle(25% at var(--x) var(--y));
+  }
+}
+.engraved[aria-pressed="true"] .engraved-photo {
+  clip-path: circle(110% at var(--x) var(--y));
+}
+
+/* JobWatcher taken apart */
+.parts-head {
+  display: grid;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.parts-head h4 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.parts-head p {
+  font-size: 1.125rem;
+  color: rgb(var(--muted));
+}
+.parts-stage {
+  position: relative;
+  height: 45rem;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  background:
+    radial-gradient(70rem 46rem at 20% -10%, rgb(200 60 100 / 0.8), transparent),
+    radial-gradient(60rem 44rem at 105% 110%, rgb(240 121 79 / 0.55), transparent),
+    #4a0a22;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+.parts-stage[data-open="false"] {
+  cursor: pointer;
+}
+.parts-lines {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.parts-stage[data-open="true"] .parts-lines {
+  opacity: 1;
+  transition: opacity 0.6s 0.7s;
+}
+.parts-pulse {
+  stroke: rgb(var(--accent));
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  animation: parts-pulse 2.6s linear infinite;
+}
+@keyframes parts-pulse {
+  from {
+    stroke-dashoffset: 105;
+  }
+  to {
+    stroke-dashoffset: 5;
+  }
+}
+.parts-list {
+  position: absolute;
+  inset: 0.5rem 0 11rem;
+  display: grid;
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+}
+.part {
+  --col: -0.5;
+  --row: calc(var(--i) - 3.5);
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate(calc(var(--col) * -100%), calc(var(--row) * -45%)) scale(0.35);
+  transition: opacity 0.25s, transform 0.5s cubic-bezier(0.5, 0, 0.75, 0);
+}
+.parts-stage[data-open="true"] .part {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s, transform 0.85s cubic-bezier(0.2, 1.15, 0.35, 1);
+  transition-delay: calc(var(--i) * 0.045s);
+}
+.part:nth-child(even) {
+  --col: 0.5;
+}
+.part-box {
+  position: relative;
+  min-height: 0;
+  flex: 0 1 auto;
+  height: calc(100% - 1.75rem);
+  aspect-ratio: 208 / 186;
+  max-width: 100%;
+}
+.iso-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s;
+}
+.part-copy {
+  text-align: center;
+  text-wrap: balance;
+}
+.part-name,
+.part-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.part-short {
+  padding: 0 0.75rem;
+  border-radius: 99px;
+  font-weight: 700;
+  line-height: 1.75rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+.part[data-active="true"] .part-short {
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+}
+
+/* The app itself: large and tilted, then a small screen standing on its island */
+.parts-app {
+  position: absolute;
+  top: 1.75rem;
+  left: 50%;
+  width: min(16.25rem, 74%);
+  margin-left: calc(min(16.25rem, 74%) / -2);
+  aspect-ratio: 600 / 1298;
+  transform: translate(0, 0) perspective(1400px) rotateX(6deg) rotateY(-14deg) skewY(0deg) scale(1, 1);
+  transition: transform 0.75s cubic-bezier(0.3, 0.9, 0.3, 1);
+  pointer-events: none;
+}
+.parts-app .win {
+  --radius: 1.5rem;
+  --gx: -0.8;
+  height: 100%;
+}
+.parts-app img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+/* The other parts wait behind it as coloured plates. */
+.parts-app::before,
+.parts-app::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  transition: opacity 0.3s, transform 0.5s;
+}
+.parts-app::before {
+  background: #dc3f74;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  transform: translate(2.6rem, -1rem) scale(0.95);
+}
+.parts-app::after {
+  z-index: -1;
+  background: #f0794f;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  transform: translate(5rem, -1.9rem) scale(0.9);
+}
+.parts-stage[data-open="true"] .parts-app {
+  transform: translate(var(--dx), var(--dy)) perspective(1400px) rotateX(0deg) rotateY(0deg) skewY(30deg) scale(calc(var(--k) * 0.866), var(--k));
+}
+.parts-stage[data-open="true"] .parts-app .win {
+  --gx: 1.7;
+}
+.parts-stage[data-open="true"] .parts-app .win::before {
+  transition: transform 1.1s ease-out;
+}
+.parts-stage[data-open="true"] .parts-app::before,
+.parts-stage[data-open="true"] .parts-app::after {
+  opacity: 0;
+  transform: none;
+}
+.parts-detail {
+  position: absolute;
+  inset: auto 1rem 4.6rem;
+  height: 6rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.parts-detail b {
+  display: block;
+  font-size: 1.0625rem;
+}
+.parts-stage[data-open="true"] .parts-detail {
+  opacity: 1;
+}
+.parts-toggle {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  display: flex;
+  min-height: 2.9rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.35rem;
+  border-radius: 99px;
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: background-color 0.3s;
+  box-shadow: 0 0.8rem 2rem -0.4rem rgb(30 0 12 / 0.7);
+}
+.parts-toggle:hover {
+  background: #fff;
+}
+.parts-toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  .parts-head {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+  }
+  .parts-stage {
+    height: clamp(42rem, 88svh, 48rem);
+  }
+  .parts-lines {
+    display: block;
+  }
+  .parts-list {
+    inset: 1.25rem 1rem 1rem;
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  }
+  .part:nth-child(1) {
+    --col: -0.5;
+    --row: -0.5;
+    grid-area: 1 / 2;
+  }
+  .part:nth-child(2) {
+    --col: -1.5;
+    --row: -0.5;
+    grid-area: 1 / 1;
+  }
+  .part:nth-child(3) {
+    --col: 0.5;
+    --row: -0.5;
+    grid-area: 1 / 3;
+  }
+  .part:nth-child(4) {
+    --col: -0.5;
+    --row: 0.5;
+    grid-area: 2 / 2;
+  }
+  .part:nth-child(5) {
+    --col: 0.5;
+    --row: 0.5;
+    grid-area: 2 / 3;
+  }
+  .part:nth-child(6) {
+    --col: -1.5;
+    --row: 0.5;
+    grid-area: 2 / 1;
+  }
+  .part:nth-child(7) {
+    --col: 1.5;
+    --row: -0.5;
+    grid-area: 1 / 4;
+  }
+  .part:nth-child(8) {
+    --col: 1.5;
+    --row: 0.5;
+    grid-area: 2 / 4;
+  }
+  .part:nth-child(-n + 3),
+  .part:nth-child(7) {
+    flex-direction: column-reverse;
+  }
+  .part-box {
+    flex: 1 1 0;
+    height: auto;
+  }
+  .part-copy {
+    max-width: 24rem;
+    min-height: 6.1rem;
+    padding: 0.25rem 0.75rem;
+  }
+  .part-name,
+  .part-text {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .part-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .part-text {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: rgb(255 255 255 / 0.86);
+  }
+  .part-short,
+  .parts-detail {
+    display: none;
+  }
+  .part:hover .iso-art {
+    transform: translateY(-0.5rem);
+    filter: brightness(1.12);
+  }
+  /* The dashboard screen is a separate element, so its island stays put under it. */
+  .part:first-child:hover .iso-art {
+    transform: none;
+  }
+  .parts-app {
+    top: 5%;
+    width: min(80%, 138svh, 66rem);
+    margin-left: calc(min(80%, 138svh, 66rem) / -2 - 1rem);
+    aspect-ratio: 1.6;
+    transform: translate(0, 0) perspective(2200px) rotateX(5deg) rotateY(-9deg) skewY(0deg) scale(1, 1);
+  }
+  .parts-app .win {
+    --radius: 1rem;
+  }
+  .parts-app::before,
+  .parts-app::after {
+    border-radius: 1rem;
+  }
+}
+/* With a mouse, leaving the stage closes it, so the button steps aside. */
+@media (min-width: 1024px) and (hover: hover) {
+  .parts-stage[data-open="true"] .parts-toggle:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* One incident on the administrator's phone */
+.oncall {
+  padding: clamp(1.5rem, 5vw, 3.5rem) 1rem 0;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+}
+.oncall-phone {
+  display: grid;
+  max-width: 25rem;
+  align-content: start;
+  gap: 0.6rem;
+  min-height: 30rem;
+  margin: 0 auto;
+  padding: 3.5rem 0.75rem 2rem;
+  border: 0.45rem solid #14060c;
+  border-bottom: 0;
+  border-radius: 2.5rem 2.5rem 0 0;
+  background: linear-gradient(170deg, #7a2146, #2a0a18 70%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 2rem 4rem -1rem rgb(20 0 8 / 0.8);
+}
+.oncall-message {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 1.1rem;
+  background: #fff7f3;
+  color: #2a0a18;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.oncall-message svg {
+  margin-top: 0.1rem;
+  color: #a35a12;
+}
+.oncall-message[data-kind="page"] {
+  background: #ffd9d3;
+}
+.oncall-message[data-kind="page"] svg {
+  color: #b3261e;
+}
+.oncall-message[data-kind="ok"] svg {
+  color: #1b7a45;
+}
+.oncall-title {
+  font-weight: 700;
+}
+.oncall-title time {
+  font-weight: 400;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+/* Small movements inside the illustrations, only while they can be seen */
+.iso-float {
+  animation: iso-float 3.4s ease-in-out infinite alternate;
+}
+@keyframes iso-float {
+  to {
+    transform: translateY(-7px);
+  }
+}
+.iso-led {
+  animation: iso-blink 1.6s ease-in-out infinite alternate;
+}
+.iso-wire {
+  animation: iso-blink 1.2s ease-in-out infinite alternate;
+}
+.iso-beam {
+  animation: iso-blink 0.9s ease-in-out infinite alternate;
+}
+@keyframes iso-blink {
+  to {
+    opacity: 0.25;
+  }
+}
+/* One offer length (28 units) along the x axis, then the loop starts again. */
+.iso-belt {
+  animation: iso-belt 2.4s linear infinite;
+}
+@keyframes iso-belt {
+  to {
+    transform: translate(24.25px, 14px);
+  }
+}
+.iso-offer:first-child {
+  animation: iso-in 2.4s linear infinite;
+}
+.iso-offer:last-child {
+  animation: iso-in 2.4s linear infinite reverse;
+}
+@keyframes iso-in {
+  0%,
+  55% {
+    opacity: 0;
+  }
+}
+.parts-stage[data-open="false"] :is(.iso-float, .iso-led, .iso-wire, .iso-beam, .iso-belt, .iso-offer, .parts-pulse) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .win::before,
+  .parts-pulse {
+    display: none;
+  }
+}

@@ -124,11 +124,11 @@
   inset: 0;
   background: rgb(var(--ink) / 0.09);
 }
-.handoff > img {
+.handoff img {
   position: relative;
   opacity: 0;
 }
-.handoff:not([data-phase="loading"]) > img {
+.handoff:not([data-phase="loading"]) img {
   opacity: 1;
 }
 .handoff[data-phase="done"]::before {
@@ -151,7 +151,7 @@
 .handoff[data-phase="reveal"] .handoff-shimmer {
   animation: shimmer 0.8s cubic-bezier(0.45, 0.1, 0.4, 1) both;
 }
-.handoff[data-phase="reveal"] > img {
+.handoff[data-phase="reveal"] img {
   -webkit-mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 300% 100% no-repeat;
   mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 300% 100% no-repeat;
   animation: handoff 0.8s cubic-bezier(0.45, 0.1, 0.4, 1) both;
@@ -172,7 +172,7 @@
   place-items: center;
   border-radius: 999px;
   padding: 0.75rem 1.4rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.25rem;
   font-weight: 500;
 }
@@ -351,10 +351,4 @@
 .search-expand button:focus-visible {
   outline: 2px solid rgb(var(--signal));
   outline-offset: 3px;
-}
-
-/* Jumping to a mission opens it at once, so the scroll target does not move on the way. */
-.instant-accordion .accordion,
-.instant-accordion .reveal {
-  transition: none;
 }

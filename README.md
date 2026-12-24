@@ -8,11 +8,13 @@ Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud
 
 ## Highlights
 
-- Editorial, type-led design: paper and ink palette with a single orange accent, numbered sections, big section titles
+- Opens on three real projects running on screen, on a single burgundy colour block with an apricot accent
+- Playable JobWatcher demo: pick or write a job title and follow it through matching, the Telegram alert and Claude's answer. `src/lib/jobMatch.ts` is a port of the app's own matching rules; the offers are fictional and Claude's answers are simulated
 - French and English versions, light and dark themes (both remembered in `localStorage`)
 - Experience shown as an expandable index of client programmes, with official client and employer logos
-- Case studies for three personal projects, with real screenshots: AI Incident & Log Investigation Platform, JobWatcher and PS5 Deals Watcher
-- Live Lyon clock, stack ticker and scroll reveals, all disabled for visitors who prefer reduced motion
+- Case studies for three personal projects, with real screenshots and animated architecture diagrams: AI Incident & Log Investigation Platform, JobWatcher and PS5 Deals Watcher
+- Experience as a map: each client mission flies out from HPS and plays its own illustrated scene
+- Line-engraved portrait that reveals the photo, JobWatcher view that comes apart into eight illustrated parts, live Lyon clock and scroll reveals, with motion disabled for visitors who prefer reduced motion
 - Self-hosted fonts and WebP images, link-preview card (Open Graph and Twitter tags) and a downloadable CV
 
 ## Tech stack
@@ -22,7 +24,7 @@ Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud
 | Framework | React 19, TypeScript |
 | Build | Vite 7 |
 | Styling | Tailwind CSS 3, CSS variables for theming |
-| Fonts | Inter Tight, Instrument Serif, JetBrains Mono (via Fontsource) |
+| Fonts | Schibsted Grotesk, JetBrains Mono (via Fontsource) |
 | Icons | lucide-react |
 | Hosting | Vercel (deploys on every push to `main`) |
 
@@ -51,10 +53,12 @@ npm run dev       # http://127.0.0.1:5173
 │   ├── robots.txt, sitemap.xml, llms.txt  # Search engines and AI crawlers
 │   └── favicon.svg
 ├── src/
-│   ├── data/portfolio.ts    # All site copy, in French and English
-│   ├── pages/App.tsx        # Page sections: hero, profile, experience, projects, expertise, education, contact
+│   ├── data/portfolio.ts    # Site copy, in French and English
+│   ├── data/showcase.ts     # Copy and offers for the opening screen and the demo
+│   ├── pages/App.tsx        # Page sections: hero, experience, projects, profile, expertise, education, contact
 │   ├── components/          # Navbar, section header, links, clock, rich text
 │   ├── lib/useReveal.ts     # Scroll-reveal hook
+│   ├── showcase.css         # Opening screen and demo
 │   ├── styles.css           # Theme variables, fonts and global styles
 │   └── assets/              # Portrait, project screenshots, logos
 └── tailwind.config.js       # Colour tokens, font families, animations
