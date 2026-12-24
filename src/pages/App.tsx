@@ -46,7 +46,9 @@ import { Magnetic } from "../components/motion/Magnetic";
 import { ParticlePortrait } from "../components/motion/ParticlePortrait";
 import { ProgressFace } from "../components/motion/ProgressFace";
 import { SearchExpand } from "../components/motion/SearchExpand";
-import { SplitFlap } from "../components/motion/SplitFlap";
+import { Fold } from "../components/Fold";
+import { Hero } from "../components/Hero";
+import { JobWatcherDemo } from "../components/JobWatcherDemo";
 import { JobWatcherLayers } from "../components/JobWatcherLayers";
 import { Navbar } from "../components/Navbar";
 import { Rich } from "../components/Rich";
@@ -70,6 +72,7 @@ import {
   portfolio,
   skills,
 } from "../data/portfolio";
+import { showcase } from "../data/showcase";
 import { trackProgress } from "../lib/motion";
 import { findUsage } from "../lib/techSearch";
 import { useReveal } from "../lib/useReveal";
@@ -98,7 +101,6 @@ function App() {
     const saved = localStorage.getItem("language");
     return saved === "en" || saved === "fr" ? saved : "fr";
   });
-  const [loaded, setLoaded] = useState(false);
   const [mission, setMission] = useState<number | null>(0);
   const content = portfolio[language];
 
@@ -108,11 +110,6 @@ function App() {
     document.querySelector('meta[name="description"]')?.setAttribute("content", content.metaDescription);
     localStorage.setItem("language", language);
   }, [content.metaDescription, content.metaTitle, language]);
-
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => setLoaded(true));
-    return () => window.cancelAnimationFrame(id);
-  }, []);
 
   useReveal(language);
 
@@ -127,54 +124,19 @@ function App() {
   }
 
   return (
-    <div className={`grain min-h-screen ${loaded ? "is-loaded" : ""}`}>
+    <div className="min-h-screen">
       <Navbar language={language} onLanguageChange={setLanguage} />
       <main id="home">
-        <Hero content={content} />
-        <About content={content} />
-        <Experience content={content} open={mission} setOpen={setMission} />
+        <Hero language={language} />
         <Projects content={content} language={language} />
+        <Experience content={content} open={mission} setOpen={setMission} />
+        <About content={content} />
         <Skills content={content} language={language} onMission={goToMission} />
         <Education content={content} language={language} />
         <Contact content={content} />
       </main>
       <Footer content={content} />
     </div>
-  );
-}
-
-/* ------------------------------------------------------------------ Hero */
-
-function Hero({ content }: { content: Content }) {
-  const { hero, ui } = content;
-  return (
-    <section className="overflow-x-clip pb-16 pt-24 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-12">
-      <div className="shell grid gap-x-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
-        <div className="relative z-10 lg:col-span-6 lg:self-end">
-          <h1 className="text-[clamp(2.9rem,min(7vw,12vh),6.5rem)] font-medium leading-[0.95] tracking-tightest">
-            <span className="mask-line !pb-[0.2em]">
-              <span style={delay(100)}>Mohamed Naja</span>
-            </span>
-          </h1>
-          <p className="text-[clamp(1.35rem,2.4vw,2.1rem)] leading-tight tracking-tight text-muted">{hero.role}</p>
-          <div className="mt-5 lg:mt-7">
-            <SplitFlap words={hero.flaps} nextLabel={hero.nextFlap} />
-          </div>
-        </div>
-
-        <div className="mx-auto mt-6 w-[min(86%,25rem)] lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mr-0 lg:mt-0 lg:w-full lg:max-w-[min(42rem,74vh)] lg:self-center">
-          <ParticlePortrait alt="Mohamed Naja" />
-        </div>
-
-        <div className="relative z-10 mt-6 lg:col-span-6 lg:mt-8">
-          <p className="max-w-[36ch] text-[clamp(1.2rem,1.7vw,1.5rem)] leading-[1.45]">{hero.statement.replaceAll("*", "")}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <DownloadButton href={cvHref} label={ui.downloadCv} busyLabel={ui.downloadingCv} doneLabel={ui.downloadedCv} />
-            <ArrowLink href="#projects">{hero.projectsLabel}</ArrowLink>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -185,18 +147,30 @@ function About({ content }: { content: Content }) {
   return (
     <section id="about" className="scroll-mt-16 py-24 sm:py-36">
       <div className="shell">
-        <SectionHeader index={about.index} eyebrow={about.eyebrow} title={about.title} />
-        <dl className="mt-14 grid grid-cols-3 gap-4 lg:gap-8">
+        <SectionHeader eyebrow={about.eyebrow} title={about.title} />
+        <dl className="mt-12 grid grid-cols-3 gap-4 lg:gap-8">
           {hero.stats.map(([value, label], i) => (
             <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 80)}>
               <dt className="sr-only">{label}</dt>
-              <dd className="text-[clamp(2rem,3.6vw,3.4rem)] font-medium leading-none tracking-tightest tabular-nums">{value}</dd>
-              <dd className="mt-2 text-sm leading-snug text-muted">{label}</dd>
+              <dd className="text-[clamp(2rem,3.6vw,3.4rem)] font-bold leading-none tracking-tightest tabular-nums">{value}</dd>
+              <dd className="mt-2 text-[0.9375rem] leading-snug text-muted">{label}</dd>
             </div>
           ))}
         </dl>
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <dl className="order-2 grid grid-cols-2 gap-x-6 gap-y-8 self-start lg:order-1 lg:col-span-3 lg:grid-cols-1">
+          <div className="mx-auto w-[min(86%,25rem)] lg:col-span-5 lg:w-full lg:max-w-[30rem]">
+            <ParticlePortrait alt="Mohamed Naja" />
+          </div>
+          <div className="lg:col-span-7">
+            <p className="reveal max-w-[40ch] text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.4]">{about.lead}</p>
+            <div className="mt-8 grid gap-6 leading-[1.7] text-muted md:grid-cols-2">
+              {about.paragraphs.map((paragraph, i) => (
+                <p key={paragraph} className="reveal" style={delay(100 + i * 80)}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6">
             {about.facts.map(([label, value], i) => (
               <div key={label} className="reveal" style={delay(i * 60)}>
                 <dt className="label">{label}</dt>
@@ -204,15 +178,6 @@ function About({ content }: { content: Content }) {
               </div>
             ))}
           </dl>
-          <div className="order-1 lg:order-2 lg:col-span-8 lg:col-start-5">
-            <p className="reveal max-w-[40ch] text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.4]">{about.lead}</p>
-            <div className="mt-10 grid gap-8 text-[17px] leading-[1.75] text-muted md:grid-cols-2">
-              {about.paragraphs.map((paragraph, i) => (
-                <p key={paragraph} className="reveal" style={delay(100 + i * 80)}>
-                  {paragraph}
-                </p>
-              ))}
-            </div>
           </div>
         </div>
       </div>
@@ -228,7 +193,7 @@ function Experience({ content, open, setOpen }: { content: Content; open: number
   return (
     <section id="experience" className="scroll-mt-16 band py-24 sm:py-36">
       <div className="shell">
-        <SectionHeader index={intro.index} eyebrow={intro.eyebrow} title={intro.title} intro={intro.intro} />
+        <SectionHeader eyebrow={intro.eyebrow} title={intro.title} intro={intro.intro} />
 
         <div className="reveal mt-16 grid gap-6 border-y border-line/15 py-8 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-3">
@@ -238,10 +203,10 @@ function Experience({ content, open, setOpen }: { content: Content; open: number
           </div>
           <div className="md:col-span-5">
             <p className="text-2xl font-medium tracking-tight">{intro.employer.company}</p>
-            <p className="mt-1 font-serif text-xl italic text-signal">{intro.employer.role}</p>
+            <p className="mt-1 text-xl text-signal">{intro.employer.role}</p>
           </div>
           <div className="text-base leading-[1.65] text-muted md:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-ink">
+            <p className="text-[0.9375rem] text-ink">
               {intro.employer.period} · {intro.employer.place}
             </p>
             <p className="mt-3">{intro.employer.note}</p>
@@ -257,10 +222,9 @@ function Experience({ content, open, setOpen }: { content: Content; open: number
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-7 text-left md:grid-cols-12 md:gap-8"
+                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-4 py-7 text-left md:grid-cols-12 md:gap-8"
                 >
-                  <span className="font-mono text-xs text-muted md:col-span-1">02.{i + 1}</span>
-                  <span className="flex flex-col gap-4 md:col-span-4">
+                  <span className="flex flex-col gap-4 md:col-span-5">
                     <span className="flex flex-wrap gap-2">
                       {item.logos.map((key) => {
                         const logo = clientLogos[key];
@@ -271,22 +235,22 @@ function Experience({ content, open, setOpen }: { content: Content; open: number
                         );
                       })}
                     </span>
-                    <span className="block text-[clamp(1.8rem,3.4vw,3rem)] font-medium leading-none tracking-tightest transition-colors duration-300 group-hover:text-signal">
+                    <span className="block text-[clamp(1.8rem,3.4vw,3rem)] font-bold leading-none tracking-tightest transition-colors duration-300 group-hover:text-signal">
                       {item.client}
                     </span>
                   </span>
-                  <span className="col-span-3 col-start-2 row-start-2 text-base text-ink/80 md:col-span-4 md:col-start-auto md:row-start-auto">
+                  <span className="col-span-2 row-start-2 text-base text-ink/80 md:col-span-4 md:col-start-auto md:row-start-auto">
                     {item.title}
                     {item.metrics.length > 0 && (
-                      <span className="mt-2 block font-mono text-xs uppercase leading-6 tracking-[0.08em] text-signal">
+                      <span className="mt-2 block text-[0.9375rem] leading-snug text-signal">
                         {item.metrics.slice(0, 2).map(([v, l]) => `${v} ${l}`).join(" · ")}
                       </span>
                     )}
                   </span>
-                  <span className="hidden font-mono text-xs uppercase tracking-[0.1em] text-muted md:col-span-2 md:block">
+                  <span className="hidden text-[0.9375rem] text-muted md:col-span-2 md:block">
                     {item.region}
                   </span>
-                  <span className="col-start-3 row-start-1 flex justify-end md:col-span-1 md:col-start-auto md:row-start-auto">
+                  <span className="col-start-2 row-start-1 flex justify-end md:col-span-1 md:col-start-auto md:row-start-auto">
                     <span
                       className={`grid h-9 w-9 place-items-center rounded-full border transition-all duration-500 ${
                         isOpen ? "rotate-45 border-signal bg-signal text-paper" : "border-line/25 group-hover:border-signal"
@@ -299,29 +263,28 @@ function Experience({ content, open, setOpen }: { content: Content; open: number
                 <div className="accordion" data-open={isOpen}>
                   <div>
                     <div className="grid gap-8 pb-10 md:grid-cols-12 md:gap-8">
-                      <div className="md:col-span-4 md:col-start-2">
-                        <p className="font-serif text-xl italic text-ink/80">{item.period}</p>
+                      <div className="md:col-span-5">
+                        <p className="text-xl text-ink/80">{item.period}</p>
                         {item.metrics.length > 0 && (
                           <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
                             {item.metrics.map(([value, label]) => (
                               <div key={label}>
-                                <p className="text-[clamp(2rem,3.2vw,2.75rem)] font-medium leading-none tracking-tightest">{value}</p>
-                                <p className="mt-2 text-sm text-muted">{label}</p>
+                                <p className="text-[clamp(2rem,3.2vw,2.75rem)] font-bold leading-none tracking-tightest">{value}</p>
+                                <p className="mt-2 text-[0.9375rem] text-muted">{label}</p>
                               </div>
                             ))}
                           </div>
                         )}
                       </div>
-                      <div className="md:col-span-6">
+                      <div className="md:col-span-7">
                         <ul className="space-y-4">
-                          {item.bullets.map((bullet, b) => (
-                            <li key={bullet} className="grid grid-cols-[2rem_1fr] text-[17px] leading-[1.7] text-ink/85">
-                              <span className="font-mono text-xs leading-7 text-signal">{String(b + 1).padStart(2, "0")}</span>
-                              <span>{bullet}</span>
+                          {item.bullets.map((bullet) => (
+                            <li key={bullet} className="border-l-2 border-signal pl-4 leading-[1.6]">
+                              {bullet}
                             </li>
                           ))}
                         </ul>
-                        <p className="mt-6 font-mono text-[11px] uppercase leading-6 tracking-[0.1em] text-muted">
+                        <p className="mt-6 text-[0.9375rem] leading-snug text-muted">
                           {item.tags.join(" · ")}
                         </p>
                       </div>
@@ -343,6 +306,7 @@ function Projects({ content, language }: { content: Content; language: Language 
   const { projects: p, ui } = content;
   const jobs = jobWatcher[language];
   const watcher = dealWatcher[language];
+  const folds = showcase[language].details;
   const [jobView, setJobView] = useState(0);
   const jobScreens = [
     { src: jobDashboard1000, full: jobDashboard, w: 1800, label: language === "fr" ? "Radar des offres" : "Opportunity radar" },
@@ -361,11 +325,148 @@ function Projects({ content, language }: { content: Content; language: Language 
   return (
     <section id="projects" className="scroll-mt-16 py-24 sm:py-36">
       <div className="shell">
-        <SectionHeader index={p.index} eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
+        <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
 
-        {/* Case 01 — Incident platform */}
-        <article id="incident-platform" className="scroll-mt-20 mt-20">
-          <CaseHeader n="03.1" kicker={p.kicker} title={p.projectTitle} />
+        <article id="jobwatcher" className="scroll-mt-20 mt-16">
+          <CaseHeader kicker={jobs.eyebrow} title="JobWatcher" />
+          <div className="mt-8 max-w-3xl">
+              <p className="reveal text-xl leading-[1.6]">{jobs.description}</p>
+              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
+                <ArrowLink href="https://job-watcher.yndevs.com/" variant="solid" external>
+                  {jobs.liveLabel}
+                </ArrowLink>
+                <ArrowLink href="https://github.com/Mednj/job-watcher" external>
+                  {jobs.repoLabel}
+                </ArrowLink>
+                <ArrowLink href="https://github.com/Mednj/mcp-integration-for-job-application" external>
+                  {jobs.mcpLabel}
+                </ArrowLink>
+              </div>
+          </div>
+          <div className="-mx-5 mt-12 sm:-mx-8 lg:-mx-12">
+            <div className="full-bleed">
+              <JobWatcherDemo language={language} />
+            </div>
+            <JobWatcherLayers language={language} />
+          </div>
+          <div className="mt-16">
+            <Fold title={folds.screens}>
+              <figure className="reveal overflow-hidden rounded-[0.4rem] border hairline bg-[#10171c]">
+                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-[0.9375rem] text-white/60">
+                  <span>JobWatcher / {jobScreens[jobView].label}</span>
+                  <span className="flex gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                    <span className="h-2 w-2 rounded-full bg-signal" />
+                  </span>
+                </div>
+                <a href={jobScreens[jobView].full} target="_blank" rel="noreferrer" className="block">
+                  <HandoffImage
+                    key={jobScreens[jobView].src}
+                    src={jobScreens[jobView].src}
+                    srcSet={`${jobScreens[jobView].src} 1000w, ${jobScreens[jobView].full} ${jobScreens[jobView].w}w`}
+                    sizes="(min-width: 1024px) 55vw, 92vw"
+                    alt={`JobWatcher: ${jobScreens[jobView].label}`}
+                    className="aspect-[8/5] w-full object-cover object-left-top"
+                    width={1000}
+                    height={625}
+                    loading="lazy"
+                  />
+                </a>
+              </figure>
+              <div className="relative mt-3 flex flex-wrap gap-2" role="group" aria-label="JobWatcher screenshots">
+                <Glide active={jobView} className="rounded-full bg-ink" />
+                {jobScreens.map((screen, i) => (
+                  <button
+                    key={i}
+                    data-glide
+                    type="button"
+                    onClick={() => setJobView(i)}
+                    aria-pressed={jobView === i}
+                    className={`relative rounded-full border px-4 py-2 text-[0.9375rem] transition-colors duration-300 ${
+                      jobView === i ? "border-transparent text-paper" : "hairline text-muted hover:border-signal hover:text-ink"
+                    }`}
+                  >
+                    {screen.label}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-3 text-[0.9375rem] text-muted">
+                {jobs.screensNote}
+              </p>
+            </Fold>
+            <Fold title={folds.telegram}>
+              <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <p className="label">{jobs.telegram.kicker}</p>
+              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-[1.05] tracking-tightest">{jobs.telegram.title}</p>
+              <p className="mt-5 leading-[1.65] text-muted">{jobs.telegram.intro}</p>
+              <StepList steps={jobs.telegram.steps} />
+            </div>
+            <div className="lg:col-span-7">
+              <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
+                {jobPhones.map((src, i) => (
+                  <figure key={src} className="reveal w-[62%] shrink-0 snap-start sm:w-auto" style={delay(i * 80)}>
+                    <a href={src} target="_blank" rel="noreferrer" className="block rounded-[1.7rem] border border-white/10 bg-[#0b0f13] p-1.5 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)]">
+                      <HandoffImage wrapperClassName="rounded-[1.3rem]" src={src} alt={`JobWatcher: ${jobs.telegram.phones[i]}`} className="aspect-[6/13] w-full rounded-[1.3rem] object-cover object-top" width={600} height={1300} loading="lazy" />
+                    </a>
+                    <figcaption className="mt-3 text-[0.9375rem] leading-snug text-muted">
+                      {jobs.telegram.phones[i]}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="mt-4 text-[0.9375rem] text-muted">{jobs.telegram.phoneNote}</p>
+            </div>
+              </div>
+            </Fold>
+            <Fold title={folds.architecture}>
+              <Frame caption={jobs.architectureCaption}>
+                <a href={jobArchitecture} target="_blank" rel="noreferrer" className="block">
+                  <HandoffImage
+                    src={jobArchitecture1200}
+                    srcSet={`${jobArchitecture1200} 1200w, ${jobArchitecture} 2080w`}
+                    sizes="92vw"
+                    loading="lazy"
+                    alt={jobs.architectureTitle}
+                    className="w-full"
+                    width={2080}
+                    height={1090}
+                  />
+                </a>
+              </Frame>
+            </Fold>
+            <Fold title={folds.deploy}>
+              <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <p className="label">{jobs.deploy.kicker}</p>
+              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-[1.05] tracking-tightest">{jobs.deploy.title}</p>
+              <p className="mt-5 leading-[1.65] text-muted">{jobs.deploy.intro}</p>
+              <StepList steps={jobs.deploy.steps} />
+              <div className="mt-8">
+                <ArrowLink href="https://github.com/Mednj/job-watcher/blob/main/docs/CI_CD.md" external>
+                  {jobs.deploy.docsLabel}
+                </ArrowLink>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <Frame caption={jobs.deploy.caption}>
+                <a href={jobCicd} target="_blank" rel="noreferrer" className="block">
+                  <HandoffImage src={jobCicd} alt={jobs.deploy.title} className="w-full" width={1344} height={1038} loading="lazy" />
+                </a>
+              </Frame>
+            </div>
+              </div>
+            </Fold>
+            <Fold title={folds.notes}>
+              <MetaRow label={ui.stack} value={jobWatcherStack.join(" · ")} />
+              <Notes items={jobs.highlights} note={jobs.note} />
+            </Fold>
+          </div>
+        </article>
+
+        <article id="incident-platform" className="scroll-mt-20 mt-32">
+          <CaseHeader kicker={p.kicker} title={p.projectTitle} />
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
               <p className="reveal text-xl leading-[1.6]">{p.description}</p>
@@ -381,8 +482,8 @@ function Projects({ content, language }: { content: Content; language: Language 
                 {p.metrics.map(([value, label], i) => (
                   <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 70)}>
                     <dt className="sr-only">{label}</dt>
-                    <dd className="text-5xl font-medium leading-none tracking-tightest">{value}</dd>
-                    <dd className="mt-2 text-sm leading-snug text-muted">{label}</dd>
+                    <dd className="text-5xl font-bold leading-none tracking-tightest">{value}</dd>
+                    <dd className="mt-2 text-[0.9375rem] leading-snug text-muted">{label}</dd>
                   </div>
                 ))}
               </dl>
@@ -418,7 +519,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                     className="overflow-hidden rounded-[0.35rem] border hairline text-left transition-colors hover:border-signal"
                   >
                     <img src={screen.s} alt="" className="aspect-[16/10] w-full object-cover object-left-top" width={800} height={500} loading="lazy" />
-                    <span className="block border-t hairline px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                    <span className="block border-t hairline px-1.5 py-2 text-[0.8125rem] leading-snug text-muted sm:px-2.5 sm:text-[0.9375rem]">
                       {screen.label}
                     </span>
                   </button>
@@ -430,150 +531,8 @@ function Projects({ content, language }: { content: Content; language: Language 
           <Notes title={ui.engineering} items={p.highlights} note={p.note} />
         </article>
 
-        {/* Case 02 — JobWatcher */}
-        <article id="jobwatcher" className="scroll-mt-20 mt-32">
-          <CaseHeader n="03.2" kicker={jobs.eyebrow} title="JobWatcher" />
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
-              <figure className="reveal overflow-hidden rounded-[0.4rem] border hairline bg-[#10171c]">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/60">
-                  <span>JobWatcher / {jobScreens[jobView].label}</span>
-                  <span className="flex gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-white/20" />
-                    <span className="h-2 w-2 rounded-full bg-white/20" />
-                    <span className="h-2 w-2 rounded-full bg-signal" />
-                  </span>
-                </div>
-                <a href={jobScreens[jobView].full} target="_blank" rel="noreferrer" className="block">
-                  <HandoffImage
-                    key={jobScreens[jobView].src}
-                    src={jobScreens[jobView].src}
-                    srcSet={`${jobScreens[jobView].src} 1000w, ${jobScreens[jobView].full} ${jobScreens[jobView].w}w`}
-                    sizes="(min-width: 1024px) 55vw, 92vw"
-                    alt={`JobWatcher: ${jobScreens[jobView].label}`}
-                    className="aspect-[8/5] w-full object-cover object-left-top"
-                    width={1000}
-                    height={625}
-                    loading="lazy"
-                  />
-                </a>
-              </figure>
-              <div className="relative mt-3 flex flex-wrap gap-2" role="group" aria-label="JobWatcher screenshots">
-                <Glide active={jobView} className="rounded-full bg-ink" />
-                {jobScreens.map((screen, i) => (
-                  <button
-                    key={i}
-                    data-glide
-                    type="button"
-                    onClick={() => setJobView(i)}
-                    aria-pressed={jobView === i}
-                    className={`relative rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-300 ${
-                      jobView === i ? "border-transparent text-paper" : "hairline text-muted hover:border-signal hover:text-ink"
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, "0")} {screen.label}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                {jobs.screensNote}
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-[1.6]">{jobs.description}</p>
-              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
-                <ArrowLink href="https://job-watcher.yndevs.com/" variant="solid" external>
-                  {jobs.liveLabel}
-                </ArrowLink>
-                <ArrowLink href="https://github.com/Mednj/job-watcher" external>
-                  {jobs.repoLabel}
-                </ArrowLink>
-                <ArrowLink href="https://github.com/Mednj/mcp-integration-for-job-application" external>
-                  {jobs.mcpLabel}
-                </ArrowLink>
-              </div>
-              <dl className="mt-10 space-y-5 border-t hairline pt-6">
-                <MetaRow
-                  label={ui.stack}
-                  value={jobWatcherStack.join(" · ")}
-                />
-              </dl>
-            </div>
-          </div>
-          <div className="-mx-5 mt-16 sm:-mx-8 lg:-mx-12">
-            <JobWatcherLayers language={language} />
-          </div>
-          {/* Dashboard ↔ Telegram */}
-          <div className="mt-20 grid gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="label">{jobs.telegram.kicker}</p>
-              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-tightest">{jobs.telegram.title}</p>
-              <p className="mt-5 text-[17px] leading-[1.65] text-muted">{jobs.telegram.intro}</p>
-              <StepList steps={jobs.telegram.steps} />
-            </div>
-            <div className="lg:col-span-7">
-              <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
-                {jobPhones.map((src, i) => (
-                  <figure key={src} className="reveal w-[62%] shrink-0 snap-start sm:w-auto" style={delay(i * 80)}>
-                    <a href={src} target="_blank" rel="noreferrer" className="block rounded-[1.7rem] border border-white/10 bg-[#0b0f13] p-1.5 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)]">
-                      <HandoffImage wrapperClassName="rounded-[1.3rem]" src={src} alt={`JobWatcher: ${jobs.telegram.phones[i]}`} className="aspect-[6/13] w-full rounded-[1.3rem] object-cover object-top" width={600} height={1300} loading="lazy" />
-                    </a>
-                    <figcaption className="mt-3 font-mono text-[11px] uppercase leading-5 tracking-[0.08em] text-muted">
-                      <span className="text-signal">{String(i + 1).padStart(2, "0")}</span> {jobs.telegram.phones[i]}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{jobs.telegram.phoneNote}</p>
-            </div>
-          </div>
-
-          <div className="mt-20 border-t hairline pt-10">
-            <p className="label">{jobs.architectureTitle}</p>
-            <div className="mt-5">
-              <Frame caption={jobs.architectureCaption}>
-                <a href={jobArchitecture} target="_blank" rel="noreferrer" className="block">
-                  <HandoffImage
-                    src={jobArchitecture1200}
-                    srcSet={`${jobArchitecture1200} 1200w, ${jobArchitecture} 2080w`}
-                    sizes="92vw"
-                    loading="lazy"
-                    alt={jobs.architectureTitle}
-                    className="w-full"
-                    width={2080}
-                    height={1090}
-                  />
-                </a>
-              </Frame>
-            </div>
-          </div>
-          {/* Deployment & testing */}
-          <div className="mt-20 grid gap-10 border-t hairline pt-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="label">{jobs.deploy.kicker}</p>
-              <p className="reveal mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-tightest">{jobs.deploy.title}</p>
-              <p className="mt-5 text-[17px] leading-[1.65] text-muted">{jobs.deploy.intro}</p>
-              <StepList steps={jobs.deploy.steps} />
-              <div className="mt-8">
-                <ArrowLink href="https://github.com/Mednj/job-watcher/blob/main/docs/CI_CD.md" external>
-                  {jobs.deploy.docsLabel}
-                </ArrowLink>
-              </div>
-            </div>
-            <div className="lg:col-span-7">
-              <Frame caption={jobs.deploy.caption}>
-                <a href={jobCicd} target="_blank" rel="noreferrer" className="block">
-                  <HandoffImage src={jobCicd} alt={jobs.deploy.title} className="w-full" width={1344} height={1038} loading="lazy" />
-                </a>
-              </Frame>
-            </div>
-          </div>
-          <Notes title={ui.engineering} items={jobs.highlights} note={jobs.note} />
-        </article>
-
-        {/* Case 03 — PS5 Deals Watcher */}
         <article id="ps5-watcher" className="scroll-mt-20 mt-32">
-          <CaseHeader n="03.3" kicker={watcher.eyebrow} title={watcher.title} />
+          <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
               <p className="reveal text-xl leading-[1.6]">{watcher.description}</p>
@@ -587,7 +546,7 @@ function Projects({ content, language }: { content: Content; language: Language 
               </div>
               <div className="mt-12 border-t hairline pt-6">
                 <p className="label">{ui.architecture}</p>
-                <ol className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+                <ol className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem]">
                   {watcher.flow.map((step, i) => (
                     <li key={step} className="flex items-center gap-3">
                       <span className="rounded-full border hairline px-3 py-1.5">{step}</span>
@@ -622,22 +581,18 @@ function Projects({ content, language }: { content: Content; language: Language 
   );
 }
 
-function CaseHeader({ n, kicker, title }: { n: string; kicker: string; title: string }) {
+function CaseHeader({ kicker, title }: { kicker: string; title: string }) {
   return (
-    <header className="grid gap-4 border-t border-line/40 pt-5 lg:grid-cols-12 lg:gap-8">
-      <p className="label lg:col-span-3">
-        <span className="text-ink">{n}</span>
-        <span className="mx-2">—</span>
-        {kicker}
-      </p>
-      <h3 className="reveal text-[clamp(2.2rem,4.6vw,4.4rem)] font-medium leading-[0.95] tracking-tightest lg:col-span-9">{title}</h3>
+    <header>
+      <h3 className="reveal text-[clamp(2.2rem,4.6vw,4.25rem)] font-bold leading-[0.98] tracking-tightest">{title}</h3>
+      <p className="mt-3 text-lg text-muted">{kicker}</p>
     </header>
   );
 }
 
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="grid grid-cols-[6rem_1fr] gap-4 text-sm">
+    <div className="grid grid-cols-[6rem_1fr] gap-4 text-[0.9375rem]">
       <dt className="label pt-0.5">{label}</dt>
       <dd className="leading-relaxed">{value}</dd>
     </div>
@@ -648,7 +603,7 @@ function Frame({ caption, children }: { caption: string; children: React.ReactNo
   return (
     <figure className="reveal">
       <div className="overflow-hidden rounded-[0.4rem] border hairline bg-white">{children}</div>
-      <figcaption className="mt-3 font-mono text-[11px] uppercase leading-5 tracking-[0.08em] text-muted">{caption}</figcaption>
+      <figcaption className="mt-3 text-[0.9375rem] leading-snug text-muted">{caption}</figcaption>
     </figure>
   );
 }
@@ -658,7 +613,7 @@ function StepList({ steps }: { steps: { title: string; text: string }[] }) {
     <ol className="mt-8">
       {steps.map((step, i) => (
         <li key={step.title} className="reveal grid grid-cols-[2.5rem_1fr] border-t hairline py-4" style={delay(i * 60)}>
-          <span className="font-mono text-xs leading-6 text-signal">{String(i + 1).padStart(2, "0")}</span>
+          <span className="text-[0.9375rem] leading-snug text-signal">{String(i + 1).padStart(2, "0")}</span>
           <span>
             <span className="block font-medium">{step.title}</span>
             <span className="mt-1 block text-[15px] leading-[1.6] text-muted">{step.text}</span>
@@ -669,16 +624,15 @@ function StepList({ steps }: { steps: { title: string; text: string }[] }) {
   );
 }
 
-function Notes({ title, items, note }: { title: string; items: string[]; note: string }) {
+function Notes({ title, items, note }: { title?: string; items: string[]; note: string }) {
   return (
-    <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-8">
-      <p className="label lg:col-span-3">{title}</p>
-      <div className="lg:col-span-9">
+    <div className="mt-12">
+      {title && <h4 className="mb-5 text-xl font-bold">{title}</h4>}
+      <div>
         <ol className="grid gap-x-8 md:grid-cols-2">
           {items.map((item, i) => (
-            <li key={item} className="reveal grid grid-cols-[2.5rem_1fr] border-t hairline py-5 text-[17px] leading-[1.65]" style={delay((i % 2) * 60)}>
-              <span className="font-mono text-xs leading-6 text-signal">{String(i + 1).padStart(2, "0")}</span>
-              <span>{item}</span>
+            <li key={item} className="reveal border-t hairline py-5 leading-[1.6]" style={delay((i % 2) * 60)}>
+              {item}
             </li>
           ))}
         </ol>
@@ -695,17 +649,16 @@ function Skills({ content, language, onMission }: { content: Content; language: 
   const [query, setQuery] = useState("");
   const { isMatch, usage, listed } = findUsage(query, content, language);
   const searching = query.trim() !== "";
-  const chip = "inline-block rounded-full border border-line/25 px-3 py-1.5 text-sm transition-colors hover:border-signal hover:text-signal";
+  const chip = "inline-block rounded-full border border-line/25 px-3 py-1.5 text-[0.9375rem] transition-colors hover:border-signal hover:text-signal";
   return (
     <section id="skills" className="scroll-mt-16 border-t hairline py-24 sm:py-36">
       <div className="shell">
-        <SectionHeader index={intro.index} eyebrow={intro.eyebrow} title={intro.title} />
+        <SectionHeader eyebrow={intro.eyebrow} title={intro.title} />
 
         <div className="mt-16 grid gap-px overflow-hidden rounded-[0.4rem] border hairline bg-line/15 md:grid-cols-3">
           {cloudPractice[language].map((item, i) => (
             <article key={item.title} className="reveal flex flex-col bg-paper p-7" style={delay(i * 80)}>
-              <span className="font-mono text-xs text-signal">0{i + 1}</span>
-              <h3 className="mt-10 text-2xl font-medium tracking-tight">{item.title}</h3>
+              <h3 className="text-2xl font-medium tracking-tight">{item.title}</h3>
               <p className="mt-3 text-base leading-[1.65] text-muted">{item.description}</p>
             </article>
           ))}
@@ -751,8 +704,6 @@ function Skills({ content, language, onMission }: { content: Content; language: 
           {skills.map((group, i) => (
             <div key={group.group} className="reveal group grid gap-3 border-t hairline py-6 md:grid-cols-12 md:gap-8" style={delay(i * 40)}>
               <p className="label pt-2 md:col-span-3">
-                <span className="text-ink">{String(i + 1).padStart(2, "0")}</span>
-                <span className="mx-2">—</span>
                 {group.group}
               </p>
               <p className="text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.45] md:col-span-9">
@@ -768,7 +719,7 @@ function Skills({ content, language, onMission }: { content: Content; language: 
                     {j < group.items.length - 1 ? (
                       <>
                         {"\u00a0"}
-                        <span className="font-serif italic text-muted">/</span>{" "}
+                        <span className="italic text-muted">/</span>{" "}
                       </>
                     ) : null}
                   </span>
@@ -790,13 +741,13 @@ function Education({ content, language }: { content: Content; language: Language
   return (
     <section id="education" className="scroll-mt-16 py-24 sm:py-36">
       <div className="shell">
-        <SectionHeader index={intro.index} eyebrow={intro.eyebrow} title={intro.title} />
+        <SectionHeader eyebrow={intro.eyebrow} title={intro.title} />
 
         <ol className="mt-16">
           {education[language].map((item, i) => (
             <li key={item.title} className="reveal grid gap-2 border-t hairline py-7 md:grid-cols-12 md:items-center md:gap-8" style={delay(i * 60)}>
-              <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted md:col-span-3">{item.period}</span>
-              <span className="text-[clamp(1.5rem,2.8vw,2.5rem)] font-medium leading-tight tracking-tightest md:col-span-6">{item.title}</span>
+              <span className="text-[0.9375rem] text-muted md:col-span-3">{item.period}</span>
+              <span className="text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-tight tracking-tightest md:col-span-6">{item.title}</span>
               <span className="flex items-center gap-3 text-muted md:col-span-3 md:justify-end">
                 <span>{item.school}</span>
                 <SchoolLogo id={item.logo} />
@@ -813,9 +764,9 @@ function Education({ content, language }: { content: Content; language: Language
                 <span className="text-lg font-medium tracking-tight">{aws.title}</span>
                 <span className="mt-2 block text-base leading-[1.65] text-muted">{aws.description}</span>
               </span>
-              <span className="text-sm text-muted md:col-span-2">Amazon Web Services</span>
+              <span className="text-[0.9375rem] text-muted md:col-span-2">Amazon Web Services</span>
               <span className="md:col-span-2 md:text-right">
-                <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-signal">
+                <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 px-3 py-1 text-[0.9375rem] text-signal">
                   <span className="h-1.5 w-1.5 animate-blink rounded-full bg-signal" />
                   {ui.inProgress}
                 </span>
@@ -830,7 +781,7 @@ function Education({ content, language }: { content: Content; language: Language
                   className="group grid gap-2 py-6 md:grid-cols-9 md:items-baseline md:gap-8"
                 >
                   <span className="text-lg font-medium tracking-tight transition-colors group-hover:text-signal md:col-span-5">{cert.title}</span>
-                  <span className="text-sm text-muted md:col-span-2">{cert.issuer}</span>
+                  <span className="text-[0.9375rem] text-muted md:col-span-2">{cert.issuer}</span>
                   <span className="label flex items-center gap-1 text-ink md:col-span-2 md:justify-end">
                     {ui.viewCertificate}
                     <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -871,11 +822,9 @@ function Contact({ content }: { content: Content }) {
     <section id="contact" className="scroll-mt-16 band py-24 sm:py-36">
       <div className="shell">
         <p className="label">
-          <span className="text-ink">({contact.index})</span>
-          <span className="mx-2">—</span>
           {contact.eyebrow}
         </p>
-        <h2 className="reveal mt-10 text-[clamp(3.5rem,13vw,13rem)] font-medium leading-[0.85] tracking-tightest">
+        <h2 className="reveal mt-10 text-[clamp(2.75rem,7.5vw,6.5rem)] font-bold leading-[0.95] tracking-tightest">
           <Rich text={contact.title} accent />
         </h2>
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -892,7 +841,7 @@ function Contact({ content }: { content: Content }) {
           </div>
           <dl className="lg:col-span-5 lg:col-start-8">
             {items.map(({ label, value, href }, i) => (
-              <div key={label} className="reveal grid grid-cols-[7rem_1fr] items-baseline gap-4 border-t border-line/15 py-4 last:border-b" style={delay(i * 50)}>
+              <div key={label} className="reveal grid grid-cols-[5.5rem_1fr] items-baseline gap-3 border-t border-line/15 sm:grid-cols-[7rem_1fr] sm:gap-4 py-4 last:border-b" style={delay(i * 50)}>
                 <dt className="label">{label}</dt>
                 <dd>
                   {href ? (
@@ -1057,9 +1006,9 @@ function Footer({ content }: { content: Content }) {
         </div>
         <p
           aria-hidden
-          className="select-none whitespace-nowrap pb-[5vw] pt-8 text-center text-[clamp(6rem,30vw,30rem)] font-medium leading-[0.8] tracking-tightest text-ink"
+          className="select-none whitespace-nowrap pb-[5vw] pt-8 text-center text-[clamp(6rem,30vw,30rem)] font-bold leading-[0.8] tracking-tightest text-ink"
         >
-          naja<span className="font-serif font-normal italic text-signal">.</span>
+          naja<span className="font-normal text-signal">.</span>
         </p>
         <div className="flex flex-wrap justify-between gap-4 border-t hairline py-6">
           <p className="label">© {new Date().getFullYear()} Mohamed NAJA. {ui.allRights}</p>

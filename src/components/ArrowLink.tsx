@@ -5,18 +5,19 @@ import { Magnetic } from "./motion/Magnetic";
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "solid" | "ghost";
+  variant?: "solid" | "ghost" | "sun";
   download?: boolean;
   external?: boolean;
 };
 
 export function ArrowLink({ href, children, variant = "ghost", download, external }: Props) {
   const base =
-    "group inline-flex items-center rounded-full px-5 py-3 text-sm font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
-  const styles =
-    variant === "solid"
-      ? "bg-ink text-paper hover:bg-signal"
-      : "border border-line/25 text-ink hover:border-signal hover:bg-signal hover:text-paper";
+    "group inline-flex items-center rounded-full px-5 py-3 text-base font-semibold leading-5 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
+  const styles = {
+    solid: "bg-ink text-paper hover:bg-signal",
+    ghost: "border border-line/25 text-ink hover:border-signal hover:bg-signal hover:text-paper",
+    sun: "bg-[#ffd23f] text-[#04261c] hover:bg-white",
+  }[variant];
   const link = (
     <a
       href={href}
@@ -34,5 +35,5 @@ export function ArrowLink({ href, children, variant = "ghost", download, externa
       </span>
     </a>
   );
-  return variant === "solid" ? <Magnetic>{link}</Magnetic> : link;
+  return variant === "ghost" ? link : <Magnetic>{link}</Magnetic>;
 }

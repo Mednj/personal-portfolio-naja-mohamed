@@ -48,7 +48,7 @@ export function OriginMenu({ label, children }: Props) {
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
     >
-      <button ref={button} type="button" onClick={toggle} aria-expanded={open} className="flex items-baseline gap-1.5 text-sm">
+      <button ref={button} type="button" onClick={toggle} aria-expanded={open} className="flex items-baseline gap-1.5 text-[0.9375rem]">
         {label}
         <ChevronDown size={13} className={`self-center transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>

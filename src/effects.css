@@ -1,64 +1,4 @@
-/* Hero and scroll effects. Colours come from the theme variables in styles.css. */
-
-/* Split-flap board */
-.flap-board {
-  display: inline-flex;
-  gap: 0.09em;
-  padding: 0.12em;
-  border-radius: 0.16em;
-  background: #0c0d0e;
-  font-size: clamp(2.05rem, min(10.2vw, 7.4vh), 3.5rem);
-  line-height: 1;
-  color: #f4f1ea;
-}
-.flap-board:focus-visible {
-  outline: 2px solid rgb(var(--signal));
-  outline-offset: 3px;
-}
-.flap-cell {
-  position: relative;
-  width: 0.86em;
-  height: 1.3em;
-  font-weight: 600;
-  perspective: 5em;
-}
-.flap-cell > span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: calc(50% - 0.5px);
-  overflow: hidden;
-  background: #25282b;
-  backface-visibility: hidden;
-}
-.flap-cell > [data-part$="top"] {
-  top: 0;
-  border-radius: 0.09em 0.09em 0 0;
-  transform-origin: 50% 100%;
-}
-.flap-cell > [data-part$="bottom"] {
-  bottom: 0;
-  border-radius: 0 0 0.09em 0.09em;
-  background: #2d3134;
-  transform-origin: 50% 0;
-}
-.flap-cell > [data-part^="leaf"] {
-  visibility: hidden;
-}
-.flap-cell > span > span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1.3em;
-  line-height: 1.3em;
-  text-align: center;
-}
-.flap-cell > [data-part$="top"] > span {
-  top: 0;
-}
-.flap-cell > [data-part$="bottom"] > span {
-  bottom: 0;
-}
+/* Portrait and scroll effects. Colours come from the theme variables in styles.css. */
 
 /* Particle portrait: the canvas is larger than its box so scattered points are not cut off */
 .particle-portrait {
@@ -109,7 +49,7 @@
 }
 .exploded-copy h4 {
   font-size: clamp(1.75rem, 3.4vw, 3.1rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
   text-wrap: balance;

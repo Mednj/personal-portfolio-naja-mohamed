@@ -1,6 +1,4 @@
-@import "@fontsource-variable/inter-tight";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/schibsted-grotesk";
 @import "@fontsource-variable/jetbrains-mono";
 
 @tailwind base;
@@ -8,20 +6,24 @@
 @tailwind utilities;
 
 :root {
-  --paper: 240 238 233;
-  --ink: 24 24 22;
-  --muted: 82 80 75;
-  --line: 24 24 22;
-  --signal: 214 72 24;
+  --paper: 255 255 255;
+  --ink: 4 38 28;
+  --muted: 70 98 87;
+  --line: 4 38 28;
+  --signal: 0 122 88;
+  --field: 0 105 76;
+  --field-bright: 0 126 92;
   color-scheme: light;
 }
 
 :root.dark {
-  --paper: 26 25 23;
-  --ink: 226 223 216;
-  --muted: 178 174 166;
-  --line: 226 223 216;
-  --signal: 247 112 64;
+  --paper: 4 26 19;
+  --ink: 230 243 236;
+  --muted: 163 191 178;
+  --line: 230 243 236;
+  --signal: 255 210 63;
+  --field: 0 84 61;
+  --field-bright: 0 112 81;
   color-scheme: dark;
 }
 
@@ -35,8 +37,7 @@ body {
   min-width: 320px;
   background: rgb(var(--paper));
   color: rgb(var(--ink));
-  font-family: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv11";
+  font-family: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -48,26 +49,12 @@ body {
   color: rgb(var(--paper));
 }
 
-/* Film grain overlay */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-:root.dark .grain::after {
-  opacity: 0.035;
-}
-
 @layer components {
   .shell {
     @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
   }
   .label {
-    @apply font-mono text-xs uppercase tracking-[0.1em] text-muted;
+    @apply text-[0.9375rem] leading-normal text-muted;
   }
   .hairline {
     @apply border-line/15;
@@ -99,21 +86,6 @@ body {
   transform: none;
 }
 
-.mask-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.04em;
-}
-.mask-line > span {
-  display: block;
-  transform: translateY(105%);
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--delay, 0ms);
-}
-.is-loaded .mask-line > span {
-  transform: none;
-}
-
 /* Accordion */
 .accordion {
   display: grid;
@@ -138,8 +110,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal,
-  .mask-line > span {
+  .reveal {
     opacity: 1;
     transform: none;
   }
@@ -147,10 +118,10 @@ body {
 
 /* Contrast band: a gently raised surface, never a full inversion */
 .band {
-  --paper: 228 225 218;
+  --paper: 231 244 237;
   background: rgb(var(--paper));
   color: rgb(var(--ink));
 }
 :root.dark .band {
-  --paper: 35 34 31;
+  --paper: 8 38 28;
 }

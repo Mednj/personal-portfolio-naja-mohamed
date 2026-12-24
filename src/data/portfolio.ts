@@ -10,17 +10,17 @@ export const phone = { label: "+33 7 45 50 11 92", href: "tel:+33745501192" };
 
 export const navItems = {
   en: [
-    { label: "Profile", href: "#about" },
+    { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
-    { label: "Work", href: "#projects" },
+    { label: "Profile", href: "#about" },
     { label: "Expertise", href: "#skills" },
     { label: "Education", href: "#education" },
     { label: "Contact", href: "#contact" },
   ],
   fr: [
-    { label: "Profil", href: "#about" },
-    { label: "Expérience", href: "#experience" },
     { label: "Projets", href: "#projects" },
+    { label: "Expérience", href: "#experience" },
+    { label: "Profil", href: "#about" },
     { label: "Expertise", href: "#skills" },
     { label: "Formation", href: "#education" },
     { label: "Contact", href: "#contact" },
@@ -28,7 +28,7 @@ export const navItems = {
 };
 
 /*
- * Copy convention: wrap a word in *asterisks* to set it in the italic serif accent.
+ * Copy convention: wrap a word in *asterisks* to highlight it.
  */
 export const portfolio = {
   en: {
@@ -69,14 +69,6 @@ export const portfolio = {
       builtWith: "Designed and built in Lyon.",
     },
     hero: {
-      role: "Software Engineer",
-      flaps: ["BACKEND", "PAYMENTS", "KAFKA", "CLOUD", "MCP + AI"],
-      nextFlap: "Show the next word",
-      projectsLabel: "See my projects",
-      focus: "Cloud & Distributed Systems",
-      status: "Based in Lyon, France",
-      statement:
-        "I build the *quiet* infrastructure behind payments: Java services, Kafka pipelines and transaction systems that have to work every time.",
       stats: [
         ["02", "Years in production banking"],
         ["04", "International bank programmes"],
@@ -84,11 +76,10 @@ export const portfolio = {
       ],
     },
     about: {
-      index: "01",
       eyebrow: "Profile",
       title: "Software engineering grounded in *production*.",
       lead:
-        "At HPS, the company behind the PowerCARD payment platform, I worked on critical payment systems for international banks: Java and Spring Boot services, Kafka pipelines, API integrations and production incident analysis.",
+        "At HPS, a payment software company, I worked on critical payment systems for international banks: Java and Spring Boot services, Kafka pipelines, API integrations and production incident analysis.",
       paragraphs: [
         "I care about the parts of a system that only show up when things go wrong: traceability, contracts between services, safe migrations and the ability to explain exactly what happened to a transaction.",
         "I am completing an M2 MIAGE at Polytech Lyon, and I run my own self-hosted projects end to end, from deployment to monitoring and recovery. I use AI tools in my daily work, always with code review, tests and validation.",
@@ -101,7 +92,6 @@ export const portfolio = {
       ],
     },
     experienceIntro: {
-      index: "02",
       eyebrow: "Experience",
       title: "Four banks, five countries, *one* standard: correct transactions.",
       intro:
@@ -111,7 +101,7 @@ export const portfolio = {
         company: "HPS — Hightech Payment Systems",
         period: "Aug 2024 – Aug 2026",
         place: "Casablanca, Morocco",
-        note: "Publisher of the PowerCARD platform. The programmes below are client assignments delivered as an HPS engineer, not direct employment with those banks.",
+        note: "Payment software publisher. The programmes below are client assignments delivered as an HPS engineer, not direct employment with those banks.",
       },
     },
     experience: [
@@ -123,21 +113,21 @@ export const portfolio = {
         title: "Real-time transaction pipeline",
         period: "Banking monitoring and production stabilization",
         bullets: [
-          "Published Visa and PowerCARD transactions to a real-time bank monitoring system.",
+          "Published card transactions to a real-time bank monitoring system.",
           "Implemented Spring Cloud Stream producers secured with SASL/Kerberos, plus Python scripts for technical automation and data analysis.",
           "Delivered transaction flows to monitoring consumers and supported incident investigation and stabilization.",
         ],
-        tags: ["Kafka", "Spring Cloud Stream", "Kerberos", "PowerCARD", "Visa"],
+        tags: ["Kafka", "Spring Cloud Stream", "Kerberos", "Python"],
       },
       {
         client: "Thales / ABSA",
         metrics: [["2M", "accounts"], ["9", "services migrated"], ["2", "APIs"], ["29", "transaction types"]] as [string, string][],
         logos: ["thales", "absa"],
         region: "South Africa",
-        title: "PowerCARD V4 migration",
+        title: "Payment platform migration",
         period: "Core banking modernization and certification",
         bullets: [
-          "Modernized legacy Oracle PL/SQL and C components during the PowerCARD V4 migration.",
+          "Modernized legacy Oracle PL/SQL and C components during a major payment platform migration.",
           "Contributed Java 17 / Spring Boot microservices, REST and gRPC/Protobuf integrations, Kafka flows and Kubernetes/Helm delivery.",
           "Migrated components validated through functional and non-regression testing and Visa/Mastercard certification campaigns.",
         ],
@@ -148,10 +138,10 @@ export const portfolio = {
         metrics: [] as [string, string][],
         logos: ["erste"],
         region: "Hungary · Austria",
-        title: "Event-driven PowerCARD integration",
+        title: "Event-driven integration",
         period: "CDC, Kafka, testing and production readiness",
         bullets: [
-          "Made PowerCARD change events available to downstream banking consumers.",
+          "Made platform change events available to downstream banking consumers.",
           "Integrated CDC events with Kafka/Avro and connected business consumers.",
           "Prepared event-based integrations for production through functional and non-regression validation.",
         ],
@@ -165,15 +155,14 @@ export const portfolio = {
         title: "FLEET fuel card system",
         period: "On-site production support and transaction control",
         bullets: [
-          "Enforced fuel-card pre-authorization rules: spending limits, fuel types and vehicle parameters.",
+          "Worked on transaction authorization for a fleet fuel card system.",
           "Contributed to the Java 8 → 17 migration on JBoss.",
           "Provided on-site production support in South Africa.",
         ],
-        tags: ["Java", "Rules engine", "Payments", "Production support", "Migration"],
+        tags: ["Java", "JBoss", "Payments", "Production support", "Migration"],
       },
     ],
     skillsIntro: {
-      index: "04",
       eyebrow: "Expertise",
       title: "A backend toolkit for systems that *cannot* go down.",
       search: {
@@ -186,13 +175,11 @@ export const portfolio = {
       },
     },
     educationIntro: {
-      index: "05",
       eyebrow: "Education",
       title: "Computer science foundations, backed by *cloud* certifications.",
       certTitle: "Certifications",
     },
     projects: {
-      index: "03",
       eyebrow: "Projects",
       title: "Personal systems, built and *operated* end to end.",
       intro:
@@ -222,7 +209,6 @@ export const portfolio = {
       note: "The local AI analysis uses a deterministic provider for demos; the service is designed around a pluggable external LLM adapter.",
     },
     contact: {
-      index: "06",
       eyebrow: "Contact",
       title: "Let's talk *systems*.",
       paragraph:
@@ -286,14 +272,6 @@ export const portfolio = {
       builtWith: "Conçu et développé à Lyon.",
     },
     hero: {
-      role: "Ingénieur Logiciel",
-      flaps: ["BACKEND", "PAIEMENTS", "KAFKA", "CLOUD", "MCP + IA"],
-      nextFlap: "Afficher le mot suivant",
-      projectsLabel: "Voir mes projets",
-      focus: "Cloud & Systèmes Distribués",
-      status: "Basé à Lyon, France",
-      statement:
-        "Je construis l’infrastructure *discrète* derrière les paiements : services Java, pipelines Kafka et systèmes transactionnels qui doivent fonctionner à chaque fois.",
       stats: [
         ["02", "Ans en production bancaire"],
         ["04", "Programmes bancaires internationaux"],
@@ -301,11 +279,10 @@ export const portfolio = {
       ],
     },
     about: {
-      index: "01",
       eyebrow: "Profil",
       title: "Une pratique du logiciel ancrée dans la *production*.",
       lead:
-        "Chez HPS, éditeur de la plateforme de paiement PowerCARD, j’ai travaillé sur des systèmes de paiement critiques pour des banques internationales : services Java et Spring Boot, pipelines Kafka, intégrations API et analyse d’incidents de production.",
+        "Chez HPS, éditeur de logiciels de paiement, j’ai travaillé sur des systèmes de paiement critiques pour des banques internationales : services Java et Spring Boot, pipelines Kafka, intégrations API et analyse d’incidents de production.",
       paragraphs: [
         "Je m’intéresse aux parties d’un système qui n’apparaissent que lorsque quelque chose casse : traçabilité, contrats entre services, migrations sûres et capacité à expliquer précisément ce qui est arrivé à une transaction.",
         "Je termine un M2 MIAGE à Polytech Lyon et j’exploite mes propres projets auto-hébergés de bout en bout, du déploiement au monitoring et à la restauration. J’utilise des outils d’IA au quotidien, toujours avec revue de code, tests et validation.",
@@ -318,7 +295,6 @@ export const portfolio = {
       ],
     },
     experienceIntro: {
-      index: "02",
       eyebrow: "Expérience",
       title: "Quatre banques, cinq pays, *une* exigence : des transactions justes.",
       intro:
@@ -328,7 +304,7 @@ export const portfolio = {
         company: "HPS — Hightech Payment Systems",
         period: "Août 2024 – Août 2026",
         place: "Casablanca, Maroc",
-        note: "Éditeur de la plateforme PowerCARD. Les programmes ci-dessous sont des missions clients réalisées en tant qu’ingénieur HPS, et non des emplois directs auprès de ces banques.",
+        note: "Éditeur de logiciels de paiement. Les programmes ci-dessous sont des missions clients réalisées en tant qu’ingénieur HPS, et non des emplois directs auprès de ces banques.",
       },
     },
     experience: [
@@ -340,21 +316,21 @@ export const portfolio = {
         title: "Pipeline de transactions temps réel",
         period: "Monitoring bancaire et stabilisation production",
         bullets: [
-          "Publication des transactions Visa et PowerCARD vers le monitoring bancaire en temps réel.",
+          "Publication des transactions par carte vers le monitoring bancaire en temps réel.",
           "Producteurs Spring Cloud Stream sécurisés par SASL/Kerberos et scripts Python pour l’automatisation technique et l’analyse de données.",
           "Flux transactionnels livrés aux consommateurs de monitoring, avec investigation et stabilisation des incidents.",
         ],
-        tags: ["Kafka", "Spring Cloud Stream", "Kerberos", "PowerCARD", "Visa"],
+        tags: ["Kafka", "Spring Cloud Stream", "Kerberos", "Python"],
       },
       {
         client: "Thales / ABSA",
         metrics: [["2 M", "comptes"], ["9", "services migrés"], ["2", "API"], ["29", "types de transactions"]] as [string, string][],
         logos: ["thales", "absa"],
         region: "Afrique du Sud",
-        title: "Migration PowerCARD V4",
+        title: "Migration de plateforme de paiement",
         period: "Modernisation core banking et certification",
         bullets: [
-          "Modernisation de composants Oracle PL/SQL et C dans la migration PowerCARD V4.",
+          "Modernisation de composants Oracle PL/SQL et C dans une migration majeure de plateforme de paiement.",
           "Microservices Java 17 / Spring Boot, intégrations REST et gRPC/Protobuf, flux Kafka et livraison Kubernetes/Helm.",
           "Composants migrés validés par la recette, les tests de non-régression et les campagnes de certification Visa/Mastercard.",
         ],
@@ -365,10 +341,10 @@ export const portfolio = {
         metrics: [] as [string, string][],
         logos: ["erste"],
         region: "Hongrie · Autriche",
-        title: "Intégration PowerCARD événementielle",
+        title: "Intégration événementielle",
         period: "CDC, Kafka, tests et préparation production",
         bullets: [
-          "Mise à disposition des événements de changement PowerCARD pour les consommateurs bancaires.",
+          "Mise à disposition des événements de changement de la plateforme pour les consommateurs bancaires.",
           "Intégration CDC vers Kafka/Avro et raccordement des consommateurs métier.",
           "Intégrations événementielles préparées pour la production par les validations fonctionnelles et de non-régression.",
         ],
@@ -382,15 +358,14 @@ export const portfolio = {
         title: "Système FLEET de cartes carburant",
         period: "Support production sur site et contrôle transactionnel",
         bullets: [
-          "Contrôle des pré-autorisations des cartes carburant : plafonds, types de carburant et paramètres véhicule.",
+          "Travail sur l’autorisation des transactions d’un système de cartes carburant.",
           "Participation à la migration Java 8 → 17 sur JBoss.",
           "Support production sur site en Afrique du Sud.",
         ],
-        tags: ["Java", "Moteur de règles", "Paiements", "Support production", "Migration"],
+        tags: ["Java", "JBoss", "Paiements", "Support production", "Migration"],
       },
     ],
     skillsIntro: {
-      index: "04",
       eyebrow: "Expertise",
       title: "Une boîte à outils backend pour des systèmes qui ne *peuvent* pas tomber.",
       search: {
@@ -403,13 +378,11 @@ export const portfolio = {
       },
     },
     educationIntro: {
-      index: "05",
       eyebrow: "Formation",
       title: "Des bases solides en informatique, complétées par des certifications *cloud*.",
       certTitle: "Certifications",
     },
     projects: {
-      index: "03",
       eyebrow: "Projets",
       title: "Des systèmes personnels, conçus et *exploités* de bout en bout.",
       intro:
@@ -439,7 +412,6 @@ export const portfolio = {
       note: "En local, l’analyse utilise un provider déterministe pour la démo ; le service est conçu pour brancher un LLM externe.",
     },
     contact: {
-      index: "06",
       eyebrow: "Contact",
       title: "Parlons *systèmes*.",
       paragraph:

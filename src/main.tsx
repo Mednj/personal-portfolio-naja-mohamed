@@ -5,6 +5,7 @@ import App from "./pages/App";
 import "./styles.css";
 import "./micro.css";
 import "./effects.css";
+import "./showcase.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

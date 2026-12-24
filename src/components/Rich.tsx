@@ -1,11 +1,11 @@
-/** Renders copy where *word* is set in the italic serif accent. */
+/** Renders copy where *word* is highlighted. */
 export function Rich({ text, accent = false }: { text: string; accent?: boolean }) {
   const parts = text.split(/(\*[^*]+\*)/g);
   return (
     <>
       {parts.map((part, i) =>
         part.startsWith("*") && part.endsWith("*") ? (
-          <em key={i} className={`font-serif font-normal italic tracking-normal ${accent ? "text-signal" : ""}`}>
+          <em key={i} className={`not-italic ${accent ? "text-signal" : ""}`}>
             {part.slice(1, -1)}
           </em>
         ) : (
