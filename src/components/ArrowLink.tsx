@@ -16,7 +16,7 @@ export function ArrowLink({ href, children, variant = "ghost", download, externa
   const styles = {
     solid: "bg-ink text-paper hover:bg-signal",
     ghost: "border border-line/25 text-ink hover:border-signal hover:bg-signal hover:text-paper",
-    sun: "bg-[#ffd23f] text-[#04261c] hover:bg-white",
+    sun: "bg-[rgb(var(--accent))] text-[rgb(var(--on-accent))] hover:bg-white",
   }[variant];
   const link = (
     <a

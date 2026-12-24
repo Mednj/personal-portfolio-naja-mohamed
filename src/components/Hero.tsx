@@ -1,5 +1,5 @@
 import { Pause, Play } from "lucide-react";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import incident1200 from "../assets/incident-incidents-1200.webp";
 import incident800 from "../assets/incident-incidents-800.webp";
 import incident from "../assets/incident-incidents.webp";
@@ -10,6 +10,7 @@ import ps5900 from "../assets/ps5-watcher-900.webp";
 import { cvHref, type Language, portfolio } from "../data/portfolio";
 import { showcase } from "../data/showcase";
 import { prefersReducedMotion } from "../lib/motion";
+import { usePointerLight } from "../lib/pointerLight";
 import { ArrowLink } from "./ArrowLink";
 import { DownloadButton } from "./motion/DownloadButton";
 import { TelegramAlert } from "./TelegramAlert";
@@ -32,7 +33,7 @@ const box = (x: number, y: number, w: number, h: number) => ({ left: `${x}%`, to
 export function Hero({ language }: { language: Language }) {
   const { ui } = portfolio[language];
   const t = showcase[language].hero;
-  const root = useRef<HTMLElement>(null);
+  const root = usePointerLight<HTMLElement>();
   const [still] = useState(prefersReducedMotion);
   const [playing, setPlaying] = useState(!still);
   const [seen, setSeen] = useState(true);
@@ -43,7 +44,7 @@ export function Hero({ language }: { language: Language }) {
     const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.15 });
     observer.observe(root.current);
     return () => observer.disconnect();
-  }, []);
+  }, [root]);
 
   const running = playing && seen;
   useEffect(() => {
@@ -77,11 +78,11 @@ export function Hero({ language }: { language: Language }) {
         <div className="hero-show" role="group" aria-label={t.stage}>
           <div className="hero-stage">
             <div className="scene" data-on={scene === 0} aria-hidden={scene !== 0}>
-              <div className="scene-window">
+              <div className="scene-window win">
                 <img src={job1000} srcSet={`${job1000} 1000w, ${job} 1800w`} sizes={windowSizes} alt={`JobWatcher: ${t.scenes[0].line}`} width={1800} height={1125} fetchPriority="high" />
                 <span className="scene-ring" style={box(18.5, 53.6 + 11.5 * Math.min(3, beatOf(0)), 79.2, 11.2)} data-on="true" />
               </div>
-              <div className="scene-phone" aria-hidden="true">
+              <div className="scene-phone win" aria-hidden="true">
                 <p className="tg-head">JobWatcher</p>
                 <div className="tg-thread">
                   {alerts.slice(0, beatOf(0) + 1).map((alert) => (
@@ -92,11 +93,11 @@ export function Hero({ language }: { language: Language }) {
             </div>
 
             <div className="scene" data-on={scene === 1} aria-hidden={scene !== 1}>
-              <div className="scene-window">
+              <div className="scene-window win">
                 <img src={incident1200} srcSet={`${incident800} 800w, ${incident1200} 1200w, ${incident} 2000w`} sizes={windowSizes} alt={`${t.scenes[1].name}: ${t.scenes[1].line}`} width={2000} height={1250} loading="lazy" />
                 <span className="scene-ring" style={box(20.6, 29.9, 22.2, 20.8)} data-on={beatOf(1) >= 3} />
               </div>
-              <div className="scene-card" data-merged={beatOf(1) >= 3} aria-hidden="true">
+              <div className="scene-card win win-light" data-merged={beatOf(1) >= 3} aria-hidden="true">
                 <p className="scene-count">
                   <b>{[3, 9, 14, 18, 18][beatOf(1)]}</b> {t.incident.logs}
                 </p>
@@ -112,10 +113,10 @@ export function Hero({ language }: { language: Language }) {
             </div>
 
             <div className="scene" data-on={scene === 2} aria-hidden={scene !== 2}>
-              <div className="scene-window">
+              <div className="scene-window win">
                 <img src={ps5900} srcSet={`${ps5900} 900w, ${ps5} 1265w`} sizes={windowSizes} alt={`${t.scenes[2].name}: ${t.scenes[2].line}`} width={1265} height={1584} loading="lazy" />
               </div>
-              <div className="scene-card" aria-hidden="true">
+              <div className="scene-card win win-light" aria-hidden="true">
                 <p className="scene-game">Demon’s Souls</p>
                 <p>{t.deals.rule}</p>
                 <ul className="scene-deals">

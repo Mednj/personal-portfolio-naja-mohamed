@@ -2,11 +2,11 @@
    theme variables, so every shared component adapts when placed on it. */
 
 .field {
-  --paper: 0 84 61;
+  --paper: 107 16 48;
   --ink: 255 255 255;
-  --muted: 203 230 218;
+  --muted: 244 205 205;
   --line: 255 255 255;
-  --signal: 255 210 63;
+  --signal: var(--accent);
   background: rgb(var(--field));
   color: rgb(var(--ink));
 }
@@ -25,7 +25,16 @@
     radial-gradient(60rem 40rem at 78% 30%, rgb(var(--field-bright)), transparent 70%),
     rgb(var(--field));
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(34rem 34rem at center, rgb(255 150 120 / 0.3), transparent 70%);
+  transform: translate(calc(var(--tx, 0.4) * 34%), calc(var(--ty, -0.2) * 34%));
+  transition: transform 0.6s ease-out;
+}
 .hero-grid {
+  position: relative;
   display: grid;
   gap: 2.5rem;
 }
@@ -54,30 +63,28 @@
 .hero-stage {
   position: relative;
   height: 27rem;
+  perspective: 1400px;
 }
 .scene {
   position: absolute;
   inset: 0;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(1.25rem);
-  transition: opacity 0.5s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.5s;
+  transform: translateY(1.25rem) rotateX(14deg) rotateY(-24deg);
+  transform-style: preserve-3d;
+  transition: opacity 0.5s, transform 0.55s ease-out, visibility 0.5s;
 }
 .scene[data-on="true"] {
   visibility: visible;
   opacity: 1;
-  transform: none;
+  transform: rotateX(calc(5deg - var(--ty, 0) * 4deg)) rotateY(calc(-9deg + var(--tx, 0) * 6deg));
 }
-.scene-window {
+.scene-window.win {
   position: absolute;
   top: 0;
   left: 0;
   width: 36rem;
   aspect-ratio: 1.6;
-  overflow: hidden;
-  border-radius: 0.75rem;
-  background: #0b0d12;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 2.5rem 5rem -1.5rem rgb(0 30 20 / 0.75);
 }
 .scene-window > img {
   width: 100%;
@@ -102,7 +109,7 @@
   background: #0e1621;
   color: #f2f6fa;
 }
-.scene-phone {
+.scene-phone.win {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -112,8 +119,8 @@
   flex-direction: column;
   overflow: hidden;
   border: 6px solid #05080c;
-  border-radius: 2rem;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 2rem 4rem -1rem rgb(0 20 14 / 0.8);
+  --radius: 2rem;
+  transform: translateZ(70px);
 }
 .tg-head {
   padding: 0.85rem 1.1rem;
@@ -154,18 +161,18 @@
 }
 
 /* Floating card of the incident and deal scenes */
-.scene-card {
+.scene-card.win {
   position: absolute;
   right: 0;
   bottom: 0;
   width: 18.5rem;
   padding: 1.25rem 1.4rem;
-  border-radius: 1.1rem;
+  --radius: 1.1rem;
+  transform: translateZ(70px);
   background: #fff;
-  color: #04261c;
+  color: rgb(var(--on-accent));
   font-size: 1rem;
   line-height: 1.4;
-  box-shadow: 0 2rem 4rem -1rem rgb(0 20 14 / 0.7);
 }
 .scene-count b {
   font-size: 2.5rem;
@@ -222,7 +229,7 @@
   margin-top: 0.4rem;
   padding: 0.6rem 0.85rem;
   border-radius: 0.6rem;
-  background: #eef3f0;
+  background: #f8eeea;
   opacity: 0;
   transform: translateY(0.6rem);
   transition: opacity 0.4s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -232,7 +239,7 @@
   transform: none;
 }
 .scene-deals li[data-ok="true"] {
-  background: #ffd23f;
+  background: rgb(var(--accent));
   font-weight: 700;
 }
 .scene-deals b {
@@ -316,7 +323,7 @@
   .hero-stage {
     height: 32rem;
   }
-  .scene-window {
+  .scene-window.win {
     width: 46rem;
   }
 }
@@ -339,14 +346,14 @@
   .hero-stage {
     height: min(36rem, 62svh);
   }
-  .scene-window {
+  .scene-window.win {
     width: min(54rem, 93svh);
   }
-  .scene-phone {
+  .scene-phone.win {
     width: 17.5rem;
     height: min(27rem, 90%);
   }
-  .scene-card {
+  .scene-card.win {
     width: 21rem;
   }
 }
@@ -354,7 +361,7 @@
 /* Demo */
 .demo {
   scroll-margin-top: 3.5rem;
-  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  padding: clamp(2.75rem, 4.5vw, 4rem) 0;
 }
 .demo-title {
   font-size: clamp(2.1rem, 4.4vw, 3.75rem);
@@ -371,7 +378,7 @@
 .demo-grid {
   display: grid;
   gap: 2rem;
-  margin-top: 2.5rem;
+  margin-top: 1.75rem;
 }
 .demo-grid > * {
   min-width: 0;
@@ -393,11 +400,11 @@
   border: 0;
   border-radius: 0.75rem;
   background: #fff;
-  color: #04261c;
+  color: rgb(var(--on-accent));
   font-size: 1.0625rem;
 }
 .demo-field::placeholder {
-  color: #5b7269;
+  color: #7d5c68;
 }
 .demo-chips {
   display: flex;
@@ -420,7 +427,7 @@
 .demo-chips button[aria-pressed="true"] {
   border-color: rgb(var(--signal));
   background: rgb(var(--signal));
-  color: #04261c;
+  color: rgb(var(--on-accent));
 }
 .demo-offers {
   margin-top: 0.6rem;
@@ -440,7 +447,7 @@
 }
 .demo-offers button[aria-pressed="true"] {
   background: rgb(var(--signal));
-  color: #04261c;
+  color: rgb(var(--on-accent));
 }
 .demo-offers b {
   display: block;
@@ -463,7 +470,7 @@
   padding: 0 1.1rem;
   border-radius: 0.75rem;
   background: rgb(var(--signal));
-  color: #04261c;
+  color: rgb(var(--on-accent));
   font-weight: 700;
   transition: opacity 0.25s;
 }
@@ -481,9 +488,9 @@
   border-radius: 1.25rem;
 }
 .demo-match {
-  --muted: 70 98 87;
+  --muted: 110 78 88;
   background: #fff;
-  color: #04261c;
+  color: rgb(var(--on-accent));
 }
 .demo-offer-title {
   margin-top: 0.6rem;
@@ -495,12 +502,12 @@
 }
 .demo-offer-title span {
   border-radius: 0.2em;
-  background: linear-gradient(#ffd23f, #ffd23f) 0 0 / 0% 100% no-repeat;
+  background: linear-gradient(rgb(var(--accent)), rgb(var(--accent))) 0 0 / 0% 100% no-repeat;
   transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .demo-offer-title span[data-hit="true"] {
   background-size: 100% 100%;
-  box-shadow: 0 0 0 0.06em #ffd23f;
+  box-shadow: 0 0 0 0.06em rgb(var(--accent));
 }
 .demo-offer-title[data-reading="true"] {
   animation: demo-read 0.8s linear;
@@ -532,11 +539,11 @@
   gap: 0.4rem;
 }
 .demo-terms svg {
-  color: #007a58;
+  color: #9e1642;
 }
 .demo-terms li[data-hit="false"],
 .demo-terms li[data-hit="false"] svg {
-  color: #5b6f67;
+  color: #755862;
 }
 .demo-verdict {
   display: grid;
@@ -546,7 +553,7 @@
   margin-top: 1.1rem;
   padding: 0.85rem 1.1rem;
   border-radius: 0.85rem;
-  background: #eef3f0;
+  background: #f8eeea;
   transition: background-color 0.3s;
 }
 .demo-verdict > b {
@@ -557,10 +564,10 @@
   line-height: 1.45;
 }
 .demo-match[data-tier="strong"] .demo-verdict {
-  background: #bdf0d8;
+  background: #ffc9a8;
 }
 .demo-match[data-tier="possible"] .demo-verdict {
-  background: #ffedad;
+  background: #fff0c2;
 }
 .demo-phone {
   background: #17212b;
@@ -625,7 +632,7 @@
 .demo-claude {
   display: flex;
   flex-direction: column;
-  background: #003a2a;
+  background: #45081d;
 }
 .claude-thread {
   display: flex;
@@ -654,7 +661,7 @@
   padding: 0.45rem 0.7rem;
   border-radius: 0.5rem;
   background: rgb(0 0 0 / 0.28);
-  color: #ffd23f;
+  color: rgb(var(--accent));
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }

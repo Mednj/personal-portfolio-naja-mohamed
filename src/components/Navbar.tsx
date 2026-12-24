@@ -23,7 +23,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     localStorage.setItem("theme", dark ? "dark" : "light");
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#00543d" : "#00694c");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#5c0d29" : "#6b1030");
   }, [dark]);
 
   useEffect(() => {

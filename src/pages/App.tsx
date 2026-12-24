@@ -43,16 +43,17 @@ import { Glide } from "../components/motion/Glide";
 import { HandoffImage } from "../components/motion/HandoffImage";
 import { HoldButton } from "../components/motion/HoldButton";
 import { Magnetic } from "../components/motion/Magnetic";
-import { ParticlePortrait } from "../components/motion/ParticlePortrait";
 import { ProgressFace } from "../components/motion/ProgressFace";
 import { SearchExpand } from "../components/motion/SearchExpand";
+import { EngravedPortrait } from "../components/EngravedPortrait";
 import { Fold } from "../components/Fold";
 import { Hero } from "../components/Hero";
 import { JobWatcherDemo } from "../components/JobWatcherDemo";
-import { JobWatcherLayers } from "../components/JobWatcherLayers";
+import { JobWatcherParts } from "../components/JobWatcherParts";
 import { Navbar } from "../components/Navbar";
 import { Rich } from "../components/Rich";
 import { SectionHeader } from "../components/SectionHeader";
+import { WindowStage } from "../components/WindowStage";
 import {
   awsLearning,
   certifications,
@@ -143,12 +144,12 @@ function App() {
 /* ----------------------------------------------------------------- About */
 
 function About({ content }: { content: Content }) {
-  const { about, hero } = content;
+  const { about, hero, ui } = content;
   return (
-    <section id="about" className="scroll-mt-16 py-24 sm:py-36">
+    <section id="about" className="scroll-mt-16 py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={about.eyebrow} title={about.title} />
-        <dl className="mt-12 grid grid-cols-3 gap-4 lg:gap-8">
+        <dl className="mt-8 grid grid-cols-3 gap-4 lg:gap-8">
           {hero.stats.map(([value, label], i) => (
             <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 80)}>
               <dt className="sr-only">{label}</dt>
@@ -157,20 +158,20 @@ function About({ content }: { content: Content }) {
             </div>
           ))}
         </dl>
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="mx-auto w-[min(86%,25rem)] lg:col-span-5 lg:w-full lg:max-w-[30rem]">
-            <ParticlePortrait alt="Mohamed Naja" />
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="mx-auto w-[min(86%,25rem)] lg:col-span-5 lg:w-full">
+            <EngravedPortrait alt="Mohamed Naja" toggle={ui.portraitToggle} />
           </div>
           <div className="lg:col-span-7">
             <p className="reveal max-w-[40ch] text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.4]">{about.lead}</p>
-            <div className="mt-8 grid gap-6 leading-[1.7] text-muted md:grid-cols-2">
+            <div className="mt-6 grid gap-6 leading-[1.7] text-muted md:grid-cols-2">
               {about.paragraphs.map((paragraph, i) => (
                 <p key={paragraph} className="reveal" style={delay(100 + i * 80)}>
                   {paragraph}
                 </p>
               ))}
             </div>
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6">
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
             {about.facts.map(([label, value], i) => (
               <div key={label} className="reveal" style={delay(i * 60)}>
                 <dt className="label">{label}</dt>
@@ -191,11 +192,11 @@ function Experience({ content, open, setOpen }: { content: Content; open: number
   const { experienceIntro: intro, experience, ui } = content;
 
   return (
-    <section id="experience" className="scroll-mt-16 band py-24 sm:py-36">
+    <section id="experience" className="scroll-mt-16 band py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={intro.eyebrow} title={intro.title} intro={intro.intro} />
 
-        <div className="reveal mt-16 grid gap-6 border-y border-line/15 py-8 md:grid-cols-12 md:gap-8">
+        <div className="reveal mt-8 grid gap-6 border-y border-line/15 py-6 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-3">
             <p className="label">{ui.employer}</p>
             <img src={hpsDark} alt="HPS" className="mt-5 h-9 w-auto dark:hidden" width={320} height={83} />
@@ -222,7 +223,7 @@ function Experience({ content, open, setOpen }: { content: Content; open: number
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-4 py-7 text-left md:grid-cols-12 md:gap-8"
+                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-4 py-5 text-left md:grid-cols-12 md:gap-8"
                 >
                   <span className="flex flex-col gap-4 md:col-span-5">
                     <span className="flex flex-wrap gap-2">
@@ -262,7 +263,7 @@ function Experience({ content, open, setOpen }: { content: Content; open: number
                 </button>
                 <div className="accordion" data-open={isOpen}>
                   <div>
-                    <div className="grid gap-8 pb-10 md:grid-cols-12 md:gap-8">
+                    <div className="grid gap-8 pb-8 md:grid-cols-12 md:gap-8">
                       <div className="md:col-span-5">
                         <p className="text-xl text-ink/80">{item.period}</p>
                         {item.metrics.length > 0 && (
@@ -316,22 +317,26 @@ function Projects({ content, language }: { content: Content; language: Language 
   const jobPhones = [jobMobile, jobTelegram, jobTelegramActions];
   const [incidentView, setIncidentView] = useState(0);
   const incidentScreens = [
-    { full: incidentIncidents, m: incidentIncidents1200, s: incidentIncidents800, label: "Incidents" },
-    { full: incidentOverview, m: incidentOverview1200, s: incidentOverview800, label: language === "fr" ? "Vue d’ensemble" : "Overview" },
-    { full: incidentGuided, m: incidentGuided1200, s: incidentGuided800, label: language === "fr" ? "Démo guidée" : "Guided demo" },
-    { full: incidentPipeline, m: incidentPipeline1200, s: incidentPipeline800, label: language === "fr" ? "Pipeline Kafka" : "Kafka pipeline" },
+    { full: incidentIncidents, w: 2000, detail: { zoom: 1.85, x: 45.6, y: 58.5, ratio: 2.1 }, m: incidentIncidents1200, s: incidentIncidents800, label: "Incidents" },
+    { full: incidentOverview, w: 1600, detail: { zoom: 1.25, x: 20, y: 28.5, ratio: 2.9 }, m: incidentOverview1200, s: incidentOverview800, label: language === "fr" ? "Vue d’ensemble" : "Overview" },
+    { full: incidentGuided, w: 1600, detail: { zoom: 1.75, x: 40.9, y: 53.7, ratio: 3.4 }, m: incidentGuided1200, s: incidentGuided800, label: language === "fr" ? "Démo guidée" : "Guided demo" },
+    { full: incidentPipeline, w: 1600, detail: { zoom: 2.05, x: 51.2, y: 15.5, ratio: 2.45 }, m: incidentPipeline1200, s: incidentPipeline800, label: language === "fr" ? "Pipeline Kafka" : "Kafka pipeline" },
   ];
+  const incidentScreen = incidentScreens[incidentView];
 
   return (
-    <section id="projects" className="scroll-mt-16 py-24 sm:py-36">
+    <section id="projects" className="scroll-mt-16 py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
 
-        <article id="jobwatcher" className="scroll-mt-20 mt-16">
-          <CaseHeader kicker={jobs.eyebrow} title="JobWatcher" />
-          <div className="mt-8 max-w-3xl">
-              <p className="reveal text-xl leading-[1.6]">{jobs.description}</p>
-              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
+        <article id="jobwatcher" className="scroll-mt-20 mt-10">
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <CaseHeader kicker={jobs.eyebrow} title="JobWatcher" />
+            </div>
+            <div className="lg:col-span-7">
+              <p className="reveal text-xl leading-[1.55]">{jobs.description}</p>
+              <div className="reveal mt-5 flex flex-wrap gap-3" style={delay(80)}>
                 <ArrowLink href="https://job-watcher.yndevs.com/" variant="solid" external>
                   {jobs.liveLabel}
                 </ArrowLink>
@@ -342,14 +347,13 @@ function Projects({ content, language }: { content: Content; language: Language 
                   {jobs.mcpLabel}
                 </ArrowLink>
               </div>
-          </div>
-          <div className="-mx-5 mt-12 sm:-mx-8 lg:-mx-12">
-            <div className="full-bleed">
-              <JobWatcherDemo language={language} />
             </div>
-            <JobWatcherLayers language={language} />
           </div>
-          <div className="mt-16">
+          <div className="full-bleed mb-12 mt-8 sm:mb-16 sm:mt-10">
+            <JobWatcherDemo language={language} />
+          </div>
+          <JobWatcherParts language={language} />
+          <div className="mt-8">
             <Fold title={folds.screens}>
               <figure className="reveal overflow-hidden rounded-[0.4rem] border hairline bg-[#10171c]">
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-[0.9375rem] text-white/60">
@@ -465,11 +469,11 @@ function Projects({ content, language }: { content: Content; language: Language 
           </div>
         </article>
 
-        <article id="incident-platform" className="scroll-mt-20 mt-32">
-          <CaseHeader kicker={p.kicker} title={p.projectTitle} />
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <article id="incident-platform" className="scroll-mt-20 mt-16 sm:mt-24">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-[1.6]">{p.description}</p>
+              <CaseHeader kicker={p.kicker} title={p.projectTitle} />
+              <p className="reveal mt-6 text-xl leading-[1.6]">{p.description}</p>
               <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
                 <ArrowLink href={p.liveDemoUrl} variant="solid" external>
                   {p.liveDemoLabel}
@@ -478,7 +482,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                   {p.repoLabel}
                 </ArrowLink>
               </div>
-              <dl className="mt-12 grid grid-cols-3 gap-4">
+              <dl className="mt-8 grid grid-cols-3 gap-4">
                 {p.metrics.map(([value, label], i) => (
                   <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 70)}>
                     <dt className="sr-only">{label}</dt>
@@ -487,27 +491,23 @@ function Projects({ content, language }: { content: Content; language: Language 
                   </div>
                 ))}
               </dl>
-              <dl className="mt-10 space-y-5 border-t hairline pt-6">
+              <dl className="mt-6 space-y-3 border-t hairline pt-5">
                 <MetaRow label={ui.status} value={p.status} />
                 <MetaRow label={ui.stack} value={p.stack.join(" · ")} />
               </dl>
             </div>
             <div className="lg:col-span-7">
-              <Frame caption={ui.incidentCaption}>
-                <a href={incidentScreens[incidentView].full} target="_blank" rel="noreferrer" className="block">
-                  <HandoffImage
-                    key={incidentScreens[incidentView].m}
-                    src={incidentScreens[incidentView].m}
-                    srcSet={`${incidentScreens[incidentView].s} 800w, ${incidentScreens[incidentView].m} 1200w, ${incidentScreens[incidentView].full} 2000w`}
-                    sizes="(min-width: 1024px) 55vw, 92vw"
-                    loading="lazy"
-                    alt={`${p.projectTitle}: ${incidentScreens[incidentView].label}`}
-                    className="aspect-[16/10] w-full object-cover object-top"
-                    width={2000}
-                    height={1250}
-                  />
-                </a>
-              </Frame>
+              <WindowStage
+                tone="blue"
+                side={-12}
+                back={{ src: incidentScreen.m, srcSet: `${incidentScreen.s} 800w, ${incidentScreen.m} 1200w, ${incidentScreen.full} ${incidentScreen.w}w`, sizes: "(min-width: 1024px) 56vw, 95vw", width: 1600, height: 1000, ratio: 1.6 }}
+                backAt={{ left: "6%", top: "9%", width: "102%" }}
+                front={{ src: incidentScreen.full, width: 1600, height: 1000, ...incidentScreen.detail }}
+                frontAt={{ left: "4%", top: "53%", width: "68%" }}
+                href={incidentScreen.full}
+                alt={`${p.projectTitle}: ${incidentScreen.label}`}
+                openLabel={ui.fullCapture}
+              />
               <div className="relative mt-3 grid grid-cols-4 gap-2" role="group" aria-label={p.projectTitle}>
                 {incidentScreens.map((screen, i) => (
                   <button
@@ -526,16 +526,17 @@ function Projects({ content, language }: { content: Content; language: Language 
                 ))}
                 <Glide active={incidentView} className="rounded-[0.35rem] border-2 border-ink" />
               </div>
+              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.incidentCaption}</p>
             </div>
           </div>
           <Notes title={ui.engineering} items={p.highlights} note={p.note} />
         </article>
 
-        <article id="ps5-watcher" className="scroll-mt-20 mt-32">
-          <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <article id="ps5-watcher" className="scroll-mt-20 mt-16 sm:mt-24">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="lg:col-span-5">
-              <p className="reveal text-xl leading-[1.6]">{watcher.description}</p>
+              <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
+              <p className="reveal mt-6 text-xl leading-[1.6]">{watcher.description}</p>
               <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
                 <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher" external>
                   {watcher.repoLabel}
@@ -544,7 +545,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                   README
                 </ArrowLink>
               </div>
-              <div className="mt-12 border-t hairline pt-6">
+              <div className="mt-8 border-t hairline pt-5">
                 <p className="label">{ui.architecture}</p>
                 <ol className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem]">
                   {watcher.flow.map((step, i) => (
@@ -555,23 +556,23 @@ function Projects({ content, language }: { content: Content; language: Language 
                   ))}
                 </ol>
               </div>
-              <dl className="mt-10 space-y-5 border-t hairline pt-6">
+              <dl className="mt-6 space-y-3 border-t hairline pt-5">
                 <MetaRow label={ui.stack} value={dealWatcherStack.join(" · ")} />
               </dl>
             </div>
             <div className="lg:col-span-7">
-              <Frame caption={ui.watcherCaption}>
-                <a href={watcherScreenshot} target="_blank" rel="noreferrer">
-                  <HandoffImage
-                    src={watcherScreenshot900}
-                    alt={language === "fr" ? "Capture réelle du tableau de bord PS5 Deals Watcher" : "Actual PS5 Deals Watcher dashboard screenshot"}
-                    className="max-h-[560px] w-full object-cover object-top"
-                    width={900}
-                    height={1127}
-                    loading="lazy"
-                  />
-                </a>
-              </Frame>
+              <WindowStage
+                tone="coral"
+                side={12}
+                back={{ src: watcherScreenshot900, srcSet: `${watcherScreenshot900} 900w, ${watcherScreenshot} 1265w`, sizes: "(min-width: 1024px) 50vw, 90vw", width: 1265, height: 1584, ratio: 1.28 }}
+                backAt={{ left: "-3%", top: "10%", width: "92%" }}
+                front={{ src: watcherScreenshot, width: 1265, height: 1584, zoom: 1.32, x: 21.5, y: 29.2, ratio: 2.75 }}
+                frontAt={{ left: "30%", top: "55%", width: "67%" }}
+                href={watcherScreenshot}
+                alt={language === "fr" ? "Capture réelle du tableau de bord PS5 Deals Watcher" : "Actual PS5 Deals Watcher dashboard screenshot"}
+                openLabel={ui.fullCapture}
+              />
+              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.watcherCaption}</p>
             </div>
           </div>
           <Notes title={ui.engineering} items={watcher.highlights} note={watcher.note} />
@@ -584,7 +585,7 @@ function Projects({ content, language }: { content: Content; language: Language 
 function CaseHeader({ kicker, title }: { kicker: string; title: string }) {
   return (
     <header>
-      <h3 className="reveal text-[clamp(2.2rem,4.6vw,4.25rem)] font-bold leading-[0.98] tracking-tightest">{title}</h3>
+      <h3 className="reveal text-balance text-[clamp(2.2rem,3.6vw,3.25rem)] font-bold leading-[0.98] tracking-tightest">{title}</h3>
       <p className="mt-3 text-lg text-muted">{kicker}</p>
     </header>
   );
@@ -626,12 +627,12 @@ function StepList({ steps }: { steps: { title: string; text: string }[] }) {
 
 function Notes({ title, items, note }: { title?: string; items: string[]; note: string }) {
   return (
-    <div className="mt-12">
-      {title && <h4 className="mb-5 text-xl font-bold">{title}</h4>}
+    <div className="mt-8">
+      {title && <h4 className="mb-4 text-xl font-bold">{title}</h4>}
       <div>
         <ol className="grid gap-x-8 md:grid-cols-2">
           {items.map((item, i) => (
-            <li key={item} className="reveal border-t hairline py-5 leading-[1.6]" style={delay((i % 2) * 60)}>
+            <li key={item} className="reveal border-t hairline py-4 leading-[1.6]" style={delay((i % 2) * 60)}>
               {item}
             </li>
           ))}
@@ -651,11 +652,11 @@ function Skills({ content, language, onMission }: { content: Content; language: 
   const searching = query.trim() !== "";
   const chip = "inline-block rounded-full border border-line/25 px-3 py-1.5 text-[0.9375rem] transition-colors hover:border-signal hover:text-signal";
   return (
-    <section id="skills" className="scroll-mt-16 border-t hairline py-24 sm:py-36">
+    <section id="skills" className="scroll-mt-16 border-t hairline py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={intro.eyebrow} title={intro.title} />
 
-        <div className="mt-16 grid gap-px overflow-hidden rounded-[0.4rem] border hairline bg-line/15 md:grid-cols-3">
+        <div className="mt-8 grid gap-px overflow-hidden rounded-[0.4rem] border hairline bg-line/15 md:grid-cols-3">
           {cloudPractice[language].map((item, i) => (
             <article key={item.title} className="reveal flex flex-col bg-paper p-7" style={delay(i * 80)}>
               <h3 className="text-2xl font-medium tracking-tight">{item.title}</h3>
@@ -664,7 +665,7 @@ function Skills({ content, language, onMission }: { content: Content; language: 
           ))}
         </div>
 
-        <div className="mt-16">
+        <div className="mt-8">
           <SearchExpand
             label={intro.search.label}
             placeholder={intro.search.placeholder}
@@ -702,7 +703,7 @@ function Skills({ content, language, onMission }: { content: Content; language: 
 
         <div className="mt-8">
           {skills.map((group, i) => (
-            <div key={group.group} className="reveal group grid gap-3 border-t hairline py-6 md:grid-cols-12 md:gap-8" style={delay(i * 40)}>
+            <div key={group.group} className="reveal group grid gap-3 border-t hairline py-4 md:grid-cols-12 md:gap-8" style={delay(i * 40)}>
               <p className="label pt-2 md:col-span-3">
                 {group.group}
               </p>
@@ -739,13 +740,13 @@ function Education({ content, language }: { content: Content; language: Language
   const { educationIntro: intro, ui } = content;
   const aws = awsLearning[language];
   return (
-    <section id="education" className="scroll-mt-16 py-24 sm:py-36">
+    <section id="education" className="scroll-mt-16 py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={intro.eyebrow} title={intro.title} />
 
-        <ol className="mt-16">
+        <ol className="mt-8">
           {education[language].map((item, i) => (
-            <li key={item.title} className="reveal grid gap-2 border-t hairline py-7 md:grid-cols-12 md:items-center md:gap-8" style={delay(i * 60)}>
+            <li key={item.title} className="reveal grid gap-2 border-t hairline py-4 md:grid-cols-12 md:items-center md:gap-8" style={delay(i * 60)}>
               <span className="text-[0.9375rem] text-muted md:col-span-3">{item.period}</span>
               <span className="text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-tight tracking-tightest md:col-span-6">{item.title}</span>
               <span className="flex items-center gap-3 text-muted md:col-span-3 md:justify-end">
@@ -756,10 +757,10 @@ function Education({ content, language }: { content: Content; language: Language
           ))}
         </ol>
 
-        <div className="mt-24 grid gap-8 lg:grid-cols-12">
+        <div className="mt-10 grid gap-6 lg:grid-cols-12">
           <p className="label lg:col-span-3">{intro.certTitle}</p>
           <ul className="lg:col-span-9">
-            <li className="reveal grid gap-3 border-t hairline py-6 md:grid-cols-9 md:items-baseline md:gap-8">
+            <li className="reveal grid gap-3 border-t hairline py-4 md:grid-cols-9 md:items-baseline md:gap-8">
               <span className="md:col-span-5">
                 <span className="text-lg font-medium tracking-tight">{aws.title}</span>
                 <span className="mt-2 block text-base leading-[1.65] text-muted">{aws.description}</span>
@@ -778,7 +779,7 @@ function Education({ content, language }: { content: Content; language: Language
                   href={cert.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group grid gap-2 py-6 md:grid-cols-9 md:items-baseline md:gap-8"
+                  className="group grid gap-2 py-4 md:grid-cols-9 md:items-baseline md:gap-8"
                 >
                   <span className="text-lg font-medium tracking-tight transition-colors group-hover:text-signal md:col-span-5">{cert.title}</span>
                   <span className="text-[0.9375rem] text-muted md:col-span-2">{cert.issuer}</span>
@@ -819,19 +820,19 @@ function Contact({ content }: { content: Content }) {
   ];
 
   return (
-    <section id="contact" className="scroll-mt-16 band py-24 sm:py-36">
+    <section id="contact" className="scroll-mt-16 band py-14 sm:py-20">
       <div className="shell">
         <p className="label">
           {contact.eyebrow}
         </p>
-        <h2 className="reveal mt-10 text-[clamp(2.75rem,7.5vw,6.5rem)] font-bold leading-[0.95] tracking-tightest">
+        <h2 className="reveal mt-3 text-[clamp(2.75rem,6vw,5.5rem)] font-bold leading-[0.95] tracking-tightest">
           <Rich text={contact.title} accent />
         </h2>
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
             <p className="reveal max-w-xl text-xl leading-[1.6] text-ink/85">{contact.paragraph}</p>
             <ContactForm content={content} />
-            <div className="reveal mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <span className="label">{contact.form.orDirect}</span>
               <a href={`mailto:${email}`} className="link-underline text-lg">
                 {email}
@@ -947,7 +948,7 @@ function ContactForm({ content }: { content: Content }) {
         setDirty(["name", "email", "message"].some((key) => data.get(key)));
         if (state !== "sending") setState("idle");
       }}
-      className="reveal mt-12 max-w-xl">
+      className="reveal mt-8 max-w-xl">
       <p className="label">{f.intro}</p>
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <label className="block">
@@ -996,7 +997,7 @@ function ContactForm({ content }: { content: Content }) {
 function Footer({ content }: { content: Content }) {
   const ui: Ui = content.ui;
   return (
-    <footer className="overflow-hidden pt-16">
+    <footer className="overflow-hidden pt-10">
       <div className="shell">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline pb-6">
           <p className="label">{content.footer}</p>
@@ -1006,7 +1007,7 @@ function Footer({ content }: { content: Content }) {
         </div>
         <p
           aria-hidden
-          className="select-none whitespace-nowrap pb-[5vw] pt-8 text-center text-[clamp(6rem,30vw,30rem)] font-bold leading-[0.8] tracking-tightest text-ink"
+          className="select-none whitespace-nowrap pb-[3.5vw] pt-6 text-center text-[clamp(5rem,20vw,19rem)] font-bold leading-[0.8] tracking-tightest text-ink"
         >
           naja<span className="font-normal text-signal">.</span>
         </p>

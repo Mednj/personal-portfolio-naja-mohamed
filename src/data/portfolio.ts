@@ -50,6 +50,8 @@ export const portfolio = {
       copyEmail: "Copy email address",
       copied: "Copied",
       illustration: "Illustration",
+      fullCapture: "Open full capture",
+      portraitToggle: "Switch between the engraving and the photo",
       incidentCaption: "Actual screenshots of the live demo (offline demo mode), December 2026. Select a view; click to enlarge.",
       watcherCaption: "Actual screenshot of an empty local instance (October 2026). Click to open the full capture.",
       readme: "README: setup, architecture and limits",
@@ -253,6 +255,8 @@ export const portfolio = {
       copyEmail: "Copier l’adresse email",
       copied: "Copié",
       illustration: "Illustration",
+      fullCapture: "Voir la capture entière",
+      portraitToggle: "Passer de la gravure à la photo",
       incidentCaption: "Captures réelles de la démo en ligne (mode démo hors ligne), décembre 2026. Choisir une vue ; cliquer pour agrandir.",
       watcherCaption: "Capture réelle d’une instance locale vide (octobre 2026). Cliquer pour ouvrir la capture complète.",
       readme: "README : installation, architecture et limites",
@@ -631,9 +635,10 @@ export const jobWatcher = {
     screensNote: "Current interface · demo data · December 2026",
     exploded: {
       title: "What's inside JobWatcher",
-      intro: "You only see one screen, but there are six layers. Scroll to take it apart.",
-      outro: "Back together: six layers, one screen.",
-      layers: [
+      intro: "You only see one screen, but six parts work behind it.",
+      open: "Take it apart",
+      close: "Put it back together",
+      parts: [
         {short: "Dashboard", name: "Dashboard", text: "The part people see: matching offers, saved searches, application tracking and the health of every source."},
         {short: "Telegram", name: "Telegram alerts", text: "Each match goes straight to the user's own bot. Applied, Not relevant and Block company buttons write back to the account."},
         {short: "MCP", name: "MCP server for Claude", text: "Claude answers questions about the offers through six read-only tools, signed in with OAuth 2.1."},
@@ -689,9 +694,10 @@ export const jobWatcher = {
     screensNote: "Interface actuelle · données de démonstration · décembre 2026",
     exploded: {
       title: "Sous le capot de JobWatcher",
-      intro: "On ne voit qu'un écran, mais il y a six couches. Faites défiler pour le démonter.",
-      outro: "Tout est remonté : six couches, un seul écran.",
-      layers: [
+      intro: "On ne voit qu'un écran, mais six parties travaillent derrière.",
+      open: "Démonter l'application",
+      close: "Remonter l'application",
+      parts: [
         {short: "Interface", name: "Tableau de bord", text: "La partie visible : offres pertinentes, recherches enregistrées, suivi des candidatures et santé de chaque source."},
         {short: "Telegram", name: "Alertes Telegram", text: "Chaque offre pertinente part aussitôt vers le bot de l'utilisateur. Les boutons Applied, Not relevant et Block company mettent à jour le compte."},
         {short: "MCP", name: "Serveur MCP pour Claude", text: "Claude répond aux questions sur les offres via six outils en lecture seule, avec une connexion OAuth 2.1."},
