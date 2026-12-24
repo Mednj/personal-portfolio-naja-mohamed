@@ -284,6 +284,27 @@
   line-height: 1.25;
 }
 
+@media (max-width: 767px) {
+  .mission-map svg {
+    -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 98%);
+    mask-image: linear-gradient(90deg, #000 60%, transparent 98%);
+  }
+  .mission-map p {
+    text-align: left;
+    line-height: 1.35;
+  }
+  .mission-art {
+    min-height: min(60vw, 20rem);
+  }
+  .mission-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .mission-metrics > div {
+    justify-content: flex-end;
+  }
+}
 @media (max-width: 1023px) {
   .mission:not([data-on="true"]) {
     display: none;
