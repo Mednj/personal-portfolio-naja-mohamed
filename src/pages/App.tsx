@@ -55,6 +55,8 @@ import { Pills } from "../components/Pills";
 import { Rich } from "../components/Rich";
 import { NoteCards } from "../components/NoteCards";
 import { SectionHeader } from "../components/SectionHeader";
+import { Backstage } from "../components/Backstage";
+import { ProjectOverview } from "../components/ProjectOverview";
 import { Certificates, SchoolBadges } from "../components/Formation";
 import { TechKeyboard } from "../components/TechKeyboard";
 import { WindowStage } from "../components/WindowStage";
@@ -220,8 +222,9 @@ function Projects({ content, language }: { content: Content; language: Language 
     <section id="projects" className="scroll-mt-16 py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
+        <ProjectOverview language={language} />
 
-        <article id="jobwatcher" className="scroll-mt-20 mt-10">
+        <article id="jobwatcher" className="scroll-mt-20 mt-16 sm:mt-24">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
               <CaseHeader kicker={jobs.eyebrow} title="JobWatcher" />
@@ -244,6 +247,7 @@ function Projects({ content, language }: { content: Content; language: Language 
           <div className="full-bleed mb-12 mt-8 sm:mb-16 sm:mt-10">
             <JobWatcherDemo language={language} />
           </div>
+          <Backstage language={language}>
           <JobWatcherParts language={language} />
           <div className="mt-8">
             <Fold title={folds.screens}>
@@ -365,6 +369,7 @@ function Projects({ content, language }: { content: Content; language: Language 
               <Notes items={jobs.highlights} note={jobs.note} />
             </Fold>
           </div>
+          </Backstage>
         </article>
 
         <article id="incident-platform" className="scroll-mt-20 mt-16 sm:mt-24">
@@ -548,6 +553,15 @@ function Skills({ content, language, onMission }: { content: Content; language: 
     <section id="skills" className="scroll-mt-16 border-t hairline py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={intro.eyebrow} title={intro.title} />
+        <ul className="skills-short">
+          {intro.short.map(({ group, items, used }) => (
+            <li key={group}>
+              <h3>{group}</h3>
+              <b>{items}</b>
+              <p>{used}</p>
+            </li>
+          ))}
+        </ul>
         <TechKeyboard content={content} language={language} onMission={onMission} />
       </div>
     </section>

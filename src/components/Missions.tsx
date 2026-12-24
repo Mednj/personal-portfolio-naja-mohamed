@@ -140,6 +140,7 @@ export function Missions({ employer, missions, active, onSelect }: Props) {
                     ))}
                   </dl>
                 )}
+                {"source" in mission && <p className="mission-source">{mission.source}</p>}
               </div>
             </article>
           ))}
