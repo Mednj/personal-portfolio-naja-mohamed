@@ -7,8 +7,11 @@ type Project = "jobwatcher" | "incident-platform" | "ps5-watcher";
 /** A mission or a project where a technology was used, with the line of the site that says so. */
 export type Place = { id: string; label: string; text: string; mission?: number; href?: string };
 
-/** `missions`: [index of the mission, index of its bullet]. A technology without an entry shows no place. */
-const evidence: Record<string, { missions?: [number, number][]; projects?: Project[]; delivery?: boolean }> = {
+/**
+ * `missions`: [index of the mission, index of its bullet], or the index alone when no bullet names the
+ * technology; the title of the mission is shown then. A technology without an entry shows no place.
+ */
+const evidence: Record<string, { missions?: (number | [number, number])[]; projects?: Project[]; delivery?: boolean }> = {
   "Java 17": { missions: [[1, 1], [3, 1]], projects: ["incident-platform"] },
   "Spring Boot": { missions: [[1, 1]], projects: ["incident-platform"] },
   "Spring Cloud Stream": { missions: [[0, 1]] },
@@ -25,6 +28,9 @@ const evidence: Record<string, { missions?: [number, number][]; projects?: Proje
   Docker: { projects: ["jobwatcher", "incident-platform", "ps5-watcher"], delivery: true },
   Kubernetes: { missions: [[1, 1]], projects: ["incident-platform"] },
   Helm: { missions: [[1, 1]] },
+  OpenShift: { missions: [1] },
+  Jenkins: { missions: [0, 1, 2, 3] },
+  Jira: { missions: [0, 1, 2, 3] },
   "CI/CD": { projects: ["jobwatcher", "ps5-watcher"], delivery: true },
   Git: { projects: ["jobwatcher", "incident-platform", "ps5-watcher"] },
   "Non-regression testing": { missions: [[1, 2], [2, 2]] },
@@ -41,9 +47,10 @@ export const placesOf = (skill: string, content: Content, language: Language): P
   const { missions = [], projects = [], delivery } = evidence[skill] ?? {};
   const { scenes } = showcase[language].hero;
   return [
-    ...missions.map(([mission, bullet]) => {
-      const { client, bullets } = content.experience[mission];
-      return { id: `m${mission}`, label: client, text: bullets[bullet], mission };
+    ...missions.map((entry) => {
+      const [mission, bullet] = typeof entry === "number" ? [entry] : entry;
+      const { client, title, bullets } = content.experience[mission];
+      return { id: `m${mission}`, label: client, text: bullet === undefined ? `${title}.` : bullets[bullet], mission };
     }),
     ...projects.map((id) => {
       const { name, line } = scenes.find((scene) => scene.id === id)!;

@@ -56,6 +56,7 @@ export const portfolio = {
       watcherCaption: "Actual screenshot of an empty local instance (October 2026). Click to open the full capture.",
       readme: "README: setup, architecture and limits",
       engineering: "Engineering notes",
+      cards: { hint: "Pick a question to turn its card over.", all: "Turn them all", none: "Turn them back" },
       stack: "Stack",
       status: "Status",
       architecture: "Architecture",
@@ -204,6 +205,15 @@ export const portfolio = {
         ["6", "Avro Kafka contracts"],
         ["4", "Demo surfaces"],
       ],
+      // One per highlight, and a last one answered by the note.
+      questions: [
+        "How do the services talk to each other?",
+        "What keeps every message readable?",
+        "How does it recognise the same error twice?",
+        "What does it remember about an incident?",
+        "How do you run it?",
+        "Where does the AI come in?",
+      ],
       highlights: [
         "Event-driven microservices with Kafka topics for log ingestion, normalization, incident creation and analysis events.",
         "Confluent Schema Registry and Avro-generated Java classes keep producers and consumers contract-driven.",
@@ -264,6 +274,7 @@ export const portfolio = {
       watcherCaption: "Capture réelle d’une instance locale vide (octobre 2026). Cliquer pour ouvrir la capture complète.",
       readme: "README : installation, architecture et limites",
       engineering: "Notes d’ingénierie",
+      cards: { hint: "Choisissez une question pour retourner sa carte.", all: "Tout retourner", none: "Remettre à l’endroit" },
       stack: "Stack",
       status: "Statut",
       architecture: "Architecture",
@@ -411,6 +422,15 @@ export const portfolio = {
         ["6", "Services Spring Boot"],
         ["6", "Contrats Kafka Avro"],
         ["4", "Surfaces de démo"],
+      ],
+      // One per highlight, and a last one answered by the note.
+      questions: [
+        "Comment les services se parlent-ils ?",
+        "Qui garantit le format des messages ?",
+        "Comment reconnaît-elle deux fois la même erreur ?",
+        "Que retient-elle d’un incident ?",
+        "Comment la faire tourner ?",
+        "Et l’IA dans tout ça ?",
       ],
       highlights: [
         "Microservices événementiels avec des topics Kafka pour l’ingestion, la normalisation, la création d’incidents et les événements d’analyse.",
@@ -579,6 +599,17 @@ export const dealWatcher = {
     eyebrow: "Automation & self-hosting",
     title: "PS5 Deals Watcher",
     description: "A self-hosted service that watches physical PS5 game offers on four French marketplaces against personal budgets and sends relevant matches to Telegram. Separate containers handle the dashboard, the checks, the monitoring and the backups.",
+    // One per highlight, and a last one answered by the note.
+    questions: [
+      "Where does it look?",
+      "What if several people use it?",
+      "What if a message fails to send?",
+      "Who watches the watcher?",
+      "What if a site changes its page?",
+      "Do the backups really work?",
+      "How does a new version ship?",
+      "What are its limits?",
+    ],
     highlights: [
       "Four sources: Dealabs, Easy Cash, Leboncoin and Vinted, with budgets, aliases, schedules and a pickup radius for each game.",
       "FastAPI dashboard and SQLite persistence with private watches for each account, and a button that checks all the chosen sources at once.",
@@ -596,6 +627,17 @@ export const dealWatcher = {
     eyebrow: "Automatisation & auto-hébergement",
     title: "PS5 Deals Watcher",
     description: "Un service auto-hébergé qui surveille les offres de jeux PS5 physiques sur quatre sites français, selon des budgets personnalisés, et envoie les résultats pertinents sur Telegram. Des conteneurs séparés gèrent le tableau de bord, les vérifications, la surveillance et les sauvegardes.",
+    // One per highlight, and a last one answered by the note.
+    questions: [
+      "Où cherche-t-il ?",
+      "Et si on est plusieurs à l’utiliser ?",
+      "Et si un message ne part pas ?",
+      "Qui surveille le surveillant ?",
+      "Et si un site change sa page ?",
+      "Les sauvegardes marchent-elles vraiment ?",
+      "Comment arrive une nouvelle version ?",
+      "Quelles sont ses limites ?",
+    ],
     highlights: [
       "Quatre sources : Dealabs, Easy Cash, Leboncoin et Vinted, avec budget, alias, horaires et rayon de retrait pour chaque jeu.",
       "Tableau de bord FastAPI et persistance SQLite avec des suivis privés par compte, et un bouton qui vérifie d'un coup toutes les sources choisies.",

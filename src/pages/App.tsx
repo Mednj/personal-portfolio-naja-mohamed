@@ -53,6 +53,7 @@ import { Navbar } from "../components/Navbar";
 import { OnCallPhone } from "../components/OnCallPhone";
 import { Pills } from "../components/Pills";
 import { Rich } from "../components/Rich";
+import { NoteCards } from "../components/NoteCards";
 import { SectionHeader } from "../components/SectionHeader";
 import { Certificates, SchoolBadges } from "../components/Formation";
 import { TechKeyboard } from "../components/TechKeyboard";
@@ -426,7 +427,7 @@ function Projects({ content, language }: { content: Content; language: Language 
               <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.incidentCaption}</p>
             </div>
           </div>
-          <Notes title={ui.engineering} items={p.highlights} note={p.note} />
+          <NoteCards title={ui.engineering} set="incident" questions={p.questions} answers={[...p.highlights, p.note]} labels={ui.cards} />
         </article>
 
         <article id="ps5-watcher" className="scroll-mt-20 mt-16 sm:mt-24">
@@ -472,7 +473,7 @@ function Projects({ content, language }: { content: Content; language: Language 
               <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.watcherCaption}</p>
             </div>
           </div>
-          <Notes title={ui.engineering} items={watcher.highlights} note={watcher.note} />
+          <NoteCards title={ui.engineering} set="deals" questions={watcher.questions} answers={[...watcher.highlights, watcher.note]} labels={ui.cards} />
         </article>
       </div>
     </section>
@@ -524,9 +525,9 @@ function StepList({ steps }: { steps: { title: string; text: string }[] }) {
   );
 }
 
-function Notes({ title, items, note }: { title?: string; items: string[]; note: string }) {
-  const body = (
-    <>
+function Notes({ items, note }: { items: string[]; note: string }) {
+  return (
+    <div className="mt-8">
       <ol className="grid gap-x-8 md:grid-cols-2">
         {items.map((item, i) => (
           <li key={item} className="reveal border-t hairline py-4 leading-[1.6]" style={delay((i % 2) * 60)}>
@@ -535,19 +536,6 @@ function Notes({ title, items, note }: { title?: string; items: string[]; note: 
         ))}
       </ol>
       <p className="mt-6 max-w-3xl text-base leading-[1.65] text-muted">{note}</p>
-    </>
-  );
-  if (!title) return <div className="mt-8">{body}</div>;
-  // Too long to leave open on a phone.
-  return (
-    <div className="mt-8">
-      <div className="md:hidden">
-        <Fold title={title}>{body}</Fold>
-      </div>
-      <div className="max-md:hidden">
-        <h4 className="mb-4 text-xl font-bold">{title}</h4>
-        {body}
-      </div>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import "./showcase.css";
 import "./missions.css";
 import "./keyboard.css";
 import "./formation.css";
+import "./notes.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
