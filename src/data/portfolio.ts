@@ -10,16 +10,16 @@ export const phone = { label: "+33 7 45 50 11 92", href: "tel:+33745501192" };
 
 export const navItems = {
   en: [
-    { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
+    { label: "Projects", href: "#projects" },
     { label: "Profile", href: "#about" },
     { label: "Expertise", href: "#skills" },
     { label: "Education", href: "#education" },
     { label: "Contact", href: "#contact" },
   ],
   fr: [
-    { label: "Projets", href: "#projects" },
     { label: "Expérience", href: "#experience" },
+    { label: "Projets", href: "#projects" },
     { label: "Profil", href: "#about" },
     { label: "Expertise", href: "#skills" },
     { label: "Formation", href: "#education" },

@@ -55,7 +55,7 @@ npm run dev       # http://127.0.0.1:5173
 ├── src/
 │   ├── data/portfolio.ts    # Site copy, in French and English
 │   ├── data/showcase.ts     # Copy and offers for the opening screen and the demo
-│   ├── pages/App.tsx        # Page sections: hero, projects, experience, profile, expertise, education, contact
+│   ├── pages/App.tsx        # Page sections: hero, experience, projects, profile, expertise, education, contact
 │   ├── components/          # Navbar, section header, links, clock, rich text
 │   ├── lib/useReveal.ts     # Scroll-reveal hook
 │   ├── showcase.css         # Opening screen and demo

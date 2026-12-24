@@ -109,8 +109,8 @@ function App() {
       <Navbar language={language} onLanguageChange={setLanguage} />
       <main id="home">
         <Hero language={language} />
-        <Projects content={content} language={language} />
         <Experience content={content} mission={mission} setMission={setMission} />
+        <Projects content={content} language={language} />
         <About content={content} />
         <Skills content={content} language={language} onMission={goToMission} />
         <Education content={content} language={language} />
@@ -126,7 +126,7 @@ function App() {
 function About({ content }: { content: Content }) {
   const { about, hero, ui } = content;
   return (
-    <section id="about" className="scroll-mt-16 py-14 sm:py-20">
+    <section id="about" className="scroll-mt-16 border-t hairline py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={about.eyebrow} title={about.title} />
         <dl className="mt-8 grid grid-cols-3 gap-4 lg:gap-8">
