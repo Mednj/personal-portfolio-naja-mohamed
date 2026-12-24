@@ -172,9 +172,11 @@ export const portfolio = {
         label: "Search a technology",
         placeholder: "Kafka, Java, Docker…",
         clear: "Clear and close the search",
-        usedIn: "Used in",
-        listed: "Part of the everyday toolkit, highlighted below.",
         none: "Nothing on this site matches that search.",
+      },
+      keyboard: {
+        light: "Light up the keys used at:",
+        everyday: "Part of the everyday toolkit.",
       },
     },
     educationIntro: {
@@ -378,9 +380,11 @@ export const portfolio = {
         label: "Chercher une technologie",
         placeholder: "Kafka, Java, Docker…",
         clear: "Effacer et fermer la recherche",
-        usedIn: "Utilisé dans",
-        listed: "Fait partie de la boîte à outils, en évidence ci-dessous.",
         none: "Rien sur ce site ne correspond à cette recherche.",
+      },
+      keyboard: {
+        light: "Allumer les touches de :",
+        everyday: "Fait partie de la boîte à outils du quotidien.",
       },
     },
     educationIntro: {

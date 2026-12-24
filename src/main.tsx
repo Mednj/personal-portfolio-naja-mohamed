@@ -7,6 +7,8 @@ import "./micro.css";
 import "./effects.css";
 import "./showcase.css";
 import "./missions.css";
+import "./keyboard.css";
+import "./formation.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

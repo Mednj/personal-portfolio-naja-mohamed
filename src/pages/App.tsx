@@ -35,9 +35,6 @@ import jobRepliesTelegram from "../assets/jobwatcher-replies-telegram.webp";
 import jobReplies from "../assets/jobwatcher-replies.webp";
 import watcherScreenshot from "../assets/ps5-watcher.webp";
 import watcherScreenshot900 from "../assets/ps5-watcher-900.webp";
-import cpgeLogo from "../assets/schools/cpge.webp";
-import emsiLogo from "../assets/schools/emsi.webp";
-import polytechLogo from "../assets/schools/polytech-lyon.webp";
 import { ArrowLink } from "../components/ArrowLink";
 import { DownloadButton } from "../components/motion/DownloadButton";
 import { Glide } from "../components/motion/Glide";
@@ -45,7 +42,6 @@ import { HandoffImage } from "../components/motion/HandoffImage";
 import { HoldButton } from "../components/motion/HoldButton";
 import { Magnetic } from "../components/motion/Magnetic";
 import { ProgressFace } from "../components/motion/ProgressFace";
-import { SearchExpand } from "../components/motion/SearchExpand";
 import { EngravedPortrait } from "../components/EngravedPortrait";
 import { Diagram, type DiagramImage } from "../components/Diagram";
 import { Fold } from "../components/Fold";
@@ -58,16 +54,14 @@ import { OnCallPhone } from "../components/OnCallPhone";
 import { Pills } from "../components/Pills";
 import { Rich } from "../components/Rich";
 import { SectionHeader } from "../components/SectionHeader";
+import { Certificates, SchoolBadges } from "../components/Formation";
+import { TechKeyboard } from "../components/TechKeyboard";
 import { WindowStage } from "../components/WindowStage";
 import {
-  awsLearning,
-  certifications,
-  cloudPractice,
   contactFormKey,
   cvHref,
   dealWatcher,
   dealWatcherStack,
-  education,
   email,
   github,
   jobWatcher,
@@ -76,21 +70,13 @@ import {
   linkedin,
   phone,
   portfolio,
-  skills,
 } from "../data/portfolio";
 import { showcase } from "../data/showcase";
 import { trackProgress } from "../lib/motion";
-import { findUsage } from "../lib/techSearch";
 import { useReveal } from "../lib/useReveal";
 
 type Content = (typeof portfolio)[Language];
 type Ui = Content["ui"];
-
-const schoolLogos: Record<string, { src: string; alt: string; w: number; h: number; tile: string; img: string }> = {
-  polytech: { src: polytechLogo, alt: "Polytech Lyon", w: 341, h: 106, tile: "px-3 sm:px-4", img: "h-7 w-auto sm:h-8" },
-  emsi: { src: emsiLogo, alt: "EMSI", w: 208, h: 204, tile: "w-12 justify-center sm:w-14", img: "h-9 w-auto sm:h-10" },
-  cpge: { src: cpgeLogo, alt: "CPGE", w: 225, h: 225, tile: "w-12 sm:w-14", img: "h-full w-full object-cover" },
-};
 
 // Diagrams from the documentation of the job-watcher repository.
 const architectureDiagrams: DiagramImage[] = [
@@ -570,88 +556,11 @@ function Notes({ title, items, note }: { title?: string; items: string[]; note: 
 
 function Skills({ content, language, onMission }: { content: Content; language: Language; onMission: (index: number) => void }) {
   const { skillsIntro: intro } = content;
-  const [query, setQuery] = useState("");
-  const { isMatch, usage, listed } = findUsage(query, content, language);
-  const searching = query.trim() !== "";
-  const chip = "inline-block rounded-full border border-line/25 px-3 py-1.5 text-[0.9375rem] transition-colors hover:border-signal hover:text-signal";
   return (
     <section id="skills" className="scroll-mt-16 border-t hairline py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={intro.eyebrow} title={intro.title} />
-
-        <div className="mt-8 grid gap-px overflow-hidden rounded-[0.4rem] border hairline bg-line/15 md:grid-cols-3">
-          {cloudPractice[language].map((item, i) => (
-            <article key={item.title} className="reveal flex flex-col bg-paper p-7" style={delay(i * 80)}>
-              <h3 className="text-2xl font-medium tracking-tight">{item.title}</h3>
-              <p className="mt-3 text-base leading-[1.65] text-muted">{item.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-8">
-          <SearchExpand
-            label={intro.search.label}
-            placeholder={intro.search.placeholder}
-            clearLabel={intro.search.clear}
-            value={query}
-            onChange={setQuery}
-          />
-          <div className="accordion" data-open={searching}>
-            <div role="status">
-              {searching && (
-                <div className="flex flex-wrap items-center gap-2 pt-5">
-                  {usage.length > 0 ? (
-                    <>
-                      <span className="label mr-2">{intro.search.usedIn}</span>
-                      {usage.map((hit) =>
-                        hit.mission === undefined ? (
-                          <a key={hit.label} href={hit.href} className={chip}>
-                            {hit.label}
-                          </a>
-                        ) : (
-                          <button key={hit.label} type="button" onClick={() => onMission(hit.mission!)} className={chip}>
-                            {hit.label}
-                          </button>
-                        ),
-                      )}
-                    </>
-                  ) : (
-                    <span className="text-base text-muted">{listed ? intro.search.listed : intro.search.none}</span>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8">
-          {skills.map((group, i) => (
-            <div key={group.group} className="reveal group grid gap-3 border-t hairline py-4 md:grid-cols-12 md:gap-8" style={delay(i * 40)}>
-              <p className="label pt-2 md:col-span-3">
-                {group.group}
-              </p>
-              <p className="text-[clamp(1.2rem,2vw,1.7rem)] leading-[1.45] md:col-span-9">
-                {group.items.map((item, j) => (
-                  <span key={item}>
-                    <span
-                      className={`transition-[color,opacity] duration-300 hover:text-signal ${
-                        searching ? (isMatch(item) ? "text-signal" : "opacity-30") : ""
-                      }`}
-                    >
-                      {item}
-                    </span>
-                    {j < group.items.length - 1 ? (
-                      <>
-                        {"\u00a0"}
-                        <span className="italic text-muted">/</span>{" "}
-                      </>
-                    ) : null}
-                  </span>
-                ))}
-              </p>
-            </div>
-          ))}
-        </div>
+        <TechKeyboard content={content} language={language} onMission={onMission} />
       </div>
     </section>
   );
@@ -660,73 +569,16 @@ function Skills({ content, language, onMission }: { content: Content; language: 
 /* ------------------------------------------------------------- Education */
 
 function Education({ content, language }: { content: Content; language: Language }) {
-  const { educationIntro: intro, ui } = content;
-  const aws = awsLearning[language];
+  const { educationIntro: intro } = content;
   return (
     <section id="education" className="scroll-mt-16 py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={intro.eyebrow} title={intro.title} />
-
-        <ol className="mt-8">
-          {education[language].map((item, i) => (
-            <li key={item.title} className="reveal grid gap-2 border-t hairline py-4 md:grid-cols-12 md:items-center md:gap-8" style={delay(i * 60)}>
-              <span className="text-[0.9375rem] text-muted md:col-span-3">{item.period}</span>
-              <span className="text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-tight tracking-tightest md:col-span-6">{item.title}</span>
-              <span className="flex items-center gap-3 text-muted md:col-span-3 md:justify-end">
-                <span>{item.school}</span>
-                <SchoolLogo id={item.logo} />
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          <p className="label lg:col-span-3">{intro.certTitle}</p>
-          <ul className="lg:col-span-9">
-            <li className="reveal grid gap-3 border-t hairline py-4 md:grid-cols-9 md:items-baseline md:gap-8">
-              <span className="md:col-span-5">
-                <span className="text-lg font-medium tracking-tight">{aws.title}</span>
-                <span className="mt-2 block text-base leading-[1.65] text-muted">{aws.description}</span>
-              </span>
-              <span className="text-[0.9375rem] text-muted md:col-span-2">Amazon Web Services</span>
-              <span className="md:col-span-2 md:text-right">
-                <span className="inline-flex items-center gap-2 rounded-full border border-signal/50 px-3 py-1 text-[0.9375rem] text-signal">
-                  <span className="h-1.5 w-1.5 animate-blink rounded-full bg-signal" />
-                  {ui.inProgress}
-                </span>
-              </span>
-            </li>
-            {certifications.map((cert, i) => (
-              <li key={cert.title} className="reveal border-t hairline last:border-b" style={delay(i * 50)}>
-                <a
-                  href={cert.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group grid gap-2 py-4 md:grid-cols-9 md:items-baseline md:gap-8"
-                >
-                  <span className="text-lg font-medium tracking-tight transition-colors group-hover:text-signal md:col-span-5">{cert.title}</span>
-                  <span className="text-[0.9375rem] text-muted md:col-span-2">{cert.issuer}</span>
-                  <span className="label flex items-center gap-1 text-ink md:col-span-2 md:justify-end">
-                    {ui.viewCertificate}
-                    <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <SchoolBadges content={content} language={language} />
+        <h3 className="mt-12 text-2xl font-bold tracking-tight">{intro.certTitle}</h3>
+        <Certificates content={content} language={language} />
       </div>
     </section>
-  );
-}
-
-function SchoolLogo({ id }: { id: string }) {
-  const logo = schoolLogos[id];
-  if (!logo) return null;
-  return (
-    <span className={`flex h-12 shrink-0 items-center overflow-hidden rounded-md border border-black/5 bg-white shadow-sm sm:h-14 ${logo.tile}`}>
-      <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} loading="lazy" className={logo.img} />
-    </span>
   );
 }
 

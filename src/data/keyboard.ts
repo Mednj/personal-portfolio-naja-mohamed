@@ -1,0 +1,61 @@
+import { cloudPractice, type Language, type portfolio } from "./portfolio";
+import { showcase } from "./showcase";
+
+type Content = (typeof portfolio)[Language];
+type Project = "jobwatcher" | "incident-platform" | "ps5-watcher";
+
+/** A mission or a project where a technology was used, with the line of the site that says so. */
+export type Place = { id: string; label: string; text: string; mission?: number; href?: string };
+
+/** `missions`: [index of the mission, index of its bullet]. A technology without an entry shows no place. */
+const evidence: Record<string, { missions?: [number, number][]; projects?: Project[]; delivery?: boolean }> = {
+  "Java 17": { missions: [[1, 1], [3, 1]], projects: ["incident-platform"] },
+  "Spring Boot": { missions: [[1, 1]], projects: ["incident-platform"] },
+  "Spring Cloud Stream": { missions: [[0, 1]] },
+  REST: { missions: [[1, 1]], projects: ["jobwatcher"] },
+  gRPC: { missions: [[1, 1]] },
+  Protobuf: { missions: [[1, 1]] },
+  Kafka: { missions: [[0, 1], [1, 1], [2, 1]], projects: ["incident-platform"] },
+  Avro: { missions: [[2, 1]], projects: ["incident-platform"] },
+  PostgreSQL: { projects: ["incident-platform"] },
+  Oracle: { missions: [[1, 0], [2, 0]] },
+  SQL: { missions: [[1, 0]], projects: ["jobwatcher", "incident-platform", "ps5-watcher"] },
+  Angular: { projects: ["incident-platform"] },
+  TypeScript: { projects: ["incident-platform"] },
+  Docker: { projects: ["jobwatcher", "incident-platform", "ps5-watcher"], delivery: true },
+  Kubernetes: { missions: [[1, 1]], projects: ["incident-platform"] },
+  Helm: { missions: [[1, 1]] },
+  "CI/CD": { projects: ["jobwatcher", "ps5-watcher"], delivery: true },
+  Git: { projects: ["jobwatcher", "incident-platform", "ps5-watcher"] },
+  "Non-regression testing": { missions: [[1, 2], [2, 2]] },
+  Observability: { projects: ["incident-platform"] },
+  Python: { missions: [[0, 1]], projects: ["jobwatcher", "ps5-watcher"] },
+  FastAPI: { projects: ["jobwatcher", "ps5-watcher"] },
+  "Scheduled workers": { projects: ["jobwatcher", "ps5-watcher"] },
+  "REST integrations": { missions: [[1, 1]], projects: ["jobwatcher"] },
+  "Health checks": { projects: ["jobwatcher", "ps5-watcher"], delivery: true },
+  "Telegram alerts": { projects: ["jobwatcher", "ps5-watcher"] },
+};
+
+export const placesOf = (skill: string, content: Content, language: Language): Place[] => {
+  const { missions = [], projects = [], delivery } = evidence[skill] ?? {};
+  const { scenes } = showcase[language].hero;
+  return [
+    ...missions.map(([mission, bullet]) => {
+      const { client, bullets } = content.experience[mission];
+      return { id: `m${mission}`, label: client, text: bullets[bullet], mission };
+    }),
+    ...projects.map((id) => {
+      const { name, line } = scenes.find((scene) => scene.id === id)!;
+      // The self-hosted runner serves the two projects at home, not the incident platform.
+      const text = delivery && id !== "incident-platform" ? cloudPractice[language][1].description : `${line}.`;
+      return { id, label: name, text, href: `#${id}` };
+    }),
+  ];
+};
+
+/** Every mission and project, to light up the keys each one used. */
+export const allPlaces = (content: Content, language: Language) => [
+  ...content.experience.map(({ client }, mission) => ({ id: `m${mission}`, label: client })),
+  ...showcase[language].hero.scenes.map(({ id, name }) => ({ id, label: name })),
+];
