@@ -49,7 +49,7 @@ npm run dev       # http://127.0.0.1:5173
 ├── index.html               # Meta tags, link-preview card, structured data, favicon
 ├── public/
 │   ├── Mohamed-NAJA-CV.pdf  # CV served at /Mohamed-NAJA-CV.pdf
-│   ├── og-image.jpg         # 1200×630 link-preview image
+│   ├── link-preview.jpg     # 1200×630 link-preview image
 │   ├── robots.txt, sitemap.xml, llms.txt  # Search engines and AI crawlers
 │   └── favicon.svg
 ├── src/
