@@ -1,0 +1,274 @@
+/* The three projects at a glance, the closed JobWatcher detail and the skills in short. */
+.overview {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.overview > li {
+  --tone: linear-gradient(150deg, #b52f5a, #5a0d29);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(var(--line) / 0.16);
+  border-radius: 1.5rem;
+}
+.overview > li[data-project="incident-platform"] {
+  --tone: linear-gradient(150deg, #6f8cf5, #2c3a9e);
+}
+.overview > li[data-project="ps5-watcher"] {
+  --tone: linear-gradient(150deg, #ffb085, #d3553a);
+}
+.overview-shot {
+  position: relative;
+  display: block;
+  height: 10.5rem;
+  overflow: hidden;
+  background: var(--tone);
+  perspective: 1000px;
+}
+.overview-shot > .win {
+  position: absolute;
+  top: 1.5rem;
+  left: 9%;
+  width: 96%;
+  aspect-ratio: 1.6;
+  transform: rotateX(calc(8deg - var(--ty, 0) * 4deg)) rotateY(calc(-14deg + var(--tx, 0) * 7deg)) rotate(1.5deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.overview > li:hover .overview-shot > .win {
+  transform: translateY(-0.6rem) rotateX(3deg) rotateY(-5deg);
+}
+.overview-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+.overview-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.35rem 1.35rem 1.5rem;
+}
+.overview h3 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.overview-tag {
+  margin-top: 0.35rem;
+  color: rgb(var(--muted));
+}
+.overview dl {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.15rem 0 1.4rem;
+}
+.overview dt {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: rgb(var(--signal));
+}
+.overview dd {
+  margin-top: 0.1rem;
+  line-height: 1.5;
+}
+.overview-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: auto;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .overview > li {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+  }
+  .overview-shot {
+    height: auto;
+  }
+  .overview-shot > .win {
+    width: 26rem;
+    top: 3rem;
+  }
+}
+@media (min-width: 1024px) {
+  .overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .overview > li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: auto 1fr;
+  }
+  .overview-shot {
+    height: 13rem;
+  }
+}
+
+.backstage-door {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1.5rem;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  background: radial-gradient(40rem 26rem at 85% 20%, rgb(var(--field-bright)), transparent 75%), rgb(var(--field));
+}
+.backstage-copy {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem 1.5rem 0;
+}
+.backstage-copy h4 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.backstage-copy p {
+  max-width: 42ch;
+  margin-top: 0.9rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: rgb(var(--muted));
+}
+.backstage-copy button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.35rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 99px;
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+.backstage-copy button:hover {
+  background: #fff;
+}
+.backstage-art {
+  position: relative;
+  height: 11rem;
+  perspective: 1200px;
+}
+.backstage-art > .win {
+  position: absolute;
+  top: 0.5rem;
+  left: 8%;
+  width: 90%;
+  transform: rotateX(calc(10deg - var(--ty, 0) * 4deg)) rotateY(calc(-16deg + var(--tx, 0) * 7deg));
+  transition: transform 0.5s ease-out;
+}
+.backstage-art > .win:last-child {
+  top: 2rem;
+  left: auto;
+  right: 8%;
+  width: 7rem;
+  --radius: 1.1rem;
+}
+.backstage-art img {
+  width: 100%;
+  height: auto;
+}
+.backstage-close {
+  margin-top: 2rem;
+  font-weight: 600;
+}
+@media (min-width: 768px) {
+  .backstage-door {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .backstage-copy {
+    padding: 2.75rem 0 2.75rem 2.75rem;
+  }
+  .backstage-art {
+    height: 100%;
+    min-height: 19rem;
+  }
+  .backstage-art > .win {
+    top: 2.5rem;
+  }
+  .backstage-art > .win:last-child {
+    top: 4rem;
+    width: 9rem;
+  }
+}
+
+.skills-short {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.skills-short > li {
+  border-top: 2px solid rgb(var(--signal));
+  padding-top: 0.9rem;
+}
+.skills-short h3 {
+  color: rgb(var(--muted));
+}
+.skills-short b {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: clamp(1.35rem, 1.9vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.skills-short p {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+  color: rgb(var(--muted));
+}
+@media (min-width: 768px) {
+  .skills-short {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* Where the figures of a mission come from */
+.mission-source {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgb(var(--muted));
+}
+@media (max-width: 767px) {
+  .mission-source {
+    text-align: left;
+  }
+}
+.hero-focus {
+  margin-top: 1.25rem;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hero-focus + .hero-statement {
+  margin-top: 0.75rem;
+}
+@media (max-width: 639px) {
+  .hero-actions {
+    gap: 0.5rem;
+  }
+  .hero-actions :is(a, .progress-button) {
+    padding-inline: 0.85rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+/* Both buttons on one line on small phones */
+@media (max-width: 389px) {
+  .hero-actions :is(a, .progress-button) {
+    padding-inline: 0.7rem;
+  }
+  .hero-actions a[href="#experience"] .magnetic-label > span {
+    display: none;
+  }
+}

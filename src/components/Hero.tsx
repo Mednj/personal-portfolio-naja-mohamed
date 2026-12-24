@@ -66,10 +66,11 @@ export function Hero({ language }: { language: Language }) {
           <h1>
             <span>{t.name}</span> <span className="hero-role">{t.role}</span>
           </h1>
+          <p className="hero-focus">{t.focus}</p>
           <p className="hero-statement">{t.statement}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ArrowLink href="#jobwatcher-demo" variant="sun">
-              {t.tryIt}
+          <div className="hero-actions mt-7 flex flex-wrap items-center gap-3">
+            <ArrowLink href="#experience" variant="sun">
+              {t.experience}
             </ArrowLink>
             <DownloadButton href={cvHref} label={ui.downloadCv} busyLabel={ui.downloadingCv} doneLabel={ui.downloadedCv} />
           </div>

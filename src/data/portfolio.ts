@@ -75,7 +75,7 @@ export const portfolio = {
       stats: [
         ["02", "Years in production banking"],
         ["04", "International bank programmes"],
-        ["05", "Countries delivered for"],
+        ["05", "Countries, Morocco included"],
       ],
     },
     about: {
@@ -98,7 +98,7 @@ export const portfolio = {
       eyebrow: "Experience",
       title: "Four banks, five countries, *one* standard: correct transactions.",
       intro:
-        "Client programmes delivered while employed at HPS across the UK, South Africa, Hungary and Austria, where reliability, traceability and transaction correctness matter.",
+        "Two years as an HPS engineer in Morocco, delivering client programmes in the UK, South Africa, Hungary and Austria, where reliability, traceability and transaction correctness matter.",
       employer: {
         role: "Software Engineer",
         company: "HPS — Hightech Payment Systems",
@@ -112,6 +112,7 @@ export const portfolio = {
       {
         client: "HSBC UK",
         metrics: [["3,000", "transactions per second"], ["5,000", "concurrent users"]] as [string, string][],
+        source: "Figures of the platform in production.",
         logos: ["hsbc"],
         region: "United Kingdom",
         title: "Real-time transaction pipeline",
@@ -168,6 +169,11 @@ export const portfolio = {
     ],
     skillsIntro: {
       eyebrow: "Expertise",
+      short: [
+        { group: "Core engineering", items: "Java, Spring Boot, Kafka, SQL", used: "Two years on banking payments at HPS, and the incident platform." },
+        { group: "Delivery and reliability", items: "Docker, Kubernetes, CI/CD, observability", used: "Jenkins on all four HPS missions, Kubernetes on the ABSA migration, and my own home server." },
+        { group: "Product work", items: "Python, FastAPI, Angular, TypeScript", used: "JobWatcher, PS5 Deals Watcher and the incident platform." },
+      ],
       title: "A backend toolkit for systems that *cannot* go down.",
       search: {
         label: "Search a technology",
@@ -293,7 +299,7 @@ export const portfolio = {
       stats: [
         ["02", "Ans en production bancaire"],
         ["04", "Programmes bancaires internationaux"],
-        ["05", "Pays livrés"],
+        ["05", "Pays, Maroc compris"],
       ],
     },
     about: {
@@ -316,7 +322,7 @@ export const portfolio = {
       eyebrow: "Expérience",
       title: "Quatre banques, cinq pays, *une* exigence : des transactions justes.",
       intro:
-        "Programmes clients réalisés chez HPS au Royaume-Uni, en Afrique du Sud, en Hongrie et en Autriche, où la fiabilité, la traçabilité et la justesse des transactions sont essentielles.",
+        "Deux ans comme ingénieur HPS au Maroc, à livrer des programmes clients au Royaume-Uni, en Afrique du Sud, en Hongrie et en Autriche, où la fiabilité, la traçabilité et la justesse des transactions sont essentielles.",
       employer: {
         role: "Ingénieur Logiciel",
         company: "HPS — Hightech Payment Systems",
@@ -330,6 +336,7 @@ export const portfolio = {
       {
         client: "HSBC UK",
         metrics: [["3 000", "transactions par seconde"], ["5 000", "utilisateurs simultanés"]] as [string, string][],
+        source: "Chiffres de la plateforme en production.",
         logos: ["hsbc"],
         region: "Royaume-Uni",
         title: "Pipeline de transactions temps réel",
@@ -386,6 +393,11 @@ export const portfolio = {
     ],
     skillsIntro: {
       eyebrow: "Expertise",
+      short: [
+        { group: "Cœur de métier", items: "Java, Spring Boot, Kafka, SQL", used: "Deux ans sur les paiements bancaires chez HPS, et la plateforme d’incidents." },
+        { group: "Livraison et fiabilité", items: "Docker, Kubernetes, CI/CD, observabilité", used: "Jenkins sur les quatre missions HPS, Kubernetes sur la migration ABSA, et mon propre serveur." },
+        { group: "Produits", items: "Python, FastAPI, Angular, TypeScript", used: "JobWatcher, PS5 Deals Watcher et la plateforme d’incidents." },
+      ],
       title: "Une boîte à outils backend pour des systèmes qui ne *peuvent* pas tomber.",
       search: {
         label: "Chercher une technologie",
