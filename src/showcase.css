@@ -86,8 +86,14 @@
   width: 36rem;
   aspect-ratio: 1.6;
 }
-.scene-window > img {
+.scene-shot {
+  position: relative;
   width: 100%;
+  height: 100%;
+}
+.scene-shot > img {
+  width: 100%;
+  max-width: none;
   height: 100%;
   object-fit: cover;
   object-position: 0 0;
@@ -294,6 +300,9 @@
   gap: 1rem;
   margin-top: 1rem;
   font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.hero-foot > a {
   white-space: nowrap;
 }
 .hero-foot > span {
@@ -301,6 +310,7 @@
 }
 .hero-pause {
   display: grid;
+  flex: none;
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
@@ -316,6 +326,96 @@
   outline-offset: 3px;
 }
 
+/* Phones: the screenshot is enlarged on its useful part, and the phone or card covers one corner of it. */
+@media (max-width: 639px) {
+  .hero-switch button {
+    font-size: clamp(0.75rem, 4vw, 0.9375rem);
+  }
+  .hero {
+    padding-top: 5.75rem;
+  }
+  .hero-stage {
+    height: 25rem;
+  }
+  .scene[data-on="true"] {
+    transform: rotateX(calc(3deg - var(--ty, 0) * 3deg)) rotateY(calc(-4deg + var(--tx, 0) * 4deg));
+  }
+  .scene-window.win {
+    width: 100%;
+    height: 19rem;
+    aspect-ratio: auto;
+  }
+  .scene-shot {
+    width: var(--zoom);
+    height: auto;
+    aspect-ratio: 1.6;
+    transform: translate(var(--x), var(--y));
+  }
+  .scene[data-scene="job"] {
+    --zoom: 175%;
+    --x: -17.5%;
+    --y: -24%;
+  }
+  .scene[data-scene="incident"] {
+    --zoom: 190%;
+    --x: -18.5%;
+    --y: 0%;
+  }
+  .scene[data-scene="deals"] {
+    --zoom: 135%;
+    --x: 0%;
+    --y: 0%;
+  }
+  .scene-phone.win {
+    right: 0.25rem;
+    width: 13.5rem;
+    height: 15.5rem;
+    border-width: 5px;
+    --radius: 1.6rem;
+    transform: translateZ(30px);
+  }
+  .scene-phone .tg-head {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+  .scene-phone .tg-alert {
+    font-size: 0.8125rem;
+  }
+  .scene-card.win {
+    right: 0.25rem;
+    width: 15rem;
+    padding: 0.9rem 1rem;
+    transform: translateZ(30px);
+    font-size: 0.9375rem;
+  }
+  .scene-count b {
+    font-size: 2rem;
+  }
+  .scene-logs {
+    height: 6.6rem;
+    margin: 0.6rem 0;
+  }
+  .scene-logs code {
+    top: calc(var(--i) * 1.7rem);
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  .scene-card[data-merged="true"] .scene-logs code {
+    top: calc(2.4rem + var(--i) * 3px);
+  }
+  .scene-game {
+    font-size: 1.1875rem;
+  }
+  .scene-deals {
+    margin-top: 0.5rem;
+  }
+  .scene-deals li {
+    padding: 0.35rem 0.7rem;
+  }
+  .scene-deals b {
+    font-size: 1.0625rem;
+  }
+}
 @media (min-width: 640px) {
   .hero-line {
     display: block;

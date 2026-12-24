@@ -17,7 +17,7 @@ import { TelegramAlert } from "./TelegramAlert";
 
 const beatMs = 2200;
 const beats = 5;
-const windowSizes = "(min-width: 1024px) 62vw, 130vw";
+const windowSizes = "(min-width: 1024px) 62vw, (min-width: 640px) 100vw, 170vw";
 
 // The offers visible in the dashboard screenshot, in the same order.
 const alerts = [
@@ -77,10 +77,12 @@ export function Hero({ language }: { language: Language }) {
 
         <div className="hero-show" role="group" aria-label={t.stage}>
           <div className="hero-stage">
-            <div className="scene" data-on={scene === 0} aria-hidden={scene !== 0}>
+            <div className="scene" data-scene="job" data-on={scene === 0} aria-hidden={scene !== 0}>
               <div className="scene-window win">
-                <img src={job1000} srcSet={`${job1000} 1000w, ${job} 1800w`} sizes={windowSizes} alt={`JobWatcher: ${t.scenes[0].line}`} width={1800} height={1125} fetchPriority="high" />
-                <span className="scene-ring" style={box(18.5, 53.6 + 11.5 * Math.min(3, beatOf(0)), 79.2, 11.2)} data-on="true" />
+                <div className="scene-shot">
+                  <img src={job1000} srcSet={`${job1000} 1000w, ${job} 1800w`} sizes={windowSizes} alt={`JobWatcher: ${t.scenes[0].line}`} width={1800} height={1125} fetchPriority="high" />
+                  <span className="scene-ring" style={box(18.5, 53.6 + 11.5 * Math.min(3, beatOf(0)), 79.2, 11.2)} data-on="true" />
+                </div>
               </div>
               <div className="scene-phone win" aria-hidden="true">
                 <p className="tg-head">JobWatcher</p>
@@ -92,10 +94,12 @@ export function Hero({ language }: { language: Language }) {
               </div>
             </div>
 
-            <div className="scene" data-on={scene === 1} aria-hidden={scene !== 1}>
+            <div className="scene" data-scene="incident" data-on={scene === 1} aria-hidden={scene !== 1}>
               <div className="scene-window win">
-                <img src={incident1200} srcSet={`${incident800} 800w, ${incident1200} 1200w, ${incident} 2000w`} sizes={windowSizes} alt={`${t.scenes[1].name}: ${t.scenes[1].line}`} width={2000} height={1250} loading="lazy" />
-                <span className="scene-ring" style={box(20.6, 29.9, 22.2, 20.8)} data-on={beatOf(1) >= 3} />
+                <div className="scene-shot">
+                  <img src={incident1200} srcSet={`${incident800} 800w, ${incident1200} 1200w, ${incident} 2000w`} sizes={windowSizes} alt={`${t.scenes[1].name}: ${t.scenes[1].line}`} width={2000} height={1250} loading="lazy" />
+                  <span className="scene-ring" style={box(20.6, 29.9, 22.2, 20.8)} data-on={beatOf(1) >= 3} />
+                </div>
               </div>
               <div className="scene-card win win-light" data-merged={beatOf(1) >= 3} aria-hidden="true">
                 <p className="scene-count">
@@ -112,9 +116,11 @@ export function Hero({ language }: { language: Language }) {
               </div>
             </div>
 
-            <div className="scene" data-on={scene === 2} aria-hidden={scene !== 2}>
+            <div className="scene" data-scene="deals" data-on={scene === 2} aria-hidden={scene !== 2}>
               <div className="scene-window win">
-                <img src={ps5900} srcSet={`${ps5900} 900w, ${ps5} 1265w`} sizes={windowSizes} alt={`${t.scenes[2].name}: ${t.scenes[2].line}`} width={1265} height={1584} loading="lazy" />
+                <div className="scene-shot">
+                  <img src={ps5900} srcSet={`${ps5900} 900w, ${ps5} 1265w`} sizes={windowSizes} alt={`${t.scenes[2].name}: ${t.scenes[2].line}`} width={1265} height={1584} loading="lazy" />
+                </div>
               </div>
               <div className="scene-card win win-light" aria-hidden="true">
                 <p className="scene-game">Demon’s Souls</p>

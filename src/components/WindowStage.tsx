@@ -21,7 +21,7 @@ type Props = {
 function Window({ shot, at, alt, front }: { shot: Shot; at: Place; alt: string; front?: boolean }) {
   const { zoom = 1, x = 0, y = 0, ratio } = shot;
   return (
-    <span className={`win win-light ${front ? "win-front" : ""}`} style={{ ...at, aspectRatio: ratio }}>
+    <span className={`win win-light ${front ? "win-front" : ""}`} style={{ "--left": at.left, "--top": at.top, "--width": at.width, "--ratio": ratio, aspectRatio: ratio } as CSSProperties}>
       <img
         key={shot.src + x + y}
         src={shot.src}

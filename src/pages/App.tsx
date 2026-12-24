@@ -240,7 +240,7 @@ function Projects({ content, language }: { content: Content; language: Language 
               <CaseHeader kicker={jobs.eyebrow} title="JobWatcher" />
             </div>
             <div className="lg:col-span-7">
-              <p className="reveal text-xl leading-[1.55]">{jobs.description}</p>
+              <p className="reveal text-lg leading-[1.6] sm:text-xl sm:leading-[1.55]">{jobs.description}</p>
               <div className="reveal mt-5 flex flex-wrap gap-3" style={delay(80)}>
                 <ArrowLink href="https://job-watcher.yndevs.com/" variant="solid" external>
                   {jobs.liveLabel}
@@ -384,7 +384,7 @@ function Projects({ content, language }: { content: Content; language: Language 
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="lg:col-span-5">
               <CaseHeader kicker={p.kicker} title={p.projectTitle} />
-              <p className="reveal mt-6 text-xl leading-[1.6]">{p.description}</p>
+              <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{p.description}</p>
               <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
                 <ArrowLink href={p.liveDemoUrl} variant="solid" external>
                   {p.liveDemoLabel}
@@ -430,7 +430,7 @@ function Projects({ content, language }: { content: Content; language: Language 
                     className="overflow-hidden rounded-[0.35rem] border hairline text-left transition-colors hover:border-signal"
                   >
                     <img src={screen.s} alt="" className="aspect-[16/10] w-full object-cover object-left-top" width={800} height={500} loading="lazy" />
-                    <span className="block border-t hairline px-1.5 py-2 text-[0.8125rem] leading-snug text-muted sm:px-2.5 sm:text-[0.9375rem]">
+                    <span className="block border-t hairline px-1 py-2 text-[clamp(0.65rem,3.3vw,0.75rem)] leading-tight tracking-tight text-muted sm:px-2.5 sm:leading-snug sm:tracking-normal sm:text-[0.9375rem]">
                       {screen.label}
                     </span>
                   </button>
@@ -447,7 +447,7 @@ function Projects({ content, language }: { content: Content; language: Language 
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="lg:col-span-5">
               <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
-              <p className="reveal mt-6 text-xl leading-[1.6]">{watcher.description}</p>
+              <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{watcher.description}</p>
               <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
                 <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher" external>
                   {watcher.repoLabel}
@@ -458,10 +458,10 @@ function Projects({ content, language }: { content: Content; language: Language 
               </div>
               <div className="mt-8 border-t hairline pt-5">
                 <p className="label">{ui.architecture}</p>
-                <ol className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem]">
+                <ol className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-[0.875rem] sm:gap-x-3 sm:text-[0.9375rem]">
                   {watcher.flow.map((step, i) => (
-                    <li key={step} className="flex items-center gap-3">
-                      <span className="rounded-full border hairline px-3 py-1.5">{step}</span>
+                    <li key={step} className="flex items-center gap-2 sm:gap-3">
+                      <span className="rounded-full border hairline px-2.5 py-1.5 sm:px-3">{step}</span>
                       {i < watcher.flow.length - 1 ? <span className="text-signal">→</span> : null}
                     </li>
                   ))}
@@ -539,18 +539,28 @@ function StepList({ steps }: { steps: { title: string; text: string }[] }) {
 }
 
 function Notes({ title, items, note }: { title?: string; items: string[]; note: string }) {
+  const body = (
+    <>
+      <ol className="grid gap-x-8 md:grid-cols-2">
+        {items.map((item, i) => (
+          <li key={item} className="reveal border-t hairline py-4 leading-[1.6]" style={delay((i % 2) * 60)}>
+            {item}
+          </li>
+        ))}
+      </ol>
+      <p className="mt-6 max-w-3xl text-base leading-[1.65] text-muted">{note}</p>
+    </>
+  );
+  if (!title) return <div className="mt-8">{body}</div>;
+  // Too long to leave open on a phone.
   return (
     <div className="mt-8">
-      {title && <h4 className="mb-4 text-xl font-bold">{title}</h4>}
-      <div>
-        <ol className="grid gap-x-8 md:grid-cols-2">
-          {items.map((item, i) => (
-            <li key={item} className="reveal border-t hairline py-4 leading-[1.6]" style={delay((i % 2) * 60)}>
-              {item}
-            </li>
-          ))}
-        </ol>
-        <p className="mt-6 max-w-3xl text-base leading-[1.65] text-muted">{note}</p>
+      <div className="md:hidden">
+        <Fold title={title}>{body}</Fold>
+      </div>
+      <div className="max-md:hidden">
+        <h4 className="mb-4 text-xl font-bold">{title}</h4>
+        {body}
       </div>
     </div>
   );
@@ -743,11 +753,11 @@ function Contact({ content }: { content: Content }) {
         </h2>
         <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
-            <p className="reveal max-w-xl text-xl leading-[1.6] text-ink/85">{contact.paragraph}</p>
+            <p className="reveal max-w-xl text-lg leading-[1.6] text-ink/85 sm:text-xl">{contact.paragraph}</p>
             <ContactForm content={content} />
             <div className="reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <span className="label">{contact.form.orDirect}</span>
-              <a href={`mailto:${email}`} className="link-underline text-lg">
+              <span className="label max-sm:hidden">{contact.form.orDirect}</span>
+              <a href={`mailto:${email}`} className="link-underline text-lg max-sm:hidden">
                 {email}
               </a>
               <DownloadButton href={cvHref} label={ui.downloadCv} busyLabel={ui.downloadingCv} doneLabel={ui.downloadedCv} />
@@ -755,7 +765,7 @@ function Contact({ content }: { content: Content }) {
           </div>
           <dl className="lg:col-span-5 lg:col-start-8">
             {items.map(({ label, value, href }, i) => (
-              <div key={label} className="reveal grid grid-cols-[5.5rem_1fr] items-baseline gap-3 border-t border-line/15 sm:grid-cols-[7rem_1fr] sm:gap-4 py-4 last:border-b" style={delay(i * 50)}>
+              <div key={label} className="reveal grid grid-cols-[5.75rem_1fr] items-baseline gap-3 border-t border-line/15 sm:grid-cols-[7rem_1fr] sm:gap-4 py-4 last:border-b" style={delay(i * 50)}>
                 <dt className="label">{label}</dt>
                 <dd>
                   {href ? (
@@ -763,12 +773,12 @@ function Contact({ content }: { content: Content }) {
                       href={href}
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel="noreferrer"
-                      className="link-underline break-all text-lg"
+                      className="link-underline text-[clamp(0.8rem,4.35vw,1rem)] [overflow-wrap:anywhere] sm:text-lg"
                     >
                       {value}
                     </a>
                   ) : (
-                    <span className="text-lg">{value}</span>
+                    <span className="sm:text-lg">{value}</span>
                   )}
                 </dd>
               </div>
@@ -920,7 +930,7 @@ function Footer({ content }: { content: Content }) {
         </div>
         <p
           aria-hidden
-          className="select-none whitespace-nowrap pb-[3.5vw] pt-6 text-center text-[clamp(5rem,20vw,19rem)] font-bold leading-[0.8] tracking-tightest text-ink"
+          className="select-none whitespace-nowrap pb-[0.32em] pt-6 sm:pb-[3.5vw] text-center text-[clamp(5rem,20vw,19rem)] font-bold leading-[0.8] tracking-tightest text-ink"
         >
           naja<span className="font-normal text-signal">.</span>
         </p>
