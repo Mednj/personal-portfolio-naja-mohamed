@@ -1,0 +1,405 @@
+/* Expertise: a keyboard whose keys are the technologies, with a screen that says where each was used. */
+.kb-stage {
+  margin-top: 2rem;
+  background: none;
+  perspective: 1800px;
+}
+.kb {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  padding: 1rem;
+  border-radius: clamp(1.4rem, 2.4vw, 2.1rem);
+  background:
+    radial-gradient(50rem 26rem at 12% 0%, rgb(214 74 112 / 0.75), transparent),
+    linear-gradient(170deg, #7d1740, #4d0b26 70%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.4),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 0.55rem 0 #33061a,
+    0 0.6rem 0 1px rgb(255 255 255 / 0.12),
+    0 2.6rem 3rem -1.6rem rgb(30 0 12 / 0.7);
+}
+
+/* Screen */
+.kb-screen {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1rem;
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.08), transparent 38%),
+    #17060d;
+  box-shadow: inset 0 0.25rem 0.9rem rgb(0 0 0 / 0.8), 0 1px 0 rgb(255 255 255 / 0.22);
+  line-height: 1.4;
+}
+.kb-group {
+  font-size: 0.875rem;
+  color: rgb(var(--muted));
+}
+.kb-name {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: rgb(var(--accent));
+  overflow-wrap: anywhere;
+  animation: kb-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes kb-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+.kb-places > li {
+  animation: kb-in 0.45s calc(var(--i) * 0.06s) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.kb-places > li > * {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.08);
+  text-align: left;
+  transition: background-color 0.25s;
+}
+.kb-places > li > *:hover {
+  background: rgb(255 255 255 / 0.17);
+}
+.kb-places b {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 1rem;
+}
+.kb-places svg {
+  flex: none;
+  color: rgb(var(--accent));
+}
+.kb-places span {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.875rem;
+  color: rgb(var(--muted));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.kb-none {
+  font-size: 1rem;
+  color: rgb(var(--muted));
+}
+
+/* Keys */
+.kb-keys {
+  display: grid;
+  min-width: 0;
+  gap: 0.8rem;
+}
+.kb-row {
+  --top: #fff4ea;
+  --side: #cfa995;
+  --text: #3a0a1b;
+  min-width: 0;
+}
+.kb-row[data-group="1"] {
+  --top: #ffc199;
+  --side: #c26a3f;
+}
+.kb-row[data-group="2"] {
+  --top: #d3c8ff;
+  --side: #7f6cc4;
+}
+.kb-row[data-group="3"] {
+  --top: #ffb9cc;
+  --side: #c05a7c;
+}
+.kb-row[data-group="4"] {
+  --top: #ffdf9e;
+  --side: #c4913c;
+}
+.kb-row[data-group="5"] {
+  --top: #b9dbff;
+  --side: #5b8dc4;
+}
+.kb-row > p {
+  margin: 0 0 0.3rem 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: rgb(var(--muted));
+}
+.kb-row > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.key {
+  flex: var(--grow) 1 auto;
+  min-width: 3.4rem;
+  padding: 0 0.2rem 0.45rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.22), transparent 12% 88%, rgb(0 0 0 / 0.22)), var(--side);
+  box-shadow: 0 0.2rem 0.35rem rgb(20 0 8 / 0.6);
+  color: var(--text);
+  touch-action: manipulation;
+  transition: opacity 0.35s, filter 0.35s;
+}
+.key > span {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 45%, rgb(0 0 0 / 0.07)), var(--top);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.85), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: transform 0.16s cubic-bezier(0.3, 0.8, 0.4, 1), background-color 0.25s, box-shadow 0.25s;
+}
+.key:active > span,
+.key[aria-pressed="true"] > span {
+  transform: translateY(0.3rem);
+}
+.key[aria-pressed="true"] > span {
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 1.5rem 0.25rem var(--top);
+}
+.kb[data-filter="true"] .key:not([data-lit="true"]) {
+  opacity: 0.32;
+}
+.kb[data-filter="true"] .key[data-lit="true"] {
+  filter: drop-shadow(0 0 0.6rem var(--top));
+}
+@media (hover: hover) {
+  .key:hover > span {
+    transform: translateY(0.12rem);
+  }
+  .key:hover:active > span,
+  .key[aria-pressed="true"]:hover > span {
+    transform: translateY(0.3rem);
+  }
+}
+/* A wave runs over the keys when the keyboard comes into view. */
+[data-seen="true"] .key > span {
+  animation: kb-wave 0.5s calc(var(--n) * 28ms) ease-in-out;
+}
+@keyframes kb-wave {
+  45% {
+    transform: translateY(0.35rem);
+    filter: brightness(1.25);
+  }
+}
+
+/* Search and places */
+.kb-foot {
+  display: grid;
+  min-width: 0;
+  gap: 0.9rem;
+}
+.kb-filter {
+  min-width: 0;
+}
+.kb-filter > span {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: rgb(var(--muted));
+}
+.kb-filter > div {
+  display: flex;
+  gap: 0.4rem;
+}
+.kb-filter button {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.11);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  transition: background-color 0.25s, color 0.25s;
+}
+.kb-filter button:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+.kb-filter button[aria-pressed="true"] {
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+}
+
+/* Phones and tablets: the screen stays in sight above the keys, and its places slide sideways. */
+@media (max-width: 1199px) {
+  .kb-screen {
+    position: sticky;
+    z-index: 2;
+    top: 4.6rem;
+    height: 13.4rem;
+    box-shadow: inset 0 0.25rem 0.9rem rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.14), 0 0.9rem 1.4rem -0.4rem rgb(30 0 12 / 0.75);
+  }
+  .kb-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .kb-places {
+    display: flex;
+    flex: 1;
+    gap: 0.5rem;
+    min-height: 0;
+    margin: 0.7rem -1rem 0;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scroll-padding: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .kb-places > li {
+    flex: 0 0 min(86%, 20rem);
+    scroll-snap-align: start;
+  }
+  .kb-places span {
+    -webkit-line-clamp: 4;
+  }
+  .kb-places > li:only-child {
+    flex-basis: 100%;
+  }
+  .kb-none {
+    margin-top: 0.7rem;
+  }
+  .kb-filter > div {
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+/* A phone on its side is too low to keep the screen in place. */
+@media (max-width: 1199px) and (max-height: 520px) {
+  .kb-screen {
+    position: relative;
+    top: 0;
+  }
+}
+@media (min-width: 640px) {
+  .kb {
+    padding: 1.5rem;
+  }
+  .key > span {
+    min-height: 3.1rem;
+  }
+}
+@media (min-width: 1200px) {
+  .kb {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 1.25rem 1.5rem;
+    transform: rotateX(calc(3deg - var(--ty, 0) * 2.5deg)) rotateY(calc(var(--tx, 0) * 2.5deg));
+    transition: transform 0.4s ease-out;
+  }
+  .kb-screen {
+    /* Room for four places, so the keyboard keeps its size. */
+    height: 0;
+    min-height: 100%;
+    padding: 1.25rem;
+  }
+  .kb-places {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+  }
+  .kb-places > li > * {
+    padding-block: 0.5rem;
+  }
+  .kb-screen:is([data-places="1"], [data-places="2"], [data-places="3"]) .kb-places span {
+    font-size: 0.9375rem;
+    -webkit-line-clamp: 5;
+  }
+  /* The name again, large and faint, where few places leave the screen empty */
+  .kb-screen:not([data-places="3"], [data-places="4"])::before {
+    content: attr(data-name);
+    position: absolute;
+    bottom: -0.12em;
+    left: 1rem;
+    font-size: 8.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: rgb(var(--accent) / 0.1);
+    pointer-events: none;
+  }
+  .kb-places {
+    position: relative;
+    z-index: 1;
+  }
+  .kb-places > li {
+    border-radius: 0.75rem;
+    background: #17060d;
+  }
+  .kb-none {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+  .kb-keys {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2.4fr);
+    gap: 0.75rem 1.1rem;
+  }
+  .kb-row {
+    grid-column: 1 / -1;
+  }
+  .kb-row[data-group="1"] {
+    grid-column: 1;
+  }
+  .kb-row[data-group="5"] {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .kb-row > div {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .key {
+    flex: var(--grow) 1 0;
+    min-width: min-content;
+  }
+  .key > span {
+    min-height: 3.5rem;
+    padding-inline: 0.3rem;
+    font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+  }
+  .kb-foot {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 1.5rem;
+  }
+  .kb-foot > :first-child {
+    align-self: start;
+  }
+  .kb-filter {
+    display: flex;
+    gap: 0.9rem;
+  }
+  .kb-filter > span {
+    flex: none;
+    margin: 0;
+    line-height: 2.5rem;
+  }
+  .kb-filter > div {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb {
+    transform: none;
+  }
+}

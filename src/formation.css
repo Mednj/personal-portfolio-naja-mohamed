@@ -1,0 +1,507 @@
+/* Education: student badges hanging from a rail of years, then engraved certificates. */
+.badges {
+  --rail: 3.4rem;
+  position: relative;
+  margin-top: 2rem;
+  padding: 0 1.25rem 1.5rem;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  background:
+    radial-gradient(46rem 30rem at 12% 0%, #ffe3c9, transparent),
+    radial-gradient(50rem 34rem at 100% 100%, #e0587d, transparent),
+    linear-gradient(150deg, #ffbf97, #ef8a72);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  color: #2d0817;
+}
+.badges [data-school="cpge"] {
+  --tone: #6a52c8;
+  --deep: #4a35a0;
+}
+.badges [data-school="emsi"] {
+  --tone: #2c78c9;
+  --deep: #1c5698;
+}
+.badges [data-school="polytech"] {
+  --tone: #9e1642;
+  --deep: #6b1030;
+}
+.badges-rail {
+  display: none;
+}
+.badges > ol {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.badges > ol > li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.badge {
+  position: relative;
+  width: min(100%, 19rem);
+  padding-top: 4.2rem;
+  transform: rotate(var(--swing, 0deg));
+  transform-origin: 50% 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+/* Two strands meet in a metal clip */
+.badge-strap {
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  width: 1.5rem;
+  height: 4.6rem;
+  margin-left: -0.75rem;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.25), transparent 30% 70%, rgb(0 0 0 / 0.25)),
+    repeating-linear-gradient(-55deg, transparent 0 0.55rem, rgb(255 255 255 / 0.2) 0.55rem 0.8rem),
+    var(--tone);
+}
+.badge-strap::after {
+  content: "";
+  position: absolute;
+  bottom: -0.95rem;
+  left: 50%;
+  width: 1.15rem;
+  height: 1.7rem;
+  margin-left: -0.575rem;
+  border: 3px solid #d9d4d8;
+  border-radius: 0.4rem;
+  background: linear-gradient(90deg, #fff, #a9a2a8);
+  box-shadow: 0 2px 4px rgb(45 8 23 / 0.4);
+}
+.badge-card {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #fffaf5;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9), 0 1.6rem 2.2rem -1rem rgb(80 6 28 / 0.6);
+}
+.badge-art {
+  display: block;
+  width: 100%;
+  background:
+    radial-gradient(12rem 8rem at 85% 0%, rgb(255 255 255 / 0.3), transparent),
+    linear-gradient(140deg, var(--tone), var(--deep));
+  fill: none;
+  stroke: rgb(255 255 255 / 0.85);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.badge-art text {
+  fill: #fff;
+  stroke: none;
+  font-size: 17px;
+  font-style: italic;
+}
+.badge-node {
+  fill: var(--deep);
+}
+.badge-flow {
+  stroke: #ffcfa8;
+  stroke-width: 5;
+  stroke-dasharray: 7 93;
+  animation: badge-flow 3.2s linear infinite;
+}
+@keyframes badge-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+.badge-body {
+  padding: 0.95rem 1.15rem 1.15rem;
+}
+.badge-period {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tone);
+}
+.badge-period span {
+  padding: 0.15rem 0.7rem;
+  border-radius: 99px;
+  background: var(--tone);
+  color: #fff;
+  font-size: 0.875rem;
+}
+.badge h3 {
+  margin-top: 0.3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  hyphens: manual;
+}
+.badge-school {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed rgb(45 8 23 / 0.3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.badge-logo img {
+  width: auto;
+  max-width: 8rem;
+  height: 2.6rem;
+  border-radius: 0.3rem;
+  pointer-events: none;
+}
+/* The working years: a tag threaded on the strap */
+.badges > ol > .badges-work {
+  --tone: #9e1642;
+  z-index: 1;
+  padding-top: 1.6rem;
+  background: linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.12)) top / 1.5rem 1.6rem no-repeat, linear-gradient(var(--tone), var(--tone)) top / 1.5rem 1.6rem no-repeat;
+}
+.badges-work a {
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.9rem;
+  background: rgb(255 250 245 / 0.94);
+  box-shadow: 0 0.8rem 1.2rem -0.7rem rgb(80 6 28 / 0.6);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: center;
+  transition: background-color 0.3s;
+}
+.badges-work a:hover {
+  background: #fff;
+}
+.badges-work span {
+  display: block;
+}
+
+/* Certificates */
+.certs {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.cert {
+  --tone: 122 20 56;
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 11.5rem;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.6rem 1.6rem 1.35rem;
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(34rem 20rem at 100% 0%, rgb(var(--tone) / 0.13), transparent),
+    #fff8f0;
+  box-shadow: 0 1px 2px rgb(45 8 23 / 0.2), 0 1.4rem 2rem -1.3rem rgb(45 8 23 / 0.55);
+  color: #2d0817;
+  line-height: 1.3;
+  perspective: 900px;
+}
+a.cert {
+  transform: perspective(900px) rotateX(calc(var(--ty, 0) * -3deg)) rotateY(calc(var(--tx, 0) * 3deg));
+  transition: transform 0.35s ease-out, box-shadow 0.35s;
+}
+a.cert:hover {
+  box-shadow: 0 1px 2px rgb(45 8 23 / 0.2), 0 2rem 2.4rem -1.2rem rgb(45 8 23 / 0.6);
+}
+a.cert:focus-visible {
+  outline: 3px solid rgb(var(--signal));
+  outline-offset: 3px;
+}
+/* Engraved double frame */
+.cert::before {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  border: 3px double rgb(var(--tone) / 0.5);
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+.cert[data-seal="google"] {
+  --tone: 44 96 190;
+}
+.cert[data-seal="meta"] {
+  --tone: 104 72 196;
+}
+.cert[data-seal="honoris"] {
+  --tone: 178 88 24;
+}
+.cert[data-seal="ibm"] {
+  --tone: 158 22 66;
+}
+.cert-seal {
+  position: absolute;
+  right: -2rem;
+  bottom: -2.6rem;
+  width: 9.5rem;
+  height: 9.5rem;
+  fill: none;
+  stroke: rgb(var(--tone));
+  stroke-width: 0.45;
+  opacity: 0.62;
+  transform: rotate(calc(var(--tx, 0) * 14deg));
+  transition: transform 0.6s ease-out;
+}
+/* Foil: a band of colours that slides with the pointer */
+.cert-foil {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 40%, rgb(255 170 120 / 0.38) 45%, rgb(255 255 255 / 0.9) 49%, rgb(190 160 255 / 0.4) 53%, rgb(255 130 170 / 0.26) 56%, transparent 61%);
+  transform: translateX(calc(var(--gx, -1.9) * 32%));
+  transition: transform 0.4s ease-out;
+  pointer-events: none;
+}
+[data-seen="true"] > .cert-foil {
+  animation: cert-foil 1.6s 0.2s cubic-bezier(0.4, 0, 0.3, 1);
+}
+@keyframes cert-foil {
+  from {
+    transform: translateX(-60%);
+  }
+  to {
+    transform: translateX(60%);
+  }
+}
+.cert > span:not(.cert-foil) {
+  position: relative;
+}
+.cert-issuer {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(var(--tone));
+}
+.cert-title {
+  max-width: 21ch;
+  margin-top: 0.35rem;
+  font-size: 1.3125rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  font-weight: 700;
+}
+.cert-link svg {
+  transition: transform 0.3s;
+}
+a.cert:hover .cert-link svg {
+  transform: translate(2px, -2px);
+}
+/* In preparation: only the outline is drawn */
+.cert[data-open] {
+  background: none;
+  box-shadow: none;
+  color: rgb(var(--ink));
+}
+.cert[data-open]::before {
+  inset: 0;
+  border: 2px dashed rgb(var(--signal) / 0.6);
+  border-radius: 0.9rem;
+}
+.cert[data-open] .cert-foil {
+  display: none;
+}
+.cert[data-open] .cert-issuer {
+  color: rgb(var(--signal));
+}
+.cert[data-open] .cert-seal {
+  stroke: rgb(var(--signal));
+  stroke-dasharray: 1.6 2.2;
+  opacity: 0.4;
+}
+.cert-text {
+  max-width: 44ch;
+  margin: 0.8rem 0 1.1rem;
+  line-height: 1.55;
+  color: rgb(var(--muted));
+}
+.cert-state {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.2rem 0.85rem;
+  border-radius: 99px;
+  background: rgb(var(--signal));
+  color: rgb(var(--paper));
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .certs > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* Tablets and up: side by side under the rail */
+@media (min-width: 700px) {
+  .badges {
+    padding-bottom: 2.25rem;
+  }
+  .badges-rail {
+    position: relative;
+    display: block;
+    height: 0.8rem;
+  }
+  .badges-rail::after {
+    content: "";
+    position: absolute;
+    right: -3.5rem;
+    bottom: 0;
+    left: -3.5rem;
+    height: 0.8rem;
+    background: linear-gradient(#fff, #b7a5ac 45%, #7f6a73);
+    box-shadow: 0 0.5rem 0.7rem -0.2rem rgb(80 6 28 / 0.4);
+  }
+  .badges-year,
+  .badges-rail > i {
+    display: none;
+  }
+  .badges > ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .badges > ol > li {
+    grid-row: 1;
+  }
+  .badges > ol > li[data-school="cpge"] {
+    grid-column: 1;
+  }
+  .badges > ol > li[data-school="emsi"] {
+    grid-column: 2;
+  }
+  .badges > ol > li[data-school="polytech"] {
+    grid-column: 3;
+  }
+  .badges > ol > .badges-work {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding: 0;
+    background: none;
+  }
+  .badge {
+    cursor: grab;
+  }
+  .badge:active {
+    cursor: grabbing;
+  }
+  .badge-strap {
+    top: 0;
+    height: 4.1rem;
+  }
+  .badge h3 {
+    min-height: 3.3em;
+    font-size: clamp(1.2rem, 2.1vw, 1.5rem);
+  }
+  .badge-school {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 1200px) {
+  .badges {
+    padding: 0 3.25rem 1.75rem;
+  }
+  .badges-rail {
+    height: 4.6rem;
+  }
+  .badges-year,
+  .badges-rail > i {
+    display: block;
+  }
+  .badges-year {
+    position: absolute;
+    top: 1.1rem;
+    left: var(--from);
+    transform: translateX(-50%);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .badges-year::after {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    height: 1.4rem;
+    border-left: 1.5px solid rgb(45 8 23 / 0.35);
+  }
+  .badges-rail > i {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: var(--from);
+    width: var(--to);
+    height: 0.8rem;
+    background: linear-gradient(rgb(255 255 255 / 0.55), transparent 50%), var(--tone, #2d0817);
+  }
+  .badges > ol {
+    position: relative;
+    display: block;
+    height: 27rem;
+  }
+  .badges > ol > li {
+    position: absolute;
+    top: 0;
+    --w: min(17.5rem, 24.5%);
+    left: calc(var(--hang) - var(--w) / 2);
+    width: var(--w);
+  }
+  .badges > ol > li[data-school="cpge"] {
+    --hang: 15%;
+  }
+  .badges > ol > li[data-school="emsi"] {
+    --hang: 50%;
+  }
+  .badges > ol > li[data-school="polytech"] {
+    --hang: 91.5%;
+  }
+  .badge {
+    padding-top: 5.2rem;
+  }
+  .badge h3 {
+    font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  }
+  .badge-school {
+    flex-wrap: nowrap;
+  }
+  .badge-logo {
+    flex: none;
+  }
+  .badge-strap {
+    height: 5rem;
+  }
+  .badges > ol > .badges-work {
+    --hang: 70.75%;
+    top: 0;
+    width: 9rem;
+    left: calc(var(--hang) - 4.5rem);
+    padding-top: 3rem;
+    background: linear-gradient(#2d0817, #2d0817) top / 2px 3rem no-repeat;
+  }
+  .badges-work a {
+    text-align: left;
+  }
+  .badges-work b {
+    display: block;
+  }
+  .certs {
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+  .certs > li:first-child {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+}

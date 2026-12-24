@@ -1,0 +1,186 @@
+/* Engineering notes: cards that turn over. On a phone they slide sideways, on a desktop they form a grid. */
+.notes > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+.notes h4 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.notes > header > p {
+  font-size: 0.9375rem;
+  color: rgb(var(--muted));
+}
+.notes > header > button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid rgb(var(--line) / 0.25);
+  border-radius: 99px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: border-color 0.25s, color 0.25s;
+}
+.notes > header > button:hover {
+  border-color: rgb(var(--signal));
+  color: rgb(var(--signal));
+}
+.notes > ul {
+  display: flex;
+  gap: 0.8rem;
+  margin: 0.4rem -1.25rem 0;
+  padding: 0.6rem 1.25rem 1.6rem;
+  overflow-x: auto;
+  scroll-padding: 1.25rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.notes > ul::-webkit-scrollbar {
+  display: none;
+}
+.notes > ul > li {
+  flex: 0 0 min(78%, 18rem);
+  scroll-snap-align: start;
+}
+.note {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25rem;
+  text-align: left;
+  perspective: 1100px;
+}
+.note:focus-visible {
+  outline: 3px solid rgb(var(--signal));
+  outline-offset: 4px;
+}
+.note-in {
+  display: grid;
+  height: 100%;
+  min-height: 14.5rem;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.note[aria-expanded="true"] .note-in {
+  transform: rotateY(180deg);
+}
+.note-front,
+.note-back {
+  position: relative;
+  display: flex;
+  grid-area: 1 / 1;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 1.2rem 1.6rem -1.1rem rgb(30 0 12 / 0.6);
+}
+.note-front {
+  --a: #5b74ea;
+  --b: #28348c;
+  justify-content: space-between;
+  gap: 1rem;
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.2), transparent 40%),
+    linear-gradient(150deg, var(--a), var(--b));
+  color: #fff;
+}
+.notes [style*="--n"]:nth-child(3n + 2) .note-front {
+  --a: #8a6be6;
+  --b: #44288f;
+}
+.notes [style*="--n"]:nth-child(3n) .note-front {
+  --a: #b8457f;
+  --b: #5d1140;
+}
+.notes[data-set="deals"] .note-front {
+  --a: #f0794f;
+  --b: #9e2b33;
+}
+.notes[data-set="deals"] [style*="--n"]:nth-child(3n + 2) .note-front {
+  --a: #c42f5d;
+  --b: #6b1030;
+}
+.notes[data-set="deals"] [style*="--n"]:nth-child(3n) .note-front {
+  --a: #8f3f8a;
+  --b: #45164f;
+}
+.note-front > span {
+  position: relative;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.note-ghost {
+  position: absolute;
+  top: -1.2rem;
+  right: -1.8rem;
+  width: 9.5rem;
+  height: 9.5rem;
+  opacity: 0.24;
+  transform: rotate(12deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.note-back {
+  gap: 0.5rem;
+  background: #fff4ea;
+  box-shadow: inset 0 0 0 1px rgb(45 8 23 / 0.12), 0 1.2rem 1.6rem -1.1rem rgb(30 0 12 / 0.6);
+  color: #2d0817;
+  font-size: 1rem;
+  line-height: 1.45;
+  transform: rotateY(180deg);
+}
+.note-back > b {
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  color: #9e1642;
+}
+@media (hover: hover) {
+  .note:hover .note-in {
+    transform: rotateY(-9deg) translateY(-4px);
+  }
+  .note[aria-expanded="true"]:hover .note-in {
+    transform: rotateY(172deg) translateY(-4px);
+  }
+  .note:hover .note-ghost {
+    transform: rotate(-4deg) scale(1.12);
+  }
+}
+@media (min-width: 640px) {
+  .notes > ul {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+    scroll-padding: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .notes > header > button {
+    margin-left: auto;
+  }
+  .notes > ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-inline: 0;
+    padding: 1rem 0 0;
+    overflow: visible;
+  }
+  .notes[data-set="incident"] > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .notes[data-set="incident"] .note-in {
+    min-height: 12rem;
+  }
+}
