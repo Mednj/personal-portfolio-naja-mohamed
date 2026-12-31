@@ -1,8 +1,9 @@
-import { Bot, Container, DatabaseBackup, FileCheck2, FileWarning, Fingerprint, History, type LucideIcon, Radar, RefreshCw, Rocket, Send, Stethoscope, TriangleAlert, Users, Workflow } from "lucide-react";
+import { HandCoins, BookCheck, Bot, BrainCog, Container, DatabaseBackup, FileCheck2, FileWarning, FileSignature, Fingerprint, FlaskConical, History, MoonStar, type LucideIcon, Radar, RefreshCw, Rocket, Route, Send, Stethoscope, TriangleAlert, Undo2, Users, Workflow } from "lucide-react";
 import { type CSSProperties, useState } from "react";
 
 const icons = {
-  incident: [Workflow, FileCheck2, Fingerprint, History, Container, Bot],
+  guard: [BrainCog, FileSignature, MoonStar, Undo2, Route, HandCoins, BookCheck, FlaskConical],
+  incident: [Workflow, FileCheck2, FileSignature, Fingerprint, FlaskConical, History, MoonStar, Container, Bot],
   deals: [Radar, Users, Send, Stethoscope, FileWarning, DatabaseBackup, Rocket, TriangleAlert],
 } satisfies Record<string, LucideIcon[]>;
 

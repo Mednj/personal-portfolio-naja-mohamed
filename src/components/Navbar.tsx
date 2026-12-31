@@ -8,13 +8,16 @@ import { ThemeToggle } from "./motion/ThemeToggle";
 const languages = ["fr", "en"] as const;
 
 type NavbarProps = {
+  /** True once every section is on the page. */
+  ready: boolean;
   language: Language;
   onLanguageChange: (language: Language) => void;
 };
 
-export function Navbar({ language, onLanguageChange }: NavbarProps) {
+export function Navbar({ ready, language, onLanguageChange }: NavbarProps) {
   const ui = portfolio[language].ui;
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
   const menuButton = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -33,6 +36,21 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // The section under the middle of the screen is marked in the menu.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const href = `#${entry.target.id}`;
+          setCurrent((was) => (entry.isIntersecting ? href : was === href ? "" : was));
+        }
+      },
+      { rootMargin: "-45% 0px -55% 0px" },
+    );
+    document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [ready]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -62,7 +80,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 text-ink transition-[background-color,border-color] duration-500 ${
-        scrolled || open ? `border-b hairline ${open ? "bg-paper" : "bg-paper/90 backdrop-blur-md"}` : "field nav-on-hero border-b border-transparent"
+        scrolled || open ? `border-b hairline ${open ? "bg-paper" : "bg-paper"}` : "field nav-on-hero border-b border-transparent"
       }`}
     >
       <nav className="shell flex h-16 items-center justify-between gap-6">
@@ -73,13 +91,13 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
           <span className="text-base font-bold tracking-tight max-sm:sr-only">Mohamed Naja</span>
         </a>
 
-        <ol className="hidden items-center gap-7 lg:flex">
+        <ol className="nav-links hidden items-center lg:flex">
           {navItems[language].map((item) => (
-            <li key={item.href}>
+            <li key={item.href} data-current={current === item.href}>
               {item.href === "#contact" ? (
                 <ContactMenu language={language} label={item.label} />
               ) : (
-                <a href={item.href} className="text-base">
+                <a href={item.href} className="text-base" aria-current={current === item.href ? "true" : undefined}>
                   <span className="link-underline">{item.label}</span>
                 </a>
               )}
@@ -119,6 +137,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
             <li key={item.href} className="border-b hairline">
               <a
                 href={item.href}
+                aria-current={current === item.href ? "true" : undefined}
                 onClick={() => setOpen(false)}
                 className="flex items-baseline justify-between py-3 text-[clamp(2.2rem,10vw,4rem)] font-bold leading-none tracking-tightest"
               >

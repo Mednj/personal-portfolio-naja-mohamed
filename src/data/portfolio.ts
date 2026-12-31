@@ -10,19 +10,17 @@ export const phone = { label: "+33 7 45 50 11 92", href: "tel:+33745501192" };
 
 export const navItems = {
   en: [
+    { label: "Profile & education", href: "#about" },
     { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#projects" },
-    { label: "Profile", href: "#about" },
     { label: "Expertise", href: "#skills" },
-    { label: "Education", href: "#education" },
+    { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
   fr: [
+    { label: "Profil et formation", href: "#about" },
     { label: "Expérience", href: "#experience" },
-    { label: "Projets", href: "#projects" },
-    { label: "Profil", href: "#about" },
     { label: "Expertise", href: "#skills" },
-    { label: "Formation", href: "#education" },
+    { label: "Projets", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
 };
@@ -71,27 +69,20 @@ export const portfolio = {
       allRights: "All rights reserved.",
       builtWith: "Designed and built in Lyon.",
     },
-    hero: {
-      stats: [
-        ["02", "Years in production banking"],
-        ["04", "International bank programmes"],
-        ["05", "Countries, Morocco included"],
-      ],
-    },
     about: {
-      eyebrow: "Profile",
+      eyebrow: "Profile & education",
       title: "Software engineering grounded in *production*.",
       lead:
         "At HPS, a payment software company, I worked on critical payment systems for international banks: Java and Spring Boot services, Kafka pipelines, API integrations and production incident analysis.",
       paragraphs: [
         "I care about the parts of a system that only show up when things go wrong: traceability, contracts between services, safe migrations and the ability to explain exactly what happened to a transaction.",
-        "I am completing an M2 MIAGE at Polytech Lyon, and I run my own self-hosted projects end to end, from deployment to monitoring and recovery. I use AI tools in my daily work, always with code review, tests and validation.",
+        "I am completing a master’s degree at Polytech Lyon, and I run my own self-hosted projects end to end, from deployment to monitoring and recovery.",
       ],
       facts: [
         ["Focus", "Cloud & distributed software systems"],
         ["Domain", "Payments, fintech & banking"],
         ["Languages", "French, English, Arabic"],
-        ["Based in", "Lyon, France"],
+        ["AI tools, every day", "Always with review and tests"],
       ],
     },
     experienceIntro: {
@@ -168,11 +159,12 @@ export const portfolio = {
       },
     ],
     skillsIntro: {
+      certTitle: "Certifications",
       eyebrow: "Expertise",
       short: [
-        { group: "Core engineering", items: "Java, Spring Boot, Kafka, SQL", used: "Two years on banking payments at HPS, and the incident platform." },
+        { group: "Core engineering", items: "Java, Spring Boot, Kafka, SQL", used: "Two years on banking payments at HPS, then Agent Pay Guard and the incident platform." },
         { group: "Delivery and reliability", items: "Docker, Kubernetes, CI/CD, observability", used: "Jenkins on all four HPS missions, Kubernetes on the ABSA migration, and my own home server." },
-        { group: "Product work", items: "Python, FastAPI, Angular, TypeScript", used: "JobWatcher, PS5 Deals Watcher and the incident platform." },
+        { group: "Product work", items: "Python, FastAPI, Angular, TypeScript", used: "The incident platform, PS5 Deals Watcher and JobWatcher." },
       ],
       title: "A backend toolkit for systems that *cannot* go down.",
       search: {
@@ -185,11 +177,6 @@ export const portfolio = {
         light: "Light up the keys used at:",
         everyday: "Part of the everyday toolkit.",
       },
-    },
-    educationIntro: {
-      eyebrow: "Education",
-      title: "Computer science foundations, backed by *cloud* certifications.",
-      certTitle: "Certifications",
     },
     projects: {
       eyebrow: "Projects",
@@ -295,27 +282,20 @@ export const portfolio = {
       allRights: "Tous droits réservés.",
       builtWith: "Conçu et développé à Lyon.",
     },
-    hero: {
-      stats: [
-        ["02", "Ans en production bancaire"],
-        ["04", "Programmes bancaires internationaux"],
-        ["05", "Pays, Maroc compris"],
-      ],
-    },
     about: {
-      eyebrow: "Profil",
+      eyebrow: "Profil et formation",
       title: "Une pratique du logiciel ancrée dans la *production*.",
       lead:
         "Chez HPS, éditeur de logiciels de paiement, j’ai travaillé sur des systèmes de paiement critiques pour des banques internationales : services Java et Spring Boot, pipelines Kafka, intégrations API et analyse d’incidents de production.",
       paragraphs: [
         "Je m’intéresse aux parties d’un système qui n’apparaissent que lorsque quelque chose casse : traçabilité, contrats entre services, migrations sûres et capacité à expliquer précisément ce qui est arrivé à une transaction.",
-        "Je termine un M2 MIAGE à Polytech Lyon et j’exploite mes propres projets auto-hébergés de bout en bout, du déploiement au monitoring et à la restauration. J’utilise des outils d’IA au quotidien, toujours avec revue de code, tests et validation.",
+        "Je termine un M2 MIAGE à Polytech Lyon et j’exploite mes propres projets auto-hébergés de bout en bout, du déploiement au monitoring et à la restauration.",
       ],
       facts: [
         ["Spécialité", "Logiciel cloud et systèmes distribués"],
         ["Domaine", "Paiements, fintech et banque"],
         ["Langues", "Français, anglais, arabe"],
-        ["Basé à", "Lyon, France"],
+        ["L’IA au quotidien", "Toujours avec revue et tests"],
       ],
     },
     experienceIntro: {
@@ -392,11 +372,12 @@ export const portfolio = {
       },
     ],
     skillsIntro: {
+      certTitle: "Certifications",
       eyebrow: "Expertise",
       short: [
-        { group: "Cœur de métier", items: "Java, Spring Boot, Kafka, SQL", used: "Deux ans sur les paiements bancaires chez HPS, et la plateforme d’incidents." },
+        { group: "Cœur de métier", items: "Java, Spring Boot, Kafka, SQL", used: "Deux ans sur les paiements bancaires chez HPS, puis Agent Pay Guard et la plateforme d’incidents." },
         { group: "Livraison et fiabilité", items: "Docker, Kubernetes, CI/CD, observabilité", used: "Jenkins sur les quatre missions HPS, Kubernetes sur la migration ABSA, et mon propre serveur." },
-        { group: "Produits", items: "Python, FastAPI, Angular, TypeScript", used: "JobWatcher, PS5 Deals Watcher et la plateforme d’incidents." },
+        { group: "Produits", items: "Python, FastAPI, Angular, TypeScript", used: "La plateforme d’incidents, PS5 Deals Watcher et JobWatcher." },
       ],
       title: "Une boîte à outils backend pour des systèmes qui ne *peuvent* pas tomber.",
       search: {
@@ -409,11 +390,6 @@ export const portfolio = {
         light: "Allumer les touches de :",
         everyday: "Fait partie de la boîte à outils du quotidien.",
       },
-    },
-    educationIntro: {
-      eyebrow: "Formation",
-      title: "Des bases solides en informatique, complétées par des certifications *cloud*.",
-      certTitle: "Certifications",
     },
     projects: {
       eyebrow: "Projets",
@@ -523,7 +499,7 @@ export const dealWatcherStack = ["Python", "FastAPI", "SQLite", "Docker Compose"
 export const education = {
   en: [
     {
-      title: "M2 MIAGE",
+      title: "Master’s degree in Computer Science and Management",
       school: "Polytech Lyon",
       logo: "polytech",
       period: "2026–2027",
@@ -535,8 +511,8 @@ export const education = {
       period: "2020–2024",
     },
     {
-      title: "CPGE Maths Physique",
-      school: "Classe prépa Marrakech",
+      title: "Preparatory classes in Maths and Physics",
+      school: "CPGE, Marrakech",
       logo: "cpge",
       period: "2017–2020",
     },
@@ -610,7 +586,7 @@ export const dealWatcher = {
   en: {
     eyebrow: "Automation & self-hosting",
     title: "PS5 Deals Watcher",
-    description: "A self-hosted service that watches physical PS5 game offers on four French marketplaces against personal budgets and sends relevant matches to Telegram. Separate containers handle the dashboard, the checks, the monitoring and the backups.",
+    description: "A self-hosted service that watches four French marketplaces against personal budgets and sends good prices to Telegram. Built for PS5 games, it now follows any product, and its offers can feed Agent Pay Guard. Separate containers handle the dashboard, the checks, the monitoring and the backups.",
     // One per highlight, and a last one answered by the note.
     questions: [
       "Where does it look?",
@@ -638,7 +614,7 @@ export const dealWatcher = {
   fr: {
     eyebrow: "Automatisation & auto-hébergement",
     title: "PS5 Deals Watcher",
-    description: "Un service auto-hébergé qui surveille les offres de jeux PS5 physiques sur quatre sites français, selon des budgets personnalisés, et envoie les résultats pertinents sur Telegram. Des conteneurs séparés gèrent le tableau de bord, les vérifications, la surveillance et les sauvegardes.",
+    description: "Un service auto-hébergé qui surveille quatre sites français selon des budgets personnalisés et envoie les bons prix sur Telegram. Né pour les jeux PS5, il suit maintenant n’importe quel produit, et ses offres peuvent alimenter Agent Pay Guard. Des conteneurs séparés gèrent le tableau de bord, les vérifications, la surveillance et les sauvegardes.",
     // One per highlight, and a last one answered by the note.
     questions: [
       "Où cherche-t-il ?",
@@ -679,8 +655,8 @@ export const cloudPractice = {
 };
 export const jobWatcher = {
   en: {
-    eyebrow: "Job search automation & reliability",
-    description: "A self-hosted job monitoring platform that brings selected French job sources into one dashboard and sends each match to the user's own Telegram bot. Claude answers questions about the offers, recruiters' replies update the applications, and the app calls for help when scanning stops.",
+    eyebrow: "Monitoring & reliability",
+    description: "A multi-user platform that watches French job boards around the clock and sends each match to the user's own Telegram bot. The hard part is reliability: every check is logged, known faults repair themselves, and the app calls for help when scanning stops.",
     highlights: [
       "Private accounts with individual searches, job history and Telegram settings, alerts switched on or off per search, and password reset by email.",
       "Searches across job boards and 28 selectable employer career sites, filtered by keywords, location, contract and experience, with duplicates removed between boards.",
@@ -780,8 +756,8 @@ export const jobWatcher = {
     },
   },
   fr: {
-    eyebrow: "Automatisation de la recherche d'emploi & fiabilité",
-    description: "Une plateforme auto-hébergée de veille d'offres d'emploi en France, qui centralise plusieurs sources dans un tableau de bord et envoie chaque offre pertinente au bot Telegram de l'utilisateur. Claude répond aux questions sur les offres, les réponses des recruteurs mettent à jour les candidatures, et l'application appelle à l'aide quand la recherche s'arrête.",
+    eyebrow: "Surveillance & fiabilité",
+    description: "Une plateforme multi-utilisateur qui surveille des sites d'emploi français en continu et envoie chaque résultat au bot Telegram de son utilisateur. Le vrai sujet est la fiabilité : chaque vérification est enregistrée, les pannes connues se réparent seules, et l'application appelle à l'aide quand la surveillance s'arrête.",
     highlights: [
       "Comptes privés avec recherches, historique des offres et paramètres Telegram individuels, alertes activables par recherche et mot de passe réinitialisable par e-mail.",
       "Recherches sur les sites d'emploi et les pages carrière de 28 employeurs au choix, filtrées par mots-clés, lieu, contrat et expérience, sans doublons d'un site à l'autre.",

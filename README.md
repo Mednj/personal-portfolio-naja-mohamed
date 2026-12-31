@@ -9,10 +9,13 @@ Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud
 ## Highlights
 
 - Opens on three real projects running on screen, on a single burgundy colour block with an apricot accent
-- Playable JobWatcher demo: pick or write a job title and follow it through matching, the Telegram alert and Claude's answer. `src/lib/jobMatch.ts` is a port of the app's own matching rules; the offers are fictional and Claude's answers are simulated
+- Playable Agent Pay Guard demo: a visitor sets a budget, approves or refuses, and follows an AI agent's purchase through a small animated world, up to the response code. `src/data/guard.ts` holds the scenarios, with the limits and codes of the real app
+- Film of Agent Pay Guard (`GuardFilm.tsx`), from the project's own repository: loaded only when the visitor comes near it, with chapters and French captions
+- Wall of the 26 attacks that Agent Pay Guard's test suite replays, and a fan of real screenshots
+- Playable JobWatcher demo, inside its closed detail: pick or write a job title and follow it through matching, the Telegram alert and Claude's answer. `src/lib/jobMatch.ts` is a port of the app's own matching rules; the offers are fictional and Claude's answers are simulated
 - French and English versions, light and dark themes (both remembered in `localStorage`)
 - Experience shown as an expandable index of client programmes, with official client and employer logos
-- Case studies for three personal projects, with real screenshots and animated architecture diagrams: AI Incident & Log Investigation Platform, JobWatcher and PS5 Deals Watcher
+- Case studies for four personal projects, with real screenshots: Agent Pay Guard (the main one), AI Incident & Log Investigation Platform, PS5 Deals Watcher and JobWatcher
 - Experience as a map: each client mission flies out from HPS and plays its own illustrated scene
 - Line-engraved portrait that reveals the photo, JobWatcher view that comes apart into eight illustrated parts, live Lyon clock and scroll reveals, with motion disabled for visitors who prefer reduced motion
 - Self-hosted fonts and WebP images, link-preview card (Open Graph and Twitter tags) and a downloadable CV
@@ -54,11 +57,13 @@ npm run dev       # http://127.0.0.1:5173
 │   └── favicon.svg
 ├── src/
 │   ├── data/portfolio.ts    # Site copy, in French and English
-│   ├── data/showcase.ts     # Copy and offers for the opening screen and the demo
-│   ├── pages/App.tsx        # Page sections: hero, experience, projects, profile, expertise, education, contact
+│   ├── data/showcase.ts     # Copy for the opening screen, the project overview and the demo
+│   ├── data/guard.ts        # Agent Pay Guard: copy, scenarios and attacks
+│   ├── pages/App.tsx        # Page sections: hero, profile and education, experience, expertise and certifications, projects, contact
 │   ├── components/          # Navbar, section header, links, clock, rich text
 │   ├── lib/useReveal.ts     # Scroll-reveal hook
-│   ├── showcase.css         # Opening screen and demo
+│   ├── showcase.css         # Colour block, opening text and JobWatcher demo
+│   ├── me.css               # Opening portrait and profile tiles
 │   ├── styles.css           # Theme variables, fonts and global styles
 │   └── assets/              # Portrait, project screenshots, logos
 └── tailwind.config.js       # Colour tokens, font families, animations
