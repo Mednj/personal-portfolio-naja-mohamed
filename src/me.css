@@ -237,13 +237,11 @@
 }
 .path > li {
   position: relative;
-  opacity: 0;
   transform: translateY(0.8rem);
-  transition: opacity 0.5s, transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
   transition-delay: calc(var(--i) * 0.28s);
 }
 .path[data-seen] > li {
-  opacity: 1;
   transform: none;
 }
 /* The line to the next stop */
