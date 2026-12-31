@@ -18,7 +18,6 @@ export const demoSearches = ["ingénieur cloud", "devops", "développeur java"];
 
 export const showcase = {
   fr: {
-    // The first three play on the opening screen.
     projects: [
       { id: "agent-pay-guard" as const, name: "Agent Pay Guard", line: "Contrôle les achats d’un agent IA" },
       { id: "incident-platform" as const, name: "Plateforme d’incidents", line: "Regroupe les erreurs en incidents" },
@@ -31,15 +30,11 @@ export const showcase = {
       focus: "Java, Kafka et paiements bancaires.",
       statement: "Deux ans chez HPS à livrer des services pour des banques internationales. Aujourd’hui en M2 MIAGE à Lyon, je construis et j’exploite aussi mes propres produits.",
       experience: "Voir l’expérience",
-      stage: "Mes projets à l’écran",
-      pause: "Mettre l’animation en pause",
-      play: "Relancer l’animation",
-      see: "Voir le projet",
-      demoData: "Données de démonstration",
-      guard: { budget: "30 € au maximum", steps: ["L’agent IA propose", "Vous approuvez", "Le Guard vérifie 13 règles", "Payé 27,99 €"], trap: "Carte prépayée : refusée, code 57", card: "Carte de test" },
-      incident: { logs: "journaux reçus", grouped: "Un seul incident à traiter" },
-      deals: { rule: "Budget maximum : 15 €", over: "Trop cher", ok: "Alerte envoyée" },
+      work: "Deux ans chez HPS",
+      workNote: "Paiements, pour quatre programmes bancaires",
+      school: "En cours, à Lyon",
     },
+    testCard: "Carte de test",
     overview: {
       labels: ["Le problème", "Ce que j’ai construit", "Le point clé"],
       more: "Voir en détail",
@@ -145,7 +140,6 @@ export const showcase = {
     },
   },
   en: {
-    // The first three play on the opening screen.
     projects: [
       { id: "agent-pay-guard" as const, name: "Agent Pay Guard", line: "Controls what an AI agent can buy" },
       { id: "incident-platform" as const, name: "Incident platform", line: "Groups errors into incidents" },
@@ -158,15 +152,11 @@ export const showcase = {
       focus: "Java, Kafka and banking payments.",
       statement: "Two years at HPS delivering services for international banks. Now completing an M2 MIAGE in Lyon, I also build and run my own products.",
       experience: "View experience",
-      stage: "My projects on screen",
-      pause: "Pause the animation",
-      play: "Resume the animation",
-      see: "See the project",
-      demoData: "Demo data",
-      guard: { budget: "€30 at most", steps: ["The AI agent proposes", "You approve", "The Guard checks 13 rules", "Paid €27.99"], trap: "Prepaid card: refused, code 57", card: "Test card" },
-      incident: { logs: "logs received", grouped: "One incident to handle" },
-      deals: { rule: "Maximum budget: €15", over: "Too expensive", ok: "Alert sent" },
+      work: "Two years at HPS",
+      workNote: "Payments, for four bank programmes",
+      school: "In progress, in Lyon",
     },
+    testCard: "Test card",
     overview: {
       labels: ["The problem", "What I built", "The key point"],
       more: "See the details",

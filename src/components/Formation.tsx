@@ -9,7 +9,7 @@ import { usePointerLight } from "../lib/pointerLight";
 
 type Content = (typeof portfolio)[Language];
 
-const logos: Record<string, { src: string; alt: string; width: number; height: number }> = {
+export const schoolLogos: Record<string, { src: string; alt: string; width: number; height: number }> = {
   polytech: { src: polytechLogo, alt: "Polytech Lyon", width: 341, height: 106 },
   emsi: { src: emsiLogo, alt: "EMSI", width: 208, height: 204 },
   cpge: { src: cpgeLogo, alt: "CPGE", width: 225, height: 225 },
@@ -147,7 +147,7 @@ function Badge({ item, now }: { item: (typeof education)[Language][number]; now?
           <h3>{item.title}</h3>
           <div className="badge-school">
             <span className="badge-logo">
-              <img {...logos[item.logo]} loading="lazy" />
+              <img {...schoolLogos[item.logo]} loading="lazy" />
             </span>
             <span>{item.school}</span>
           </div>

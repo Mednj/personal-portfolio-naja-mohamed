@@ -56,12 +56,13 @@ npm run dev       # http://127.0.0.1:5173
 │   └── favicon.svg
 ├── src/
 │   ├── data/portfolio.ts    # Site copy, in French and English
-│   ├── data/showcase.ts     # Copy and offers for the opening screen and the demo
+│   ├── data/showcase.ts     # Copy for the opening screen, the project overview and the demo
 │   ├── data/guard.ts        # Agent Pay Guard: copy, scenarios and attacks
-│   ├── pages/App.tsx        # Page sections: hero, experience, projects, profile, expertise, education, contact
+│   ├── pages/App.tsx        # Page sections: hero, profile, experience, education, expertise, projects, contact
 │   ├── components/          # Navbar, section header, links, clock, rich text
 │   ├── lib/useReveal.ts     # Scroll-reveal hook
-│   ├── showcase.css         # Opening screen and demo
+│   ├── showcase.css         # Colour block, opening text and JobWatcher demo
+│   ├── me.css               # Opening portrait, career path and profile tiles
 │   ├── styles.css           # Theme variables, fonts and global styles
 │   └── assets/              # Portrait, project screenshots, logos
 └── tailwind.config.js       # Colour tokens, font families, animations

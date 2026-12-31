@@ -42,7 +42,7 @@ import { HandoffImage } from "../components/motion/HandoffImage";
 import { HoldButton } from "../components/motion/HoldButton";
 import { Magnetic } from "../components/motion/Magnetic";
 import { ProgressFace } from "../components/motion/ProgressFace";
-import { EngravedPortrait } from "../components/EngravedPortrait";
+import { CareerPath } from "../components/CareerPath";
 import { Diagram, type DiagramImage } from "../components/Diagram";
 import { Fold } from "../components/Fold";
 import { GuardCase } from "../components/GuardCase";
@@ -58,6 +58,7 @@ import { Rich } from "../components/Rich";
 import { NoteCards } from "../components/NoteCards";
 import { SectionHeader } from "../components/SectionHeader";
 import { Backstage } from "../components/Backstage";
+import { ProfileTiles } from "../components/ProfileTiles";
 import { ProjectOverview } from "../components/ProjectOverview";
 import { Certificates, SchoolBadges } from "../components/Formation";
 import { TechKeyboard } from "../components/TechKeyboard";
@@ -125,11 +126,11 @@ function App() {
       <Navbar language={language} onLanguageChange={setLanguage} />
       <main id="home">
         <Hero language={language} />
+        <About content={content} language={language} />
         <Experience content={content} mission={mission} setMission={setMission} />
-        <Projects content={content} language={language} />
-        <About content={content} />
-        <Skills content={content} language={language} onMission={goToMission} />
         <Education content={content} language={language} />
+        <Skills content={content} language={language} onMission={goToMission} />
+        <Projects content={content} language={language} />
         <Contact content={content} />
       </main>
       <Footer content={content} />
@@ -139,42 +140,24 @@ function App() {
 
 /* ----------------------------------------------------------------- About */
 
-function About({ content }: { content: Content }) {
-  const { about, hero, ui } = content;
+function About({ content, language }: { content: Content; language: Language }) {
+  const { about } = content;
   return (
-    <section id="about" className="scroll-mt-16 border-t hairline py-14 sm:py-20">
+    <section id="about" className="scroll-mt-16 py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={about.eyebrow} title={about.title} />
-        <dl className="mt-8 grid grid-cols-3 gap-4 lg:gap-8">
-          {hero.stats.map(([value, label], i) => (
-            <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 80)}>
-              <dt className="sr-only">{label}</dt>
-              <dd className="text-[clamp(2rem,3.6vw,3.4rem)] font-bold leading-none tracking-tightest tabular-nums">{value}</dd>
-              <dd className="mt-2 text-[0.9375rem] leading-snug text-muted">{label}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
-          <div className="mx-auto w-[min(86%,25rem)] lg:col-span-5 lg:w-full">
-            <EngravedPortrait alt="Mohamed Naja" toggle={ui.portraitToggle} />
-          </div>
-          <div className="lg:col-span-7">
-            <p className="reveal max-w-[40ch] text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.4]">{about.lead}</p>
-            <div className="mt-6 grid gap-6 leading-[1.7] text-muted md:grid-cols-2">
-              {about.paragraphs.map((paragraph, i) => (
-                <p key={paragraph} className="reveal" style={delay(100 + i * 80)}>
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
-            {about.facts.map(([label, value], i) => (
-              <div key={label} className="reveal" style={delay(i * 60)}>
-                <dt className="label">{label}</dt>
-                <dd className="mt-2 text-base leading-snug">{value}</dd>
-              </div>
+        <CareerPath content={content} language={language} />
+        <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-6">
+            <p className="reveal text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.4]">{about.lead}</p>
+            {about.paragraphs.map((paragraph, i) => (
+              <p key={paragraph} className="reveal mt-5 leading-[1.7] text-muted" style={delay(100 + i * 80)}>
+                {paragraph}
+              </p>
             ))}
-          </dl>
+          </div>
+          <div className="reveal lg:col-span-6">
+            <ProfileTiles facts={about.facts} />
           </div>
         </div>
       </div>
@@ -221,7 +204,7 @@ function Projects({ content, language }: { content: Content; language: Language 
   const incidentScreen = incidentScreens[incidentView];
 
   return (
-    <section id="projects" className="scroll-mt-16 py-14 sm:py-20">
+    <section id="projects" className="scroll-mt-16 border-t hairline py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
         <ProjectOverview language={language} />

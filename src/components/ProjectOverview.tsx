@@ -28,7 +28,7 @@ export function ProjectOverview({ language }: { language: Language }) {
             <span className="win">
               <img {...shots[id]} sizes={id === "agent-pay-guard" ? "(min-width: 640px) 60vw, 90vw" : "(min-width: 1024px) 28vw, 90vw"} alt="" loading="lazy" />
             </span>
-            {id === "agent-pay-guard" && <TestCard label={showcase[language].hero.guard.card} />}
+            {id === "agent-pay-guard" && <TestCard label={showcase[language].testCard} />}
           </a>
           <div className="overview-copy">
             <h3>{name}</h3>

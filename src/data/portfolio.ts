@@ -10,19 +10,19 @@ export const phone = { label: "+33 7 45 50 11 92", href: "tel:+33745501192" };
 
 export const navItems = {
   en: [
-    { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#projects" },
     { label: "Profile", href: "#about" },
-    { label: "Expertise", href: "#skills" },
+    { label: "Experience", href: "#experience" },
     { label: "Education", href: "#education" },
+    { label: "Expertise", href: "#skills" },
+    { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
   fr: [
-    { label: "Expérience", href: "#experience" },
-    { label: "Projets", href: "#projects" },
     { label: "Profil", href: "#about" },
-    { label: "Expertise", href: "#skills" },
+    { label: "Expérience", href: "#experience" },
     { label: "Formation", href: "#education" },
+    { label: "Expertise", href: "#skills" },
+    { label: "Projets", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
 };
@@ -71,16 +71,11 @@ export const portfolio = {
       allRights: "All rights reserved.",
       builtWith: "Designed and built in Lyon.",
     },
-    hero: {
-      stats: [
-        ["02", "Years in production banking"],
-        ["04", "International bank programmes"],
-        ["05", "Countries, Morocco included"],
-      ],
-    },
     about: {
       eyebrow: "Profile",
       title: "Software engineering grounded in *production*.",
+      path: "My path",
+      pathWork: "Four banks, five countries",
       lead:
         "At HPS, a payment software company, I worked on critical payment systems for international banks: Java and Spring Boot services, Kafka pipelines, API integrations and production incident analysis.",
       paragraphs: [
@@ -295,16 +290,11 @@ export const portfolio = {
       allRights: "Tous droits réservés.",
       builtWith: "Conçu et développé à Lyon.",
     },
-    hero: {
-      stats: [
-        ["02", "Ans en production bancaire"],
-        ["04", "Programmes bancaires internationaux"],
-        ["05", "Pays, Maroc compris"],
-      ],
-    },
     about: {
       eyebrow: "Profil",
       title: "Une pratique du logiciel ancrée dans la *production*.",
+      path: "Mon parcours",
+      pathWork: "Quatre banques, cinq pays",
       lead:
         "Chez HPS, éditeur de logiciels de paiement, j’ai travaillé sur des systèmes de paiement critiques pour des banques internationales : services Java et Spring Boot, pipelines Kafka, intégrations API et analyse d’incidents de production.",
       paragraphs: [
