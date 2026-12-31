@@ -10,7 +10,7 @@ Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud
 
 - Opens on three real projects running on screen, on a single burgundy colour block with an apricot accent
 - Playable Agent Pay Guard demo: a visitor sets a budget, approves or refuses, and follows an AI agent's purchase through a small animated world, up to the response code. `src/data/guard.ts` holds the scenarios, with the limits and codes of the real app
-- Film of Agent Pay Guard (`GuardFilm.tsx`), from the project's own repository: loaded only when the visitor comes near it, with chapters and French captions
+- Films of Agent Pay Guard and JobWatcher (`ProjectFilm.tsx`), from the projects' own repositories: loaded only when the visitor comes near them, with chapters and French captions
 - Wall of the 26 attacks that Agent Pay Guard's test suite replays, and a fan of real screenshots
 - Playable JobWatcher demo, inside its closed detail: pick or write a job title and follow it through matching, the Telegram alert and Claude's answer. `src/lib/jobMatch.ts` is a port of the app's own matching rules; the offers are fictional and Claude's answers are simulated
 - French and English versions, light and dark themes (both remembered in `localStorage`)

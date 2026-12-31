@@ -214,7 +214,7 @@ export const attacks: Attack[] = [
 
 /** The film from the repository (docs/demo.mp4): its length, its scenes and its captions, in seconds. */
 export const filmLength = 82;
-type Cue = readonly [start: number, fr: string, en: string];
+export type Cue = readonly [start: number, fr: string, en: string];
 export const filmChapters: Cue[] = [
   [0, "L’idée", "The idea"],
   [13.3, "La demande", "The request"],
