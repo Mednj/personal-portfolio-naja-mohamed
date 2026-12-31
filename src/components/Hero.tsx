@@ -73,7 +73,7 @@ export function Hero({ language }: { language: Language }) {
             <a href="#education" className="me-card me-school">
               <span className="me-in">
                 <img src={polytechLogo} alt="Polytech Lyon" width={341} height={106} />
-                <b>M2 MIAGE</b>
+                <b>{t.degree}</b>
                 <span>{t.school}</span>
               </span>
             </a>

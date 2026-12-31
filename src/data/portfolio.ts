@@ -76,13 +76,13 @@ export const portfolio = {
         "At HPS, a payment software company, I worked on critical payment systems for international banks: Java and Spring Boot services, Kafka pipelines, API integrations and production incident analysis.",
       paragraphs: [
         "I care about the parts of a system that only show up when things go wrong: traceability, contracts between services, safe migrations and the ability to explain exactly what happened to a transaction.",
-        "I am completing an M2 MIAGE at Polytech Lyon, and I run my own self-hosted projects end to end, from deployment to monitoring and recovery. I use AI tools in my daily work, always with code review, tests and validation.",
+        "I am completing a master’s degree at Polytech Lyon, and I run my own self-hosted projects end to end, from deployment to monitoring and recovery.",
       ],
       facts: [
         ["Focus", "Cloud & distributed software systems"],
         ["Domain", "Payments, fintech & banking"],
         ["Languages", "French, English, Arabic"],
-        ["Based in", "Lyon, France"],
+        ["AI tools, every day", "Always with review and tests"],
       ],
     },
     experienceIntro: {
@@ -289,13 +289,13 @@ export const portfolio = {
         "Chez HPS, éditeur de logiciels de paiement, j’ai travaillé sur des systèmes de paiement critiques pour des banques internationales : services Java et Spring Boot, pipelines Kafka, intégrations API et analyse d’incidents de production.",
       paragraphs: [
         "Je m’intéresse aux parties d’un système qui n’apparaissent que lorsque quelque chose casse : traçabilité, contrats entre services, migrations sûres et capacité à expliquer précisément ce qui est arrivé à une transaction.",
-        "Je termine un M2 MIAGE à Polytech Lyon et j’exploite mes propres projets auto-hébergés de bout en bout, du déploiement au monitoring et à la restauration. J’utilise des outils d’IA au quotidien, toujours avec revue de code, tests et validation.",
+        "Je termine un M2 MIAGE à Polytech Lyon et j’exploite mes propres projets auto-hébergés de bout en bout, du déploiement au monitoring et à la restauration.",
       ],
       facts: [
         ["Spécialité", "Logiciel cloud et systèmes distribués"],
         ["Domaine", "Paiements, fintech et banque"],
         ["Langues", "Français, anglais, arabe"],
-        ["Basé à", "Lyon, France"],
+        ["L’IA au quotidien", "Toujours avec revue et tests"],
       ],
     },
     experienceIntro: {
@@ -499,7 +499,7 @@ export const dealWatcherStack = ["Python", "FastAPI", "SQLite", "Docker Compose"
 export const education = {
   en: [
     {
-      title: "M2 MIAGE",
+      title: "Master’s degree in Computer Science and Management",
       school: "Polytech Lyon",
       logo: "polytech",
       period: "2026–2027",
@@ -511,8 +511,8 @@ export const education = {
       period: "2020–2024",
     },
     {
-      title: "CPGE Maths Physique",
-      school: "Classe prépa Marrakech",
+      title: "Preparatory classes in Maths and Physics",
+      school: "CPGE, Marrakech",
       logo: "cpge",
       period: "2017–2020",
     },

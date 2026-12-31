@@ -13,9 +13,11 @@ const art: ReactNode[] = [
   // A contactless payment
   <>
     <g className="tile-tap">
-      <rect x="28" y="34" width="86" height="56" rx="8" className="tile-solid" />
-      <path d="M28 52H114" className="tile-dark" strokeWidth="9" />
-      <path d="M40 76H66" className="tile-dark" />
+      <rect x="28" y="34" width="86" height="56" rx="8" fill="#2a62dc" stroke="#fff" strokeWidth="2" />
+      <rect x="38" y="46" width="15" height="12" rx="3" fill="#f3c469" stroke="none" />
+      <path d="M39 76H66" stroke="#fff" />
+      <circle cx="91" cy="76" r="7" fill="#fff" stroke="none" />
+      <circle cx="100" cy="76" r="7" fill="#9cc4ff" stroke="none" opacity="0.85" />
     </g>
     {[0, 1, 2].map((i) => (
       <path key={i} className="tile-wave" style={{ animationDelay: `${i * 0.18}s` }} d={`M${130 + i * 14} ${46 - i * 9}Q${142 + i * 17} 62 ${130 + i * 14} ${78 + i * 9}`} />
@@ -32,19 +34,19 @@ const art: ReactNode[] = [
       </g>
     ))}
   </>,
-  // From Casablanca to Lyon
+  // Code written with an AI, then checked line by line
   <>
-    <path d="M42 86Q70 14 158 30" strokeDasharray="2 7" />
-    <path className="tile-flow" d="M42 86Q70 14 158 30" pathLength={100} />
-    <circle cx="42" cy="86" r="6" className="tile-solid" />
-    <circle cx="158" cy="30" r="16" className="tile-ping" />
-    <circle cx="158" cy="30" r="8" className="tile-solid" />
-    <text x="54" y="98" className="tile-place">
-      Casablanca
-    </text>
-    <text x="158" y="60" className="tile-place" textAnchor="middle">
-      Lyon
-    </text>
+    <rect x="30" y="12" width="140" height="92" rx="12" className="tile-solid" />
+    <path d="M30 32H170" className="tile-dark" opacity="0.3" />
+    {[42, 52, 62].map((cx) => (
+      <circle key={cx} cx={cx} cy="22" r="3.2" fill="var(--glow)" stroke="none" />
+    ))}
+    {[62, 44, 70].map((w, i) => (
+      <g key={w} className="tile-line" style={{ animationDelay: `${i * 0.9}s` }}>
+        <path d={`M44 ${48 + i * 19}h${w}`} stroke="var(--base)" strokeWidth="6" />
+        <path className="tile-tick" d={`M142 ${48 + i * 19}l5 5 10 -11`} stroke="var(--glow)" strokeWidth="5" />
+      </g>
+    ))}
   </>,
 ];
 

@@ -7,20 +7,16 @@
   aspect-ratio: 1.586;
   padding: 1.1rem 1.25rem;
   --radius: 1rem;
-  background: linear-gradient(135deg, #ffd9bf, #ff9d6b 48%, #d9476b);
-  color: #45081d;
+  background: linear-gradient(135deg, #0a1f6b, #1d4fc4 55%, #2f7bf0);
+  color: #fff;
   line-height: 1.2;
   text-align: left;
 }
 .test-card > svg {
   position: absolute;
-  top: -22%;
-  right: -16%;
-  height: 145%;
-  fill: none;
-  stroke: #6b1030;
-  stroke-width: 0.45;
-  opacity: 0.38;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .test-card > b,
 .test-card > span,
@@ -28,31 +24,47 @@
   position: relative;
   display: block;
 }
+.test-card > :is(b, small) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .test-card > b {
   font-size: 1.0625rem;
   letter-spacing: -0.02em;
+}
+.test-card > b > svg {
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
 }
 .test-card > i {
   position: relative;
   display: block;
   width: 2.4rem;
   height: 1.75rem;
-  margin: 1.15rem 0 0.85rem;
+  margin: 0.95rem 0 0.75rem;
   border-radius: 0.35rem;
   background:
-    linear-gradient(90deg, transparent 32%, rgb(107 16 48 / 0.45) 32% 35%, transparent 35% 65%, rgb(107 16 48 / 0.45) 65% 68%, transparent 68%),
-    linear-gradient(transparent 47%, rgb(107 16 48 / 0.45) 47% 52%, transparent 52%),
-    linear-gradient(135deg, #fff3d6, #f3c469);
+    linear-gradient(90deg, transparent 32%, rgb(90 60 10 / 0.5) 32% 35%, transparent 35% 65%, rgb(90 60 10 / 0.5) 65% 68%, transparent 68%),
+    linear-gradient(transparent 47%, rgb(90 60 10 / 0.5) 47% 52%, transparent 52%),
+    linear-gradient(135deg, #fff0c2, #d9a93f);
 }
 .test-card > span {
   font-family: "JetBrains Mono Variable", ui-monospace, monospace;
   font-size: 1.0625rem;
   font-weight: 600;
   white-space: nowrap;
+  text-shadow: 0 1px 1px rgb(4 14 60 / 0.6);
 }
 .test-card > small {
   margin-top: 0.3rem;
   font-size: 0.875rem;
+}
+.test-card > small > svg {
+  height: 1.9em;
 }
 
 /* Overview: the main project takes the whole first row */
@@ -63,14 +75,14 @@
   top: auto;
   left: auto;
   right: 6%;
-  bottom: -1.4rem;
+  bottom: 1.4rem;
   width: 11rem;
   aspect-ratio: 1.586;
   padding: 0.75rem 0.9rem;
   transform: rotate(-8deg) translateZ(60px);
 }
 .overview > li:hover .overview-shot > .test-card {
-  transform: translateY(-1.6rem) rotate(-3deg) translateZ(60px);
+  transform: translateY(-0.5rem) rotate(-3deg) translateZ(60px);
 }
 .overview-shot > .test-card > b {
   font-size: 0.875rem;
@@ -86,6 +98,11 @@
 .overview-shot > .test-card > small {
   margin-top: 0.1rem;
   font-size: 0.75rem;
+}
+@media (max-width: 639px) {
+  [data-project="agent-pay-guard"] .overview-shot {
+    height: 13rem;
+  }
 }
 @media (min-width: 1024px) {
   .overview > li[data-project="agent-pay-guard"] {
@@ -116,7 +133,7 @@
   [data-project="agent-pay-guard"] .test-card > i {
     width: 2.4rem;
     height: 1.75rem;
-    margin: 1.15rem 0 0.85rem;
+    margin: 0.95rem 0 0.75rem;
   }
   [data-project="agent-pay-guard"] .test-card > small {
     font-size: 0.875rem;
@@ -686,10 +703,7 @@
   stroke-width: 1.5;
 }
 [data-token="refused"] .gw-card {
-  fill: #ff6a55;
-}
-[data-token="paid"] .gw-card {
-  fill: #fff;
+  fill: #d8341c;
 }
 .gw-mark {
   display: none;

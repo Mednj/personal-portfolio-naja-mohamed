@@ -332,13 +332,6 @@
   font-weight: 700;
   text-anchor: middle;
 }
-.tile .tile-place {
-  fill: #fff;
-  font-size: 15px;
-}
-.tile .tile-place:not([text-anchor]) {
-  text-anchor: start;
-}
 .tile-flow {
   stroke: rgb(var(--accent));
   stroke-width: 4;
@@ -353,17 +346,16 @@
   stroke-width: 4;
   animation: tile-wave 3.2s infinite;
 }
+.tile-tick {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tile-tick 5.4s infinite both;
+  animation-delay: inherit;
+}
 .tile-word {
   transform-box: fill-box;
   transform-origin: center;
   animation: tile-word 3.3s infinite;
-}
-.tile-ping {
-  fill: rgb(var(--accent) / 0.5);
-  stroke: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tile-ping 3.2s ease-out infinite;
 }
 @keyframes tile-flow {
   from {
@@ -406,23 +398,25 @@
     transform: translateY(-4px) scale(1.1);
   }
 }
-@keyframes tile-ping {
+@keyframes tile-tick {
   0%,
-  70% {
+  8% {
     opacity: 0;
-    transform: scale(0.5);
+    transform: scale(0.4);
   }
-  80% {
+  14%,
+  88% {
     opacity: 1;
+    transform: none;
   }
+  96%,
   100% {
     opacity: 0;
-    transform: scale(1.7);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .me-stage :is(.me-portrait, .me-in, .engraved-lines),
-  .tile :is(.tile-flow, .tile-tap, .tile-wave, .tile-word, .tile-ping) {
+  .tile :is(.tile-flow, .tile-tap, .tile-wave, .tile-word, .tile-tick) {
     animation: none;
   }
   .tile-flow {

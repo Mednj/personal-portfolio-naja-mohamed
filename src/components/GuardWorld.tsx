@@ -207,8 +207,8 @@ export function GuardWorld({ labels, focus, token, entries, tricked, frozen, doo
     <svg viewBox="-105 -142 730 585" preserveAspectRatio="xMidYMid meet" className="gw" style={vars} data-door={door} data-tricked={tricked} data-frozen={frozen} data-muted={muted} aria-hidden="true">
       <defs>
         <linearGradient id="gw-card" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffe0c8" />
-          <stop offset="1" stopColor="#ff9d6b" />
+          <stop offset="0" stopColor="#4a90ff" />
+          <stop offset="1" stopColor="#143ea8" />
         </linearGradient>
       </defs>
       <g className="gw-camera">
@@ -252,8 +252,10 @@ export function GuardWorld({ labels, focus, token, entries, tricked, frozen, doo
             <ellipse cx="0" cy="26" rx="22" ry="7" fill="#1c0009" opacity="0.35" />
             <g transform="rotate(-9)">
               <rect x="-31" y="-19" width="62" height="39" rx="6" className="gw-card" />
-              <rect x="-24" y="-11" width="12" height="9" rx="2" fill="#8b1c44" opacity="0.75" />
-              <rect x="-24" y="7" width="26" height="4" rx="2" fill="#8b1c44" opacity="0.5" />
+              <rect x="-24" y="-11" width="12" height="9" rx="2" fill="#f3c469" />
+              <rect x="-24" y="7" width="26" height="4" rx="2" fill="#fff" opacity="0.85" />
+              <circle cx="15" cy="10" r="5.5" fill="#fff" />
+              <circle cx="22" cy="10" r="5.5" fill="#9cc4ff" opacity="0.85" />
               <g className="gw-mark">
                 <circle cx="25" cy="-15" r="13" />
                 {token === "paid" ? <path d="M19 -15 24 -10 32 -20" /> : token === "refused" ? <path d="M20 -20 30 -10M30 -20 20 -10" /> : null}
