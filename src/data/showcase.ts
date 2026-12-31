@@ -1,20 +1,6 @@
 import type { Language } from "./portfolio";
 
-/** Copy for the opening screen and the playable JobWatcher demo. */
-
-export type Offer = { id: string; title: string; company: string; place: string; contract: string; source: string; minutes: number };
-
-// Fictional offers. Titles are chosen to show each matching rule.
-export const demoOffers: Offer[] = [
-  { id: "linkedin:4101", title: "Ingénieure Cloud AWS (H/F)", company: "Atlas Nuage", place: "Lyon", contract: "CDI", source: "LinkedIn", minutes: 4 },
-  { id: "hellowork:872", title: "Architecte Azure", company: "Brume Conseil", place: "Paris", contract: "CDI", source: "HelloWork", minutes: 11 },
-  { id: "linkedin:4117", title: "Site Reliability Engineer", company: "Quai Neuf", place: "Nantes", contract: "CDI", source: "LinkedIn", minutes: 18 },
-  { id: "wttj:2093", title: "Développeuse Java / Spring F/H", company: "Ormeau", place: "Lille", contract: "CDI", source: "Welcome to the Jungle", minutes: 26 },
-  { id: "francetravail:618", title: "Développeur JavaScript", company: "Studio Lune", place: "Bordeaux", contract: "CDD", source: "France Travail", minutes: 37 },
-  { id: "hellowork:880", title: "Assistant commercial", company: "Maison Rive", place: "Saint-Cloud", contract: "CDI", source: "HelloWork", minutes: 45 },
-];
-
-export const demoSearches = ["ingénieur cloud", "devops", "développeur java"];
+/** Copy for the opening screen, the project overview and the JobWatcher details. */
 
 export const showcase = {
   fr: {
@@ -56,7 +42,7 @@ export const showcase = {
           problem: "Une IA qui fait des achats peut se faire piéger par n’importe quelle page web.",
           built: "Une couche de contrôle, sans aucune IA, entre l’agent et l’argent : vous approuvez un maximum, elle vérifie chaque règle et paie.",
           key: "Partir du principe que l’IA est déjà manipulée. 26 attaques sont rejouées à chaque modification du code.",
-          action: { label: "Essayer de le piéger", href: "#guard-demo" },
+          action: { label: "Code source", href: "https://github.com/Mednj/agent-pay-guard" },
         },
         {
           id: "incident-platform" as const,
@@ -89,55 +75,9 @@ export const showcase = {
     },
     backstage: {
       title: "Dans les coulisses de JobWatcher",
-      text: "Une démo à essayer, l’application démontée en huit parties, puis son architecture, sa surveillance et ses tests.",
+      text: "L’application démontée en huit parties, puis son architecture, sa surveillance et ses tests.",
       open: "Ouvrir les coulisses",
       close: "Refermer les coulisses",
-    },
-    demo: {
-      title: "Jouez avec JobWatcher",
-      intro: "Choisissez une offre et suivez-la : l’application la juge, alerte le téléphone, puis Claude répond à son sujet.",
-      searchLabel: "La recherche enregistrée",
-      offersLabel: "Une offre vient de paraître",
-      customLabel: "Ou écrivez votre propre intitulé",
-      customPlaceholder: "Ex. Consultante DevOps",
-      customButton: "Tester",
-      customCompany: "Votre entreprise",
-      matchLabel: "JobWatcher lit l’intitulé",
-      reading: "Lecture en cours",
-      found: "trouvé",
-      via: "équivalent :",
-      missing: "absent",
-      tiers: {
-        strong: { name: "Correspondance forte", text: "Tous les mots de la recherche sont dans l’intitulé, tels quels ou sous une forme équivalente." },
-        possible: { name: "Correspondance possible", text: "Le sujet y est, mais pas tous les mots. L’alerte part quand même, signalée comme possible." },
-        near: { name: "Presque", text: "Le sujet n’y est qu’en partie. L’offre reste dans le tableau de bord, sans alerte." },
-        none: { name: "Ignorée", text: "Le sujet de la recherche n’est pas dans l’intitulé. L’offre est écartée." },
-      },
-      placeTrap: (place: string) => `Le mot cherché est dans le lieu, ${place}, mais seul l’intitulé compte.`,
-      emptySearch: "Écrivez une recherche pour commencer.",
-      phoneLabel: "Le téléphone reçoit l’alerte",
-      waiting: "En attente",
-      silent: "Pas d’alerte pour cette offre",
-      silentNote: "Le téléphone ne sonne que pour les correspondances fortes ou possibles.",
-      undo: "Annuler",
-      claudeLabel: "Claude répond",
-      claudeNote: "Connecté au serveur MCP de JobWatcher",
-      ask: "Posez une question :",
-      thinking: "Claude consulte JobWatcher",
-      questions: { today: "Quelles offres aujourd’hui ?", why: "Pourquoi cette offre ?", applied: "Où ai-je postulé ?" },
-      answers: {
-        today: (n: number, search: string) => (n === 1 ? `Une offre correspond à « ${search} » :` : `${n} offres correspondent à « ${search} » :`),
-        todayNone: (search: string) => `Aucune offre ne correspond à « ${search} » aujourd’hui.`,
-        why: (title: string, hits: string) => `« ${title} » correspond grâce à ${hits}.`,
-        whyPartly: (title: string, hits: string, missing: string) => `« ${title} » correspond en partie : ${hits}, mais pas ${missing}.`,
-        whyNear: (title: string) => `« ${title} » ne correspond qu’en partie. Elle est dans le tableau de bord, mais aucune alerte n’est partie.`,
-        whyNone: "Je ne trouve pas cette offre : JobWatcher ne l’a pas retenue pour cette recherche.",
-        equals: (via: string, term: string) => `« ${via} », équivalent de « ${term} »`,
-        and: " et ",
-        applied: "Vous avez postulé ici :",
-        appliedNone: "Aucune candidature pour l’instant. Touchez « Applied » dans Telegram, puis reposez la question.",
-      },
-      footnote: "Offres fictives. Les règles de correspondance sont celles de l’application ; les réponses de Claude sont simulées à partir des mêmes données.",
     },
     details: {
       screens: "Les écrans",
@@ -188,7 +128,7 @@ export const showcase = {
           problem: "An AI that buys things can be tricked by any web page.",
           built: "A control layer with no AI in it, between the agent and the money: you approve a maximum, it checks every rule and pays.",
           key: "Assuming the AI is already manipulated. 26 attacks are replayed on every code change.",
-          action: { label: "Try to trick it", href: "#guard-demo" },
+          action: { label: "Source code", href: "https://github.com/Mednj/agent-pay-guard" },
         },
         {
           id: "incident-platform" as const,
@@ -221,55 +161,9 @@ export const showcase = {
     },
     backstage: {
       title: "Behind the scenes of JobWatcher",
-      text: "A demo to play with, the app taken apart into eight parts, then its architecture, monitoring and tests.",
+      text: "The app taken apart into eight parts, then its architecture, monitoring and tests.",
       open: "Go behind the scenes",
       close: "Close behind the scenes",
-    },
-    demo: {
-      title: "Play with JobWatcher",
-      intro: "Pick an offer and follow it: the app judges it, alerts the phone, then Claude answers questions about it.",
-      searchLabel: "The saved search",
-      offersLabel: "A new offer appears",
-      customLabel: "Or write your own job title",
-      customPlaceholder: "e.g. DevOps consultant",
-      customButton: "Test it",
-      customCompany: "Your company",
-      matchLabel: "JobWatcher reads the title",
-      reading: "Reading",
-      found: "found",
-      via: "equivalent:",
-      missing: "missing",
-      tiers: {
-        strong: { name: "Strong match", text: "Every word of the search is in the title, as written or in an equivalent form." },
-        possible: { name: "Possible match", text: "The subject is there, but not every word. The alert still goes out, marked as possible." },
-        near: { name: "Near miss", text: "Only part of the subject is there. The offer stays in the dashboard, with no alert." },
-        none: { name: "Ignored", text: "The subject of the search is not in the title. The offer is dropped." },
-      },
-      placeTrap: (place: string) => `The search word is in the location, ${place}, but only the title counts.`,
-      emptySearch: "Write a search to start.",
-      phoneLabel: "The phone gets the alert",
-      waiting: "Waiting",
-      silent: "No alert for this offer",
-      silentNote: "The phone only rings for strong or possible matches.",
-      undo: "Undo",
-      claudeLabel: "Claude answers",
-      claudeNote: "Connected to JobWatcher’s MCP server",
-      ask: "Ask a question:",
-      thinking: "Claude is checking JobWatcher",
-      questions: { today: "Which offers today?", why: "Why this offer?", applied: "Where did I apply?" },
-      answers: {
-        today: (n: number, search: string) => (n === 1 ? `One offer matches “${search}”:` : `${n} offers match “${search}”:`),
-        todayNone: (search: string) => `No offer matches “${search}” today.`,
-        why: (title: string, hits: string) => `“${title}” matches thanks to ${hits}.`,
-        whyPartly: (title: string, hits: string, missing: string) => `“${title}” partly matches: ${hits}, but not ${missing}.`,
-        whyNear: (title: string) => `“${title}” only partly matches. It is in the dashboard, but no alert was sent.`,
-        whyNone: "I can’t find this offer: JobWatcher did not keep it for this search.",
-        equals: (via: string, term: string) => `“${via}”, equivalent to “${term}”`,
-        and: " and ",
-        applied: "You applied here:",
-        appliedNone: "No applications yet. Tap “Applied” in Telegram, then ask again.",
-      },
-      footnote: "Fictional offers. The matching rules are the app’s own; Claude’s answers are simulated from the same data.",
     },
     details: {
       screens: "Screens",

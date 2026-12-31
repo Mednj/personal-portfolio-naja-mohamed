@@ -52,7 +52,6 @@ import { Fold } from "../components/Fold";
 import { GuardCase } from "../components/GuardCase";
 import { NextProject } from "../components/NextProject";
 import { Hero } from "../components/Hero";
-import { JobWatcherDemo } from "../components/JobWatcherDemo";
 import { JobWatcherParts } from "../components/JobWatcherParts";
 import { Missions } from "../components/Missions";
 import { Navbar } from "../components/Navbar";
@@ -352,9 +351,6 @@ function Projects({ content, language }: { content: Content; language: Language 
           <ProjectFilm film={{ ...jobFilm, small: jobFilmSmall, full: jobFilmFull, poster: jobFilmPoster, text: jobFilm[language] }} language={language} />
           <div className="mt-8 sm:mt-10">
           <Backstage language={language}>
-          <div className="demo-boxed mb-12 sm:mb-16">
-            <JobWatcherDemo language={language} />
-          </div>
           <JobWatcherParts language={language} />
           <div className="mt-8">
             <Fold title={folds.screens}>

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const blocks = "main > section, main article, .demo, .badges, .tiles, .wall, .fan-block, .missions";
+const blocks = "main > section, main article, .badges, .tiles, .wall, .fan-block, .missions";
 
 /**
  * Stops the looping animations of every block that is off screen, and marks it with `data-paused`.
