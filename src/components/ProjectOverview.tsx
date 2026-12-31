@@ -1,24 +1,26 @@
 import guard1200 from "../assets/guard-dashboard-1200.webp";
 import incident1200 from "../assets/incident-incidents-1200.webp";
 import incident800 from "../assets/incident-incidents-800.webp";
-import job1000 from "../assets/jobwatcher-dashboard-1000.webp";
-import ps5 from "../assets/ps5-watcher-900.webp";
+import deals1200 from "../assets/deals-deals-1200.webp";
+import deals800 from "../assets/deals-deals-800.webp";
+import { jobShots } from "../data/jobScreens";
 import type { Language } from "../data/portfolio";
 import { showcase } from "../data/showcase";
 import { usePointerLight } from "../lib/pointerLight";
 import { ArrowLink } from "./ArrowLink";
 import { TestCard } from "./TestCard";
 
-const shots = {
+const shotsIn = (language: Language) => ({
   "agent-pay-guard": { src: guard1200, srcSet: undefined, width: 1200, height: 1360 },
-  jobwatcher: { src: job1000, srcSet: undefined, width: 1000, height: 625 },
+  jobwatcher: { src: jobShots[language].dashboard1000, srcSet: undefined, width: 1000, height: 625 },
   "incident-platform": { src: incident1200, srcSet: `${incident800} 800w, ${incident1200} 1200w`, width: 1200, height: 750 },
-  "ps5-watcher": { src: ps5, srcSet: undefined, width: 900, height: 1127 },
-};
+  "deals-watcher": { src: deals1200, srcSet: `${deals800} 800w, ${deals1200} 1200w`, width: 1200, height: 750 },
+});
 
 /** The projects told the same way, the main one first and larger, before the detail of each. */
 export function ProjectOverview({ language }: { language: Language }) {
   const { labels, more, film, items } = showcase[language].overview;
+  const shots = shotsIn(language);
   const ref = usePointerLight<HTMLUListElement>();
   return (
     <ul ref={ref} className="overview">

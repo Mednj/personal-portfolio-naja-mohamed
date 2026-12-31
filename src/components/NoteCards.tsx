@@ -4,7 +4,7 @@ import { type CSSProperties, useState } from "react";
 const icons = {
   guard: [BrainCog, FileSignature, MoonStar, Undo2, Route, HandCoins, BookCheck, FlaskConical],
   incident: [Workflow, FileCheck2, FileSignature, Fingerprint, FlaskConical, History, MoonStar, Container, Bot],
-  deals: [Radar, Users, Send, Stethoscope, FileWarning, DatabaseBackup, Rocket, TriangleAlert],
+  deals: [Radar, Users, Bot, Send, Stethoscope, FileWarning, DatabaseBackup, Rocket, TriangleAlert],
 } satisfies Record<string, LucideIcon[]>;
 
 type Props = {

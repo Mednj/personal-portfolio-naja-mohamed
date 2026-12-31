@@ -51,7 +51,7 @@ export const portfolio = {
       fullCapture: "Open full capture",
       portraitToggle: "Switch between the engraving and the photo",
       incidentCaption: "Actual screenshots of the live demo (offline demo mode), December 2026. Select a view; click to enlarge.",
-      watcherCaption: "Actual screenshot of an empty local instance (October 2026). Click to open the full capture.",
+      watcherCaption: "Actual screenshots of the new interface with example deals, December 2026. Select a view; click to enlarge.",
       readme: "README: setup, architecture and limits",
       engineering: "Engineering notes",
       cards: { hint: "Pick a question to turn its card over.", all: "Turn them all", none: "Turn them back" },
@@ -164,7 +164,7 @@ export const portfolio = {
       short: [
         { group: "Core engineering", items: "Java, Spring Boot, Kafka, SQL", used: "Two years on banking payments at HPS, then Agent Pay Guard and the incident platform." },
         { group: "Delivery and reliability", items: "Docker, Kubernetes, CI/CD, observability", used: "Jenkins on all four HPS missions, Kubernetes on the ABSA migration, and my own home server." },
-        { group: "Product work", items: "Python, FastAPI, Angular, TypeScript", used: "The incident platform, PS5 Deals Watcher and JobWatcher." },
+        { group: "Product work", items: "Python, FastAPI, Angular, TypeScript", used: "The incident platform, Deals Watcher and JobWatcher." },
       ],
       title: "A backend toolkit for systems that *cannot* go down.",
       search: {
@@ -264,7 +264,7 @@ export const portfolio = {
       fullCapture: "Voir la capture entière",
       portraitToggle: "Passer de la gravure à la photo",
       incidentCaption: "Captures réelles de la démo en ligne (mode démo hors ligne), décembre 2026. Choisir une vue ; cliquer pour agrandir.",
-      watcherCaption: "Capture réelle d’une instance locale vide (octobre 2026). Cliquer pour ouvrir la capture complète.",
+      watcherCaption: "Captures réelles de la nouvelle interface (en anglais), avec des offres d’exemple, décembre 2026. Choisissez une vue ; cliquez pour agrandir.",
       readme: "README : installation, architecture et limites",
       engineering: "Notes d’ingénierie",
       cards: { hint: "Choisissez une question pour retourner sa carte.", all: "Tout retourner", none: "Remettre à l’endroit" },
@@ -377,7 +377,7 @@ export const portfolio = {
       short: [
         { group: "Cœur de métier", items: "Java, Spring Boot, Kafka, SQL", used: "Deux ans sur les paiements bancaires chez HPS, puis Agent Pay Guard et la plateforme d’incidents." },
         { group: "Livraison et fiabilité", items: "Docker, Kubernetes, CI/CD, observabilité", used: "Jenkins sur les quatre missions HPS, Kubernetes sur la migration ABSA, et mon propre serveur." },
-        { group: "Produits", items: "Python, FastAPI, Angular, TypeScript", used: "La plateforme d’incidents, PS5 Deals Watcher et JobWatcher." },
+        { group: "Produits", items: "Python, FastAPI, Angular, TypeScript", used: "La plateforme d’incidents, Deals Watcher et JobWatcher." },
       ],
       title: "Une boîte à outils backend pour des systèmes qui ne *peuvent* pas tomber.",
       search: {
@@ -494,7 +494,7 @@ export const skills = [
 ];
 
 export const jobWatcherStack = ["Python", "FastAPI", "SQLite", "MCP", "OAuth 2.1", "Claude", "n8n", "Playwright", "Docker Compose", "Cloudflare", "GitHub Actions", "Telegram", "ntfy"];
-export const dealWatcherStack = ["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Playwright", "Telegram"];
+export const dealWatcherStack = ["Python", "FastAPI", "SQLite", "Docker Compose", "GitHub Actions", "Playwright", "Telegram", "MCP"];
 
 export const education = {
   en: [
@@ -585,12 +585,13 @@ export const awsLearning = {
 export const dealWatcher = {
   en: {
     eyebrow: "Automation & self-hosting",
-    title: "PS5 Deals Watcher",
-    description: "A self-hosted service that watches four French marketplaces against personal budgets and sends good prices to Telegram. Built for PS5 games, it now follows any product, and its offers can feed Agent Pay Guard. Separate containers handle the dashboard, the checks, the monitoring and the backups.",
+    title: "Deals Watcher",
+    description: "Name a product and the most you would pay: a vacuum cleaner, a phone, a bike. The app watches French sites, compares each listing with that budget and sends the good ones to Telegram. It began as a PS5 game watcher, and its offers can now supply Agent Pay Guard.",
     // One per highlight, and a last one answered by the note.
     questions: [
       "Where does it look?",
       "What if several people use it?",
+      "Can an AI agent use it?",
       "What if a message fails to send?",
       "Who watches the watcher?",
       "What if a site changes its page?",
@@ -599,8 +600,9 @@ export const dealWatcher = {
       "What are its limits?",
     ],
     highlights: [
-      "Four sources: Dealabs, Easy Cash, Leboncoin and Vinted, with budgets, aliases, schedules and a pickup radius for each game.",
-      "FastAPI dashboard and SQLite persistence with private watches for each account, and a button that checks all the chosen sources at once.",
+      "Leboncoin, Vinted and Dealabs for any product, and Easy Cash for PS5 games. Each search has its maximum price, a minimum that skips accessories, other names and words to exclude.",
+      "Each account has its own searches, price history and Telegram bot. A forgotten password is reset with a one-time link, valid for 30 minutes.",
+      "Yes, read-only. A small MCP server lists the current deals with a personal key. The agent cannot change a search, contact a seller or buy. Agent Pay Guard uses this feed, with test money.",
       "Persistent notification outbox with deduplication and delivery retries.",
       "An independent monitor probes the services every 30 seconds and sends one message per failure, then one on recovery.",
       "A page that changed format is reported as an error, never mistaken for an empty search.",
@@ -609,16 +611,17 @@ export const dealWatcher = {
     ],
     note: "Marketplace coverage varies by source; browser-based checks remain experimental. The repository documents these limits and the backup and recovery procedures.",
     repoLabel: "Explore the source",
-    flow: ["Four sources", "Scheduled checks", "Budget matching", "Persistent outbox", "Telegram alerts"],
+    flow: ["Your budget", "Scheduled checks", "Price matching", "Persistent outbox", "Telegram alerts"],
   },
   fr: {
     eyebrow: "Automatisation & auto-hébergement",
-    title: "PS5 Deals Watcher",
-    description: "Un service auto-hébergé qui surveille quatre sites français selon des budgets personnalisés et envoie les bons prix sur Telegram. Né pour les jeux PS5, il suit maintenant n’importe quel produit, et ses offres peuvent alimenter Agent Pay Guard. Des conteneurs séparés gèrent le tableau de bord, les vérifications, la surveillance et les sauvegardes.",
+    title: "Deals Watcher",
+    description: "Donnez un produit et votre prix maximum : un aspirateur, un téléphone, un vélo. L’application surveille des sites français, compare chaque annonce à ce budget et envoie les bonnes sur Telegram. Née pour les jeux PS5, elle peut maintenant fournir ses offres à Agent Pay Guard.",
     // One per highlight, and a last one answered by the note.
     questions: [
       "Où cherche-t-il ?",
       "Et si on est plusieurs à l’utiliser ?",
+      "Un agent IA peut-il s’en servir ?",
       "Et si un message ne part pas ?",
       "Qui surveille le surveillant ?",
       "Et si un site change sa page ?",
@@ -627,8 +630,9 @@ export const dealWatcher = {
       "Quelles sont ses limites ?",
     ],
     highlights: [
-      "Quatre sources : Dealabs, Easy Cash, Leboncoin et Vinted, avec budget, alias, horaires et rayon de retrait pour chaque jeu.",
-      "Tableau de bord FastAPI et persistance SQLite avec des suivis privés par compte, et un bouton qui vérifie d'un coup toutes les sources choisies.",
+      "Leboncoin, Vinted et Dealabs pour tout produit, Easy Cash pour les jeux PS5. Chaque recherche a son prix maximum, un minimum qui écarte les accessoires, d’autres noms et des mots à exclure.",
+      "Chaque compte a ses recherches, son historique de prix et son bot Telegram. Un mot de passe oublié se change avec un lien à usage unique, valable 30 minutes.",
+      "Oui, en lecture seule. Un petit serveur MCP liste les offres du moment avec une clé personnelle. L’agent ne peut ni modifier une recherche, ni contacter un vendeur, ni acheter. Agent Pay Guard utilise ce flux, avec de l’argent de test.",
       "File de notifications persistante avec déduplication et nouvelles tentatives d'envoi.",
       "Un moniteur indépendant sonde les services toutes les 30 secondes et envoie un message par panne, puis un autre au rétablissement.",
       "Une page qui a changé de format est signalée comme une erreur, jamais prise pour une recherche sans résultat.",
@@ -637,19 +641,19 @@ export const dealWatcher = {
     ],
     note: "La couverture dépend des sources ; les vérifications par navigateur restent expérimentales. Le dépôt documente ces limites ainsi que les procédures de sauvegarde et de restauration.",
     repoLabel: "Explorer le code source",
-    flow: ["Quatre sources", "Vérifications planifiées", "Filtrage par budget", "File persistante", "Alertes Telegram"],
+    flow: ["Votre budget", "Vérifications planifiées", "Tri par prix", "File persistante", "Alertes Telegram"],
   },
 };
 
 export const cloudPractice = {
   en: [
     {title: "Professional delivery", description: "Kubernetes and Helm delivery on banking assignments at HPS, with functional validation and production support."},
-    {title: "Personal projects", description: "Docker Compose and GitHub Actions delivery on a self-hosted runner for JobWatcher and PS5 Deals Watcher, with health checks, on-call paging and verified backups."},
+    {title: "Personal projects", description: "Docker Compose and GitHub Actions delivery on a self-hosted runner for JobWatcher and Deals Watcher, with health checks, on-call paging and verified backups."},
     {title: "AWS learning", description: "Solutions Architect – Associate preparation in progress. Focus: access control, networking, availability and cost-aware architecture."},
   ],
   fr: [
     {title: "Pratique professionnelle", description: "Livraison Kubernetes et Helm sur des missions bancaires chez HPS, avec validation fonctionnelle et support production."},
-    {title: "Projets personnels", description: "Docker Compose et GitHub Actions sur un runner auto-hébergé pour JobWatcher et PS5 Deals Watcher, avec health checks, alertes d'astreinte et sauvegardes vérifiées."},
+    {title: "Projets personnels", description: "Docker Compose et GitHub Actions sur un runner auto-hébergé pour JobWatcher et Deals Watcher, avec health checks, alertes d'astreinte et sauvegardes vérifiées."},
     {title: "Apprentissage AWS", description: "Préparation Solutions Architect – Associate en cours : contrôle des accès, réseau, disponibilité et architecture attentive aux coûts."},
   ],
 };
@@ -659,12 +663,12 @@ export const jobWatcher = {
     description: "A multi-user platform that watches French job boards around the clock and sends each match to the user's own Telegram bot. The hard part is reliability: every check is logged, known faults repair themselves, and the app calls for help when scanning stops.",
     highlights: [
       "Private accounts with individual searches, job history and Telegram settings, alerts switched on or off per search, and password reset by email.",
-      "Searches across job boards and 28 selectable employer career sites, filtered by keywords, location, contract and experience, with duplicates removed between boards.",
+      "Searches across job boards, Station F and 28 selectable employer career sites, filtered by keywords, location, contract and experience, with duplicates removed between boards.",
       "All LinkedIn searches share one paced query. A board that answers \"too many requests\" is slowed down, and the limit is never bypassed.",
       "Durable alert queue with delivery retries and discovery-to-delivery timing.",
       "Application tracking with statuses, dates, notes and change history, kept up to date from recruiters' replies by an n8n workflow.",
       "An automation key per account, revocable at any time, that can only list applications and change their status.",
-      "Every source check is logged. A monitor restarts what it safely can, pages the administrator and asks Claude for a diagnosis.",
+      "Every source check is logged and drawn on live graphs. A monitor restarts what it safely can, pages the administrator and asks Claude for a diagnosis.",
       "Remote MCP endpoint at /mcp: Claude on the web or a phone answers \"today's DevOps offers\" or \"is the app healthy?\" through six read-only tools.",
       "OAuth 2.1 sign-in with the Job Watcher account (dynamic client registration, PKCE, rotating refresh tokens); each user sees only their own data.",
     ],
@@ -760,12 +764,12 @@ export const jobWatcher = {
     description: "Une plateforme multi-utilisateur qui surveille des sites d'emploi français en continu et envoie chaque résultat au bot Telegram de son utilisateur. Le vrai sujet est la fiabilité : chaque vérification est enregistrée, les pannes connues se réparent seules, et l'application appelle à l'aide quand la surveillance s'arrête.",
     highlights: [
       "Comptes privés avec recherches, historique des offres et paramètres Telegram individuels, alertes activables par recherche et mot de passe réinitialisable par e-mail.",
-      "Recherches sur les sites d'emploi et les pages carrière de 28 employeurs au choix, filtrées par mots-clés, lieu, contrat et expérience, sans doublons d'un site à l'autre.",
+      "Recherches sur les sites d'emploi, Station F et les pages carrière de 28 employeurs au choix, filtrées par mots-clés, lieu, contrat et expérience, sans doublons d'un site à l'autre.",
       "Toutes les recherches LinkedIn partagent une seule requête, au rythme maîtrisé. Un site qui répond « trop de requêtes » est ralenti, et la limite n'est jamais contournée.",
       "File d'alertes persistante avec nouvelles tentatives et mesure du délai entre découverte et livraison.",
       "Suivi des candidatures avec statuts, dates, notes et historique, tenu à jour à partir des réponses des recruteurs par un workflow n8n.",
       "Une clé d'automatisation par compte, révocable à tout moment, qui ne peut que lister les candidatures et changer leur statut.",
-      "Chaque vérification est journalisée. Un moniteur relance ce qu'il peut sans risque, alerte l'administrateur et demande un diagnostic à Claude.",
+      "Chaque vérification est journalisée et tracée sur des graphiques en direct. Un moniteur relance ce qu'il peut sans risque, alerte l'administrateur et demande un diagnostic à Claude.",
       "Endpoint MCP distant sur /mcp : depuis le web ou un téléphone, Claude répond à « les offres DevOps du jour » ou « l'application va-t-elle bien ? » via six outils en lecture seule.",
       "Connexion OAuth 2.1 avec le compte Job Watcher (enregistrement dynamique du client, PKCE, jetons de rafraîchissement renouvelés) ; chaque utilisateur ne voit que ses propres données.",
     ],
