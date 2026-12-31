@@ -1,9 +1,7 @@
 import { Layers, Shrink } from "lucide-react";
 import { type CSSProperties, type PointerEvent, useLayoutEffect, useRef, useState } from "react";
-import dashboard1000 from "../assets/jobwatcher-dashboard-1000.webp";
-import dashboard from "../assets/jobwatcher-dashboard.webp";
-import mobile from "../assets/jobwatcher-mobile.webp";
 import telegram from "../assets/jobwatcher-telegram.webp";
+import { jobShots } from "../data/jobScreens";
 import { jobWatcher, type Language } from "../data/portfolio";
 import { Box, Can, Face, Island, at } from "./iso";
 
@@ -235,6 +233,7 @@ function measure(stage: HTMLElement): Plan {
  */
 export function JobWatcherParts({ language }: { language: Language }) {
   const t = jobWatcher[language].exploded;
+  const { dashboard, dashboard1000, mobile } = jobShots[language];
   const stage = useRef<HTMLDivElement>(null);
   const closing = useRef(0);
   const [open, setOpen] = useState(false);

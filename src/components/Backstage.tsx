@@ -1,7 +1,6 @@
 import { Layers, X } from "lucide-react";
 import { type ReactNode, useId, useRef, useState } from "react";
-import light from "../assets/jobwatcher-light-1000.webp";
-import phone from "../assets/jobwatcher-mobile.webp";
+import { jobShots } from "../data/jobScreens";
 import type { Language } from "../data/portfolio";
 import { showcase } from "../data/showcase";
 import { usePointerLight } from "../lib/pointerLight";
@@ -36,10 +35,10 @@ export function Backstage({ language, children }: { language: Language; children
         </div>
         <div className="backstage-art" aria-hidden="true">
           <span className="win win-light">
-            <img src={light} alt="" width={1000} height={625} loading="lazy" />
+            <img src={jobShots[language].light1000} alt="" width={1000} height={625} loading="lazy" />
           </span>
           <span className="win">
-            <img src={phone} alt="" width={600} height={1300} loading="lazy" />
+            <img src={jobShots[language].mobile} alt="" width={600} height={1300} loading="lazy" />
           </span>
         </div>
       </div>

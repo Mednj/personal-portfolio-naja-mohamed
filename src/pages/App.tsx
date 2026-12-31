@@ -12,13 +12,6 @@ import incidentOverview800 from "../assets/incident-overview-800.webp";
 import incidentPipeline from "../assets/incident-pipeline.webp";
 import incidentPipeline1200 from "../assets/incident-pipeline-1200.webp";
 import incidentPipeline800 from "../assets/incident-pipeline-800.webp";
-import jobDashboard from "../assets/jobwatcher-dashboard.webp";
-import jobDashboard1000 from "../assets/jobwatcher-dashboard-1000.webp";
-import jobLight from "../assets/jobwatcher-light.webp";
-import jobLight1000 from "../assets/jobwatcher-light-1000.webp";
-import jobSources from "../assets/jobwatcher-sources.webp";
-import jobSources1000 from "../assets/jobwatcher-sources-1000.webp";
-import jobMobile from "../assets/jobwatcher-mobile.webp";
 import jobTelegram from "../assets/jobwatcher-telegram.webp";
 import jobTelegramActions from "../assets/jobwatcher-telegram-actions.webp";
 import jobApplications from "../assets/jobwatcher-applications.webp";
@@ -33,11 +26,20 @@ import jobOauth from "../assets/jobwatcher-oauth.webp";
 import jobRepliesFlow from "../assets/jobwatcher-replies-flow.webp";
 import jobRepliesTelegram from "../assets/jobwatcher-replies-telegram.webp";
 import jobReplies from "../assets/jobwatcher-replies.webp";
-import watcherScreenshot from "../assets/ps5-watcher.webp";
-import watcherScreenshot900 from "../assets/ps5-watcher-900.webp";
+import dealsHome from "../assets/deals-deals.webp";
+import dealsHome1200 from "../assets/deals-deals-1200.webp";
+import dealsHome800 from "../assets/deals-deals-800.webp";
+import dealsHistory from "../assets/deals-history.webp";
+import dealsHistory1200 from "../assets/deals-history-1200.webp";
+import dealsHistory800 from "../assets/deals-history-800.webp";
+import dealsNewWatch from "../assets/deals-new-watch.webp";
+import dealsNewWatch1200 from "../assets/deals-new-watch-1200.webp";
+import dealsNewWatch800 from "../assets/deals-new-watch-800.webp";
+import dealsWatches from "../assets/deals-watches.webp";
+import dealsWatches1200 from "../assets/deals-watches-1200.webp";
+import dealsWatches800 from "../assets/deals-watches-800.webp";
 import { ArrowLink } from "../components/ArrowLink";
 import { DownloadButton } from "../components/motion/DownloadButton";
-import { Glide } from "../components/motion/Glide";
 import { HandoffImage } from "../components/motion/HandoffImage";
 import { HoldButton } from "../components/motion/HoldButton";
 import { Magnetic } from "../components/motion/Magnetic";
@@ -61,7 +63,7 @@ import { ProfileTiles } from "../components/ProfileTiles";
 import { ProjectOverview } from "../components/ProjectOverview";
 import { Certificates, SchoolBadges } from "../components/Formation";
 import { TechKeyboard } from "../components/TechKeyboard";
-import { WindowStage } from "../components/WindowStage";
+import { ScreenGallery } from "../components/ScreenGallery";
 import {
   contactFormKey,
   cvHref,
@@ -76,6 +78,7 @@ import {
   phone,
   portfolio,
 } from "../data/portfolio";
+import { jobShots } from "../data/jobScreens";
 import { showcase } from "../data/showcase";
 import { trackProgress } from "../lib/motion";
 import { usePauseOffscreen } from "../lib/pauseOffscreen";
@@ -206,20 +209,25 @@ function Projects({ content, language }: { content: Content; language: Language 
   const folds = showcase[language].details;
   const [jobView, setJobView] = useState(0);
   const [diagramView, setDiagramView] = useState(0);
+  const shots = jobShots[language];
   const jobScreens = [
-    { src: jobDashboard1000, full: jobDashboard, w: 1800, label: language === "fr" ? "Radar des offres" : "Opportunity radar" },
-    { src: jobLight1000, full: jobLight, w: 1400, label: language === "fr" ? "Mode clair" : "Light mode" },
-    { src: jobSources1000, full: jobSources, w: 1400, label: language === "fr" ? "Performance des sources" : "Source performance" },
+    { src: shots.dashboard1000, full: shots.dashboard, w: 1800, label: language === "fr" ? "Radar des offres" : "Opportunity radar" },
+    { src: shots.monitoring1000, full: shots.monitoring, w: 1800, label: language === "fr" ? "Supervision" : "Monitoring" },
+    { src: shots.light1000, full: shots.light, w: 1800, label: language === "fr" ? "Mode clair" : "Light mode" },
   ];
-  const jobPhones = [jobMobile, jobTelegram, jobTelegramActions];
-  const [incidentView, setIncidentView] = useState(0);
+  const jobPhones = [shots.mobile, jobTelegram, jobTelegramActions];
   const incidentScreens = [
     { full: incidentIncidents, w: 2000, detail: { zoom: 1.85, x: 45.6, y: 58.5, ratio: 2.1 }, m: incidentIncidents1200, s: incidentIncidents800, label: "Incidents" },
     { full: incidentOverview, w: 1600, detail: { zoom: 1.25, x: 20, y: 28.5, ratio: 2.9 }, m: incidentOverview1200, s: incidentOverview800, label: language === "fr" ? "Vue d’ensemble" : "Overview" },
     { full: incidentGuided, w: 1600, detail: { zoom: 1.75, x: 40.9, y: 53.7, ratio: 3.4 }, m: incidentGuided1200, s: incidentGuided800, label: language === "fr" ? "Démo guidée" : "Guided demo" },
     { full: incidentPipeline, w: 1600, detail: { zoom: 2.05, x: 51.2, y: 15.5, ratio: 2.45 }, m: incidentPipeline1200, s: incidentPipeline800, label: language === "fr" ? "Pipeline Kafka" : "Kafka pipeline" },
   ];
-  const incidentScreen = incidentScreens[incidentView];
+  const dealScreens = [
+    { full: dealsHome, w: 2560, detail: { zoom: 2.13, x: 21.7, y: 40.6, ratio: 2.5 }, m: dealsHome1200, s: dealsHome800, label: language === "fr" ? "Les offres" : "Deals" },
+    { full: dealsHistory, w: 2560, detail: { zoom: 2.68, x: 28.5, y: 55, ratio: 2.35 }, m: dealsHistory1200, s: dealsHistory800, label: language === "fr" ? "Historique du prix" : "Price history" },
+    { full: dealsNewWatch, w: 2560, detail: { zoom: 3.5, x: 69.8, y: 16, ratio: 1.68 }, m: dealsNewWatch1200, s: dealsNewWatch800, label: language === "fr" ? "Nouvelle recherche" : "New watch", front: { left: "42%", top: "48%", width: "54%" } },
+    { full: dealsWatches, w: 2560, detail: { zoom: 1.98, x: 47, y: 16.7, ratio: 2.4 }, m: dealsWatches1200, s: dealsWatches800, label: language === "fr" ? "Mes recherches" : "My watches" },
+  ];
 
   return (
     <section id="projects" className="scroll-mt-16 border-t hairline py-14 sm:py-20">
@@ -257,51 +265,31 @@ function Projects({ content, language }: { content: Content; language: Language 
               </dl>
             </div>
             <div className="lg:col-span-7">
-              <WindowStage
+              <ScreenGallery
+                screens={incidentScreens}
+                name={p.projectTitle}
                 tone="blue"
                 side={-12}
-                back={{ src: incidentScreen.m, srcSet: `${incidentScreen.s} 800w, ${incidentScreen.m} 1200w, ${incidentScreen.full} ${incidentScreen.w}w`, sizes: "(min-width: 1024px) 56vw, 95vw", width: 1600, height: 1000, ratio: 1.6 }}
                 backAt={{ left: "6%", top: "9%", width: "102%" }}
-                front={{ src: incidentScreen.full, width: 1600, height: 1000, ...incidentScreen.detail }}
                 frontAt={{ left: "4%", top: "53%", width: "68%" }}
-                href={incidentScreen.full}
-                alt={`${p.projectTitle}: ${incidentScreen.label}`}
                 openLabel={ui.fullCapture}
+                caption={ui.incidentCaption}
               />
-              <div className="relative mt-3 grid grid-cols-4 gap-2" role="group" aria-label={p.projectTitle}>
-                {incidentScreens.map((screen, i) => (
-                  <button
-                    key={i}
-                    data-glide
-                    type="button"
-                    onClick={() => setIncidentView(i)}
-                    aria-pressed={incidentView === i}
-                    className="overflow-hidden rounded-[0.35rem] border hairline text-left transition-colors hover:border-signal"
-                  >
-                    <img src={screen.s} alt="" className="aspect-[16/10] w-full object-cover object-left-top" width={800} height={500} loading="lazy" />
-                    <span className="block border-t hairline px-1 py-2 text-[clamp(0.65rem,3.3vw,0.75rem)] leading-tight tracking-tight text-muted sm:px-2.5 sm:leading-snug sm:tracking-normal sm:text-[0.9375rem]">
-                      {screen.label}
-                    </span>
-                  </button>
-                ))}
-                <Glide active={incidentView} className="rounded-[0.35rem] border-2 border-ink" />
-              </div>
-              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.incidentCaption}</p>
             </div>
           </div>
           <NoteCards title={ui.engineering} set="incident" questions={p.questions} answers={[...p.highlights, p.note]} labels={ui.cards} />
         </article>
 
-        <article id="ps5-watcher" className="scroll-mt-20 mt-16 sm:mt-24">
+        <article id="deals-watcher" className="scroll-mt-20 mt-16 sm:mt-24">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="lg:col-span-5">
               <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
               <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{watcher.description}</p>
               <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
-                <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher" external>
+                <ArrowLink href="https://github.com/Mednj/deals-watcher" external>
                   {watcher.repoLabel}
                 </ArrowLink>
-                <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher#readme" external>
+                <ArrowLink href="https://github.com/Mednj/deals-watcher#readme" external>
                   README
                 </ArrowLink>
               </div>
@@ -321,18 +309,16 @@ function Projects({ content, language }: { content: Content; language: Language 
               </dl>
             </div>
             <div className="lg:col-span-7">
-              <WindowStage
+              <ScreenGallery
+                screens={dealScreens}
+                name={watcher.title}
                 tone="coral"
                 side={12}
-                back={{ src: watcherScreenshot900, srcSet: `${watcherScreenshot900} 900w, ${watcherScreenshot} 1265w`, sizes: "(min-width: 1024px) 50vw, 90vw", width: 1265, height: 1584, ratio: 1.28 }}
-                backAt={{ left: "-3%", top: "10%", width: "92%" }}
-                front={{ src: watcherScreenshot, width: 1265, height: 1584, zoom: 1.32, x: 21.5, y: 29.2, ratio: 2.75 }}
-                frontAt={{ left: "30%", top: "55%", width: "67%" }}
-                href={watcherScreenshot}
-                alt={language === "fr" ? "Capture réelle du tableau de bord PS5 Deals Watcher" : "Actual PS5 Deals Watcher dashboard screenshot"}
+                backAt={{ left: "-6%", top: "9%", width: "102%" }}
+                frontAt={{ left: "28%", top: "55%", width: "68%" }}
                 openLabel={ui.fullCapture}
+                caption={ui.watcherCaption}
               />
-              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.watcherCaption}</p>
             </div>
           </div>
           <NoteCards title={ui.engineering} set="deals" questions={watcher.questions} answers={[...watcher.highlights, watcher.note]} labels={ui.cards} />

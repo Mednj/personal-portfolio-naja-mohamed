@@ -15,7 +15,7 @@ Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud
 - Playable JobWatcher demo, inside its closed detail: pick or write a job title and follow it through matching, the Telegram alert and Claude's answer. `src/lib/jobMatch.ts` is a port of the app's own matching rules; the offers are fictional and Claude's answers are simulated
 - French and English versions, light and dark themes (both remembered in `localStorage`)
 - Experience shown as an expandable index of client programmes, with official client and employer logos
-- Case studies for four personal projects, with real screenshots: Agent Pay Guard (the main one), AI Incident & Log Investigation Platform, PS5 Deals Watcher and JobWatcher
+- Case studies for four personal projects, with real screenshots: Agent Pay Guard (the main one), AI Incident & Log Investigation Platform, Deals Watcher and JobWatcher
 - Experience as a map: each client mission flies out from HPS and plays its own illustrated scene
 - Line-engraved portrait that reveals the photo, JobWatcher view that comes apart into eight illustrated parts, live Lyon clock and scroll reveals, with motion disabled for visitors who prefer reduced motion
 - Self-hosted fonts and WebP images, link-preview card (Open Graph and Twitter tags) and a downloadable CV

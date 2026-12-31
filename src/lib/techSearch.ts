@@ -25,7 +25,7 @@ export function findUsage(query: string, content: Content, language: Language) {
   const projects = [
     { label: guard[language].name, href: "#agent-pay-guard", stack: guardStack },
     { label: content.projects.projectTitle, href: "#incident-platform", stack: content.projects.stack },
-    { label: dealWatcher[language].title, href: "#ps5-watcher", stack: dealWatcherStack },
+    { label: dealWatcher[language].title, href: "#deals-watcher", stack: dealWatcherStack },
     { label: "JobWatcher", href: "#jobwatcher", stack: jobWatcherStack },
   ];
   for (const { label, href, stack } of projects) if (stack.some(isMatch)) usage.push({ label, href });

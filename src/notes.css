@@ -177,10 +177,10 @@
     padding: 1rem 0 0;
     overflow: visible;
   }
-  .notes[data-set="incident"] > ul {
+  .notes:is([data-set="incident"], [data-set="deals"]) > ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .notes[data-set="incident"] .note-in {
+  .notes:is([data-set="incident"], [data-set="deals"]) .note-in {
     min-height: 12rem;
   }
 }

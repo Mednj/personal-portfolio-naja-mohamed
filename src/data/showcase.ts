@@ -21,7 +21,7 @@ export const showcase = {
     projects: [
       { id: "agent-pay-guard" as const, name: "Agent Pay Guard", line: "Contrôle les achats d’un agent IA" },
       { id: "incident-platform" as const, name: "Plateforme d’incidents", line: "Regroupe les erreurs en incidents" },
-      { id: "ps5-watcher" as const, name: "PS5 Deals Watcher", line: "Surveille les prix selon un budget" },
+      { id: "deals-watcher" as const, name: "Deals Watcher", line: "Trouve un produit sous votre budget" },
       { id: "jobwatcher" as const, name: "JobWatcher", line: "Surveille des sources en continu et prévient en cas de panne" },
     ],
     hero: {
@@ -68,13 +68,13 @@ export const showcase = {
           action: { label: "Démo en ligne", href: "https://incident-platform-ai.vercel.app/" },
         },
         {
-          id: "ps5-watcher" as const,
-          name: "PS5 Deals Watcher",
+          id: "deals-watcher" as const,
+          name: "Deals Watcher",
           tag: "Python · FastAPI · Docker",
-          problem: "Les bons prix sont éparpillés sur quatre sites français.",
-          built: "Un service auto-hébergé qui compare chaque offre à un budget et prévient sur Telegram.",
+          problem: "Une bonne occasion sur Leboncoin ou Vinted part avant qu’on la voie.",
+          built: "Un service auto-hébergé : on donne un produit et un prix maximum, il surveille les sites et prévient sur Telegram.",
           key: "Ne pas perdre une alerte : elle est enregistrée, renvoyée si l’envoi échoue, et dédoublonnée dans la file.",
-          action: { label: "Code source", href: "https://github.com/Mednj/ps5-deal-watcher" },
+          action: { label: "Code source", href: "https://github.com/Mednj/deals-watcher" },
         },
         {
           id: "jobwatcher" as const,
@@ -153,7 +153,7 @@ export const showcase = {
     projects: [
       { id: "agent-pay-guard" as const, name: "Agent Pay Guard", line: "Controls what an AI agent can buy" },
       { id: "incident-platform" as const, name: "Incident platform", line: "Groups errors into incidents" },
-      { id: "ps5-watcher" as const, name: "PS5 Deals Watcher", line: "Watches prices against a budget" },
+      { id: "deals-watcher" as const, name: "Deals Watcher", line: "Finds any product under your budget" },
       { id: "jobwatcher" as const, name: "JobWatcher", line: "Watches sources around the clock and calls when it breaks" },
     ],
     hero: {
@@ -200,13 +200,13 @@ export const showcase = {
           action: { label: "Live demo", href: "https://incident-platform-ai.vercel.app/" },
         },
         {
-          id: "ps5-watcher" as const,
-          name: "PS5 Deals Watcher",
+          id: "deals-watcher" as const,
+          name: "Deals Watcher",
           tag: "Python · FastAPI · Docker",
-          problem: "Good prices are spread over four French sites.",
-          built: "A self-hosted service that checks each offer against a budget and alerts on Telegram.",
+          problem: "A good second-hand deal is gone before you see it.",
+          built: "A self-hosted service: give it a product and a maximum price, it watches the sites and alerts you on Telegram.",
           key: "Not losing an alert: it is stored, sent again if delivery fails, and deduplicated in the queue.",
-          action: { label: "Source code", href: "https://github.com/Mednj/ps5-deal-watcher" },
+          action: { label: "Source code", href: "https://github.com/Mednj/deals-watcher" },
         },
         {
           id: "jobwatcher" as const,
