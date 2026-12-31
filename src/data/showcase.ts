@@ -47,6 +47,7 @@ export const showcase = {
     overview: {
       labels: ["Le problème", "Ce que j’ai construit", "Le point clé"],
       more: "Voir en détail",
+      film: "Voir le film (1 min 22)",
       items: [
         {
           id: "agent-pay-guard" as const,
@@ -54,7 +55,7 @@ export const showcase = {
           tag: "Java 17 · ISO 8583 · Stripe · Claude",
           problem: "Une IA qui fait des achats peut se faire piéger par n’importe quelle page web.",
           built: "Une couche de contrôle, sans aucune IA, entre l’agent et l’argent : vous approuvez un maximum, elle vérifie chaque règle et paie.",
-          key: "Partir du principe que l’IA est déjà manipulée. 19 attaques sont rejouées à chaque modification du code.",
+          key: "Partir du principe que l’IA est déjà manipulée. 26 attaques sont rejouées à chaque modification du code.",
           action: { label: "Essayer de le piéger", href: "#guard-demo" },
         },
         {
@@ -178,6 +179,7 @@ export const showcase = {
     overview: {
       labels: ["The problem", "What I built", "The key point"],
       more: "See the details",
+      film: "Watch the film (1 min 22)",
       items: [
         {
           id: "agent-pay-guard" as const,
@@ -185,7 +187,7 @@ export const showcase = {
           tag: "Java 17 · ISO 8583 · Stripe · Claude",
           problem: "An AI that buys things can be tricked by any web page.",
           built: "A control layer with no AI in it, between the agent and the money: you approve a maximum, it checks every rule and pays.",
-          key: "Assuming the AI is already manipulated. 19 attacks are replayed on every code change.",
+          key: "Assuming the AI is already manipulated. 26 attacks are replayed on every code change.",
           action: { label: "Try to trick it", href: "#guard-demo" },
         },
         {

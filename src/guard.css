@@ -837,6 +837,149 @@
   }
 }
 
+/* Film */
+.film {
+  position: relative;
+  /* Picture and controls stay together in the window. */
+  max-width: max(20rem, calc((100svh - 11rem) * 1.7778));
+  margin: 1.75rem auto 0;
+}
+.film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(1rem, 2.4vw, 2rem);
+  background: #f0b21c;
+  contain: paint;
+}
+.film-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+.film-sound {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding: 0 1.1rem;
+  border-radius: 99px;
+  background: #6b1030;
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.25s;
+}
+@media (min-width: 640px) {
+  .film-sound {
+    position: absolute;
+    top: clamp(0.6rem, 1.6vw, 1.5rem);
+    right: clamp(0.6rem, 1.6vw, 1.5rem);
+    width: auto;
+    margin: 0;
+  }
+}
+.film-sound:hover {
+  transform: scale(1.04);
+}
+.film-sound small {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+.film-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.film-bar > button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+}
+.film-bar > button:first-child {
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+}
+.film-bar > button:not(:first-child):hover {
+  background: rgb(var(--line) / 0.1);
+}
+.film-bar ol {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  gap: 0.25rem;
+  padding: 0 0.4rem;
+}
+.film-bar li {
+  min-width: 0;
+  flex-basis: 0;
+}
+.film-bar li button {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-top: 1.2rem;
+  text-align: left;
+}
+.film-bar li span {
+  display: block;
+  height: 0.35rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(var(--line) / 0.2);
+}
+.film-bar li i {
+  display: block;
+  height: 100%;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.film-bar li b {
+  display: none;
+  white-space: nowrap;
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgb(var(--muted));
+}
+.film-bar li[data-current="true"] b {
+  font-weight: 700;
+  color: rgb(var(--ink));
+}
+.film-line {
+  min-height: 3.2em;
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+@media (min-width: 1024px) {
+  .film-bar li b {
+    display: block;
+  }
+}
+@media (min-width: 768px) {
+  .film-line {
+    min-height: 1.45em;
+    margin-top: 0.9rem;
+    text-align: center;
+    font-size: 1.25rem;
+  }
+  /* The film carries its own English captions, large enough to read here. */
+  .film-line[data-lang="en"] {
+    display: none;
+  }
+}
+
 /* Attack wall */
 .wall {
   margin-top: 1rem;
@@ -872,6 +1015,10 @@
 .wall [data-group="3"] {
   --c: #9a6be0;
   --d: #45288f;
+}
+.wall [data-group="4"] {
+  --c: #e0a02c;
+  --d: #7a4a06;
 }
 .wall-groups {
   display: flex;
@@ -912,6 +1059,7 @@
   border-radius: 1rem;
 }
 .wall-count {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1016,11 +1164,12 @@
     grid-column: 1 / -1;
   }
   .wall-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.75rem;
   }
-  .wall-grid li > span {
-    font-size: 1.0625rem;
+}
+@media (min-width: 1200px) {
+  .wall-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
 

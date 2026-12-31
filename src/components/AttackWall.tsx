@@ -4,7 +4,7 @@ import { attacks, guard } from "../data/guard";
 import type { Language } from "../data/portfolio";
 import { prefersReducedMotion } from "../lib/motion";
 
-/** The attack suite: nineteen attacks thrown one after the other, each stopped with its code. */
+/** The attack suite: twenty-six attacks thrown one after the other, each stopped with its code. */
 export function AttackWall({ language }: { language: Language }) {
   const t = guard[language].wall;
   const ref = useRef<HTMLDivElement>(null);

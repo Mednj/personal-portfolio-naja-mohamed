@@ -18,7 +18,7 @@ const shots = {
 
 /** The projects told the same way, the main one first and larger, before the detail of each. */
 export function ProjectOverview({ language }: { language: Language }) {
-  const { labels, more, items } = showcase[language].overview;
+  const { labels, more, film, items } = showcase[language].overview;
   const ref = usePointerLight<HTMLUListElement>();
   return (
     <ul ref={ref} className="overview">
@@ -45,8 +45,8 @@ export function ProjectOverview({ language }: { language: Language }) {
               <ArrowLink href={action.href} variant="solid" external={action.href.startsWith("http")}>
                 {action.label}
               </ArrowLink>
-              <a href={`#${id}`} className="link-underline" aria-label={`${more} : ${name}`}>
-                {more}
+              <a href={`#${id}`} className="link-underline" aria-label={`${id === "agent-pay-guard" ? film : more} : ${name}`}>
+                {id === "agent-pay-guard" ? film : more}
               </a>
             </div>
           </div>
