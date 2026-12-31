@@ -12,8 +12,7 @@
 }
 
 .nav-on-hero {
-  background: rgb(var(--field) / 0.55);
-  backdrop-filter: blur(12px);
+  background: rgb(var(--field));
 }
 
 /* Hero */

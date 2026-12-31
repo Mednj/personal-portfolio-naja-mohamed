@@ -471,17 +471,29 @@
   border-color: transparent;
   background: rgb(var(--accent));
   color: rgb(var(--on-accent));
-  animation: guard-call 1.5s ease-out infinite;
+  position: relative;
 }
 .guard-actions .is-main:hover {
   background: #ffc9a6;
 }
+/* The halo only changes opacity and size, which costs no repaint. */
+.guard-actions .is-main::after {
+  content: "";
+  position: absolute;
+  inset: -0.45rem;
+  border: 0.45rem solid rgb(255 181 138 / 0.7);
+  border-radius: inherit;
+  animation: guard-call 1.5s ease-out infinite;
+  pointer-events: none;
+}
 @keyframes guard-call {
   from {
-    box-shadow: 0 0 0 0 rgb(255 181 138 / 0.7);
+    opacity: 1;
+    transform: scale(0.95);
   }
   to {
-    box-shadow: 0 0 0 0.9rem rgb(255 181 138 / 0);
+    opacity: 0;
+    transform: none;
   }
 }
 .guard-rules {

@@ -1,4 +1,4 @@
-import { type CSSProperties } from "react";
+import { type CSSProperties, useEffect } from "react";
 import absaLogo from "../assets/logos/absa.svg";
 import ersteLogo from "../assets/logos/erste.svg";
 import fnbLogo from "../assets/logos/fnb.svg";
@@ -6,6 +6,7 @@ import hsbcLogo from "../assets/logos/hsbc.svg";
 import polytechLogo from "../assets/schools/polytech-lyon.webp";
 import { cvHref, type Language, portfolio } from "../data/portfolio";
 import { showcase } from "../data/showcase";
+import { prefersReducedMotion } from "../lib/motion";
 import { usePointerLight } from "../lib/pointerLight";
 import { ArrowLink } from "./ArrowLink";
 import { EngravedPortrait } from "./EngravedPortrait";
@@ -24,6 +25,18 @@ export function Hero({ language }: { language: Language }) {
   const { ui } = portfolio[language];
   const t = showcase[language].hero;
   const root = usePointerLight<HTMLElement>();
+
+  // The three parts of the sentence light up in turn, each with its card. Nothing moves between two beats.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || prefersReducedMotion()) return;
+    let beat = 0;
+    const id = window.setInterval(() => {
+      if (document.hidden || el.hasAttribute("data-paused")) return;
+      el.dataset.beat = String(beat++ % 3);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [root]);
 
   return (
     <section ref={root} id="top" className="hero field">

@@ -9,7 +9,7 @@ import { usePointerLight } from "../lib/pointerLight";
 
 type Content = (typeof portfolio)[Language];
 
-export const schoolLogos: Record<string, { src: string; alt: string; width: number; height: number }> = {
+const logos: Record<string, { src: string; alt: string; width: number; height: number }> = {
   polytech: { src: polytechLogo, alt: "Polytech Lyon", width: 341, height: 106 },
   emsi: { src: emsiLogo, alt: "EMSI", width: 208, height: 204 },
   cpge: { src: cpgeLogo, alt: "CPGE", width: 225, height: 225 },
@@ -68,7 +68,7 @@ function Badge({ item, now }: { item: (typeof education)[Language][number]; now?
         s.speed += (-38 * s.angle - 1.5 * s.speed) * dt;
         s.angle += s.speed * dt;
       }
-      ref.current?.style.setProperty("--swing", `${s.angle.toFixed(2)}deg`);
+      if (ref.current) ref.current.style.transform = `rotate(${s.angle.toFixed(2)}deg)`;
       const moving = s.held || Math.abs(s.angle) > 0.04 || Math.abs(s.speed) > 0.4;
       s.frame = moving ? requestAnimationFrame(step) : 0;
     };
@@ -147,7 +147,7 @@ function Badge({ item, now }: { item: (typeof education)[Language][number]; now?
           <h3>{item.title}</h3>
           <div className="badge-school">
             <span className="badge-logo">
-              <img {...schoolLogos[item.logo]} loading="lazy" />
+              <img {...logos[item.logo]} loading="lazy" />
             </span>
             <span>{item.school}</span>
           </div>
@@ -165,7 +165,7 @@ export function SchoolBadges({ content, language }: { content: Content; language
   const items = education[language];
   const { employer } = content.experienceIntro;
   return (
-    <div className="badges">
+    <div id="education" className="badges scroll-mt-24">
       <div className="badges-rail" aria-hidden="true">
         {Array.from({ length: 11 }, (_, i) => (
           <span key={i} className="badges-year" style={at(first + i) as CSSProperties}>

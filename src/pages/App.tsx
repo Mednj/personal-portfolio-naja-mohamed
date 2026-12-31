@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, startTransition, useEffect, useRef, useState } from "react";
 import incidentGuided from "../assets/incident-guided.webp";
 import incidentGuided1200 from "../assets/incident-guided-1200.webp";
 import incidentGuided800 from "../assets/incident-guided-800.webp";
@@ -42,7 +42,6 @@ import { HandoffImage } from "../components/motion/HandoffImage";
 import { HoldButton } from "../components/motion/HoldButton";
 import { Magnetic } from "../components/motion/Magnetic";
 import { ProgressFace } from "../components/motion/ProgressFace";
-import { CareerPath } from "../components/CareerPath";
 import { Diagram, type DiagramImage } from "../components/Diagram";
 import { Fold } from "../components/Fold";
 import { GuardCase } from "../components/GuardCase";
@@ -79,6 +78,7 @@ import {
 } from "../data/portfolio";
 import { showcase } from "../data/showcase";
 import { trackProgress } from "../lib/motion";
+import { usePauseOffscreen } from "../lib/pauseOffscreen";
 import { useReveal } from "../lib/useReveal";
 
 type Content = (typeof portfolio)[Language];
@@ -114,7 +114,22 @@ function App() {
     localStorage.setItem("language", language);
   }, [content.metaDescription, content.metaTitle, language]);
 
-  useReveal(language);
+  // The opening screen is painted first; the rest is then rendered in small slices that never block the page.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => startTransition(() => setReady(true)));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+  useEffect(() => {
+    if (!ready || location.hash.length < 2) return;
+    const land = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    land();
+    // Text moves a little when the fonts arrive.
+    document.fonts.ready.then(land);
+  }, [ready]);
+
+  useReveal(`${language}${ready}`);
+  usePauseOffscreen(`${language}${ready}`);
 
   function goToMission(index: number) {
     setMission(index);
@@ -123,17 +138,20 @@ function App() {
 
   return (
     <div className="min-h-screen">
-      <Navbar language={language} onLanguageChange={setLanguage} />
+      <Navbar ready={ready} language={language} onLanguageChange={setLanguage} />
       <main id="home">
         <Hero language={language} />
-        <About content={content} language={language} />
-        <Experience content={content} mission={mission} setMission={setMission} />
-        <Education content={content} language={language} />
-        <Skills content={content} language={language} onMission={goToMission} />
-        <Projects content={content} language={language} />
-        <Contact content={content} />
+        {ready && (
+          <>
+            <About content={content} language={language} />
+            <Experience content={content} mission={mission} setMission={setMission} />
+            <Skills content={content} language={language} onMission={goToMission} />
+            <Projects content={content} language={language} />
+            <Contact content={content} />
+          </>
+        )}
       </main>
-      <Footer content={content} />
+      {ready && <Footer content={content} />}
     </div>
   );
 }
@@ -146,7 +164,7 @@ function About({ content, language }: { content: Content; language: Language }) 
     <section id="about" className="scroll-mt-16 py-14 sm:py-20">
       <div className="shell">
         <SectionHeader eyebrow={about.eyebrow} title={about.title} />
-        <CareerPath content={content} language={language} />
+        <SchoolBadges content={content} language={language} />
         <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6">
             <p className="reveal text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.4]">{about.lead}</p>
@@ -554,20 +572,6 @@ function Skills({ content, language, onMission }: { content: Content; language: 
           ))}
         </ul>
         <TechKeyboard content={content} language={language} onMission={onMission} />
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------- Education */
-
-function Education({ content, language }: { content: Content; language: Language }) {
-  const { educationIntro: intro } = content;
-  return (
-    <section id="education" className="scroll-mt-16 py-14 sm:py-20">
-      <div className="shell">
-        <SectionHeader eyebrow={intro.eyebrow} title={intro.title} />
-        <SchoolBadges content={content} language={language} />
         <h3 className="mt-12 text-2xl font-bold tracking-tight">{intro.certTitle}</h3>
         <Certificates content={content} language={language} />
       </div>

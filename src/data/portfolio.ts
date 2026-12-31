@@ -10,17 +10,15 @@ export const phone = { label: "+33 7 45 50 11 92", href: "tel:+33745501192" };
 
 export const navItems = {
   en: [
-    { label: "Profile", href: "#about" },
+    { label: "Profile & education", href: "#about" },
     { label: "Experience", href: "#experience" },
-    { label: "Education", href: "#education" },
     { label: "Expertise", href: "#skills" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
   fr: [
-    { label: "Profil", href: "#about" },
+    { label: "Profil et formation", href: "#about" },
     { label: "Expérience", href: "#experience" },
-    { label: "Formation", href: "#education" },
     { label: "Expertise", href: "#skills" },
     { label: "Projets", href: "#projects" },
     { label: "Contact", href: "#contact" },
@@ -72,10 +70,8 @@ export const portfolio = {
       builtWith: "Designed and built in Lyon.",
     },
     about: {
-      eyebrow: "Profile",
+      eyebrow: "Profile & education",
       title: "Software engineering grounded in *production*.",
-      path: "My path",
-      pathWork: "Four banks, five countries",
       lead:
         "At HPS, a payment software company, I worked on critical payment systems for international banks: Java and Spring Boot services, Kafka pipelines, API integrations and production incident analysis.",
       paragraphs: [
@@ -163,6 +159,7 @@ export const portfolio = {
       },
     ],
     skillsIntro: {
+      certTitle: "Certifications",
       eyebrow: "Expertise",
       short: [
         { group: "Core engineering", items: "Java, Spring Boot, Kafka, SQL", used: "Two years on banking payments at HPS, then Agent Pay Guard and the incident platform." },
@@ -180,11 +177,6 @@ export const portfolio = {
         light: "Light up the keys used at:",
         everyday: "Part of the everyday toolkit.",
       },
-    },
-    educationIntro: {
-      eyebrow: "Education",
-      title: "Computer science foundations, backed by *cloud* certifications.",
-      certTitle: "Certifications",
     },
     projects: {
       eyebrow: "Projects",
@@ -291,10 +283,8 @@ export const portfolio = {
       builtWith: "Conçu et développé à Lyon.",
     },
     about: {
-      eyebrow: "Profil",
+      eyebrow: "Profil et formation",
       title: "Une pratique du logiciel ancrée dans la *production*.",
-      path: "Mon parcours",
-      pathWork: "Quatre banques, cinq pays",
       lead:
         "Chez HPS, éditeur de logiciels de paiement, j’ai travaillé sur des systèmes de paiement critiques pour des banques internationales : services Java et Spring Boot, pipelines Kafka, intégrations API et analyse d’incidents de production.",
       paragraphs: [
@@ -382,6 +372,7 @@ export const portfolio = {
       },
     ],
     skillsIntro: {
+      certTitle: "Certifications",
       eyebrow: "Expertise",
       short: [
         { group: "Cœur de métier", items: "Java, Spring Boot, Kafka, SQL", used: "Deux ans sur les paiements bancaires chez HPS, puis Agent Pay Guard et la plateforme d’incidents." },
@@ -399,11 +390,6 @@ export const portfolio = {
         light: "Allumer les touches de :",
         everyday: "Fait partie de la boîte à outils du quotidien.",
       },
-    },
-    educationIntro: {
-      eyebrow: "Formation",
-      title: "Des bases solides en informatique, complétées par des certifications *cloud*.",
-      certTitle: "Certifications",
     },
     projects: {
       eyebrow: "Projets",

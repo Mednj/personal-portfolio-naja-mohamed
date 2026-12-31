@@ -8,11 +8,13 @@ import { ThemeToggle } from "./motion/ThemeToggle";
 const languages = ["fr", "en"] as const;
 
 type NavbarProps = {
+  /** True once every section is on the page. */
+  ready: boolean;
   language: Language;
   onLanguageChange: (language: Language) => void;
 };
 
-export function Navbar({ language, onLanguageChange }: NavbarProps) {
+export function Navbar({ ready, language, onLanguageChange }: NavbarProps) {
   const ui = portfolio[language].ui;
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
@@ -48,7 +50,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
     );
     document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [ready]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -78,7 +80,7 @@ export function Navbar({ language, onLanguageChange }: NavbarProps) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 text-ink transition-[background-color,border-color] duration-500 ${
-        scrolled || open ? `border-b hairline ${open ? "bg-paper" : "bg-paper/90 backdrop-blur-md"}` : "field nav-on-hero border-b border-transparent"
+        scrolled || open ? `border-b hairline ${open ? "bg-paper" : "bg-paper"}` : "field nav-on-hero border-b border-transparent"
       }`}
     >
       <nav className="shell flex h-16 items-center justify-between gap-6">
