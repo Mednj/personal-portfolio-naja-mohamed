@@ -45,6 +45,8 @@ import { ProgressFace } from "../components/motion/ProgressFace";
 import { EngravedPortrait } from "../components/EngravedPortrait";
 import { Diagram, type DiagramImage } from "../components/Diagram";
 import { Fold } from "../components/Fold";
+import { GuardCase } from "../components/GuardCase";
+import { NextProject } from "../components/NextProject";
 import { Hero } from "../components/Hero";
 import { JobWatcherDemo } from "../components/JobWatcherDemo";
 import { JobWatcherParts } from "../components/JobWatcherParts";
@@ -224,6 +226,117 @@ function Projects({ content, language }: { content: Content; language: Language 
         <SectionHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
         <ProjectOverview language={language} />
 
+        <GuardCase language={language} cards={ui.cards} notesTitle={ui.engineering} />
+
+        <article id="incident-platform" className="scroll-mt-20 mt-16 sm:mt-24">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="lg:col-span-5">
+              <CaseHeader kicker={p.kicker} title={p.projectTitle} />
+              <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{p.description}</p>
+              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
+                <ArrowLink href={p.liveDemoUrl} variant="solid" external>
+                  {p.liveDemoLabel}
+                </ArrowLink>
+                <ArrowLink href={p.repoUrl} external>
+                  {p.repoLabel}
+                </ArrowLink>
+              </div>
+              <dl className="mt-8 grid grid-cols-3 gap-4">
+                {p.metrics.map(([value, label], i) => (
+                  <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 70)}>
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="text-5xl font-bold leading-none tracking-tightest">{value}</dd>
+                    <dd className="mt-2 text-[0.9375rem] leading-snug text-muted">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+              <dl className="mt-6 space-y-3 border-t hairline pt-5">
+                <MetaRow label={ui.status} value={p.status} />
+                <MetaRow label={ui.stack} value={p.stack.join(" · ")} />
+              </dl>
+            </div>
+            <div className="lg:col-span-7">
+              <WindowStage
+                tone="blue"
+                side={-12}
+                back={{ src: incidentScreen.m, srcSet: `${incidentScreen.s} 800w, ${incidentScreen.m} 1200w, ${incidentScreen.full} ${incidentScreen.w}w`, sizes: "(min-width: 1024px) 56vw, 95vw", width: 1600, height: 1000, ratio: 1.6 }}
+                backAt={{ left: "6%", top: "9%", width: "102%" }}
+                front={{ src: incidentScreen.full, width: 1600, height: 1000, ...incidentScreen.detail }}
+                frontAt={{ left: "4%", top: "53%", width: "68%" }}
+                href={incidentScreen.full}
+                alt={`${p.projectTitle}: ${incidentScreen.label}`}
+                openLabel={ui.fullCapture}
+              />
+              <div className="relative mt-3 grid grid-cols-4 gap-2" role="group" aria-label={p.projectTitle}>
+                {incidentScreens.map((screen, i) => (
+                  <button
+                    key={i}
+                    data-glide
+                    type="button"
+                    onClick={() => setIncidentView(i)}
+                    aria-pressed={incidentView === i}
+                    className="overflow-hidden rounded-[0.35rem] border hairline text-left transition-colors hover:border-signal"
+                  >
+                    <img src={screen.s} alt="" className="aspect-[16/10] w-full object-cover object-left-top" width={800} height={500} loading="lazy" />
+                    <span className="block border-t hairline px-1 py-2 text-[clamp(0.65rem,3.3vw,0.75rem)] leading-tight tracking-tight text-muted sm:px-2.5 sm:leading-snug sm:tracking-normal sm:text-[0.9375rem]">
+                      {screen.label}
+                    </span>
+                  </button>
+                ))}
+                <Glide active={incidentView} className="rounded-[0.35rem] border-2 border-ink" />
+              </div>
+              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.incidentCaption}</p>
+            </div>
+          </div>
+          <NoteCards title={ui.engineering} set="incident" questions={p.questions} answers={[...p.highlights, p.note]} labels={ui.cards} />
+        </article>
+
+        <article id="ps5-watcher" className="scroll-mt-20 mt-16 sm:mt-24">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="lg:col-span-5">
+              <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
+              <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{watcher.description}</p>
+              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
+                <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher" external>
+                  {watcher.repoLabel}
+                </ArrowLink>
+                <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher#readme" external>
+                  README
+                </ArrowLink>
+              </div>
+              <div className="mt-8 border-t hairline pt-5">
+                <p className="label">{ui.architecture}</p>
+                <ol className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-[0.875rem] sm:gap-x-3 sm:text-[0.9375rem]">
+                  {watcher.flow.map((step, i) => (
+                    <li key={step} className="flex items-center gap-2 sm:gap-3">
+                      <span className="rounded-full border hairline px-2.5 py-1.5 sm:px-3">{step}</span>
+                      {i < watcher.flow.length - 1 ? <span className="text-signal">→</span> : null}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <dl className="mt-6 space-y-3 border-t hairline pt-5">
+                <MetaRow label={ui.stack} value={dealWatcherStack.join(" · ")} />
+              </dl>
+            </div>
+            <div className="lg:col-span-7">
+              <WindowStage
+                tone="coral"
+                side={12}
+                back={{ src: watcherScreenshot900, srcSet: `${watcherScreenshot900} 900w, ${watcherScreenshot} 1265w`, sizes: "(min-width: 1024px) 50vw, 90vw", width: 1265, height: 1584, ratio: 1.28 }}
+                backAt={{ left: "-3%", top: "10%", width: "92%" }}
+                front={{ src: watcherScreenshot, width: 1265, height: 1584, zoom: 1.32, x: 21.5, y: 29.2, ratio: 2.75 }}
+                frontAt={{ left: "30%", top: "55%", width: "67%" }}
+                href={watcherScreenshot}
+                alt={language === "fr" ? "Capture réelle du tableau de bord PS5 Deals Watcher" : "Actual PS5 Deals Watcher dashboard screenshot"}
+                openLabel={ui.fullCapture}
+              />
+              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.watcherCaption}</p>
+            </div>
+          </div>
+          <NoteCards title={ui.engineering} set="deals" questions={watcher.questions} answers={[...watcher.highlights, watcher.note]} labels={ui.cards} />
+        </article>
+
         <article id="jobwatcher" className="scroll-mt-20 mt-16 sm:mt-24">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
@@ -244,10 +357,11 @@ function Projects({ content, language }: { content: Content; language: Language 
               </div>
             </div>
           </div>
-          <div className="full-bleed mb-12 mt-8 sm:mb-16 sm:mt-10">
+          <div className="mt-8 sm:mt-10">
+          <Backstage language={language}>
+          <div className="demo-boxed mb-12 sm:mb-16">
             <JobWatcherDemo language={language} />
           </div>
-          <Backstage language={language}>
           <JobWatcherParts language={language} />
           <div className="mt-8">
             <Fold title={folds.screens}>
@@ -370,116 +484,10 @@ function Projects({ content, language }: { content: Content; language: Language 
             </Fold>
           </div>
           </Backstage>
+          </div>
         </article>
 
-        <article id="incident-platform" className="scroll-mt-20 mt-16 sm:mt-24">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="lg:col-span-5">
-              <CaseHeader kicker={p.kicker} title={p.projectTitle} />
-              <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{p.description}</p>
-              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
-                <ArrowLink href={p.liveDemoUrl} variant="solid" external>
-                  {p.liveDemoLabel}
-                </ArrowLink>
-                <ArrowLink href={p.repoUrl} external>
-                  {p.repoLabel}
-                </ArrowLink>
-              </div>
-              <dl className="mt-8 grid grid-cols-3 gap-4">
-                {p.metrics.map(([value, label], i) => (
-                  <div key={label} className="reveal border-t hairline pt-3" style={delay(i * 70)}>
-                    <dt className="sr-only">{label}</dt>
-                    <dd className="text-5xl font-bold leading-none tracking-tightest">{value}</dd>
-                    <dd className="mt-2 text-[0.9375rem] leading-snug text-muted">{label}</dd>
-                  </div>
-                ))}
-              </dl>
-              <dl className="mt-6 space-y-3 border-t hairline pt-5">
-                <MetaRow label={ui.status} value={p.status} />
-                <MetaRow label={ui.stack} value={p.stack.join(" · ")} />
-              </dl>
-            </div>
-            <div className="lg:col-span-7">
-              <WindowStage
-                tone="blue"
-                side={-12}
-                back={{ src: incidentScreen.m, srcSet: `${incidentScreen.s} 800w, ${incidentScreen.m} 1200w, ${incidentScreen.full} ${incidentScreen.w}w`, sizes: "(min-width: 1024px) 56vw, 95vw", width: 1600, height: 1000, ratio: 1.6 }}
-                backAt={{ left: "6%", top: "9%", width: "102%" }}
-                front={{ src: incidentScreen.full, width: 1600, height: 1000, ...incidentScreen.detail }}
-                frontAt={{ left: "4%", top: "53%", width: "68%" }}
-                href={incidentScreen.full}
-                alt={`${p.projectTitle}: ${incidentScreen.label}`}
-                openLabel={ui.fullCapture}
-              />
-              <div className="relative mt-3 grid grid-cols-4 gap-2" role="group" aria-label={p.projectTitle}>
-                {incidentScreens.map((screen, i) => (
-                  <button
-                    key={i}
-                    data-glide
-                    type="button"
-                    onClick={() => setIncidentView(i)}
-                    aria-pressed={incidentView === i}
-                    className="overflow-hidden rounded-[0.35rem] border hairline text-left transition-colors hover:border-signal"
-                  >
-                    <img src={screen.s} alt="" className="aspect-[16/10] w-full object-cover object-left-top" width={800} height={500} loading="lazy" />
-                    <span className="block border-t hairline px-1 py-2 text-[clamp(0.65rem,3.3vw,0.75rem)] leading-tight tracking-tight text-muted sm:px-2.5 sm:leading-snug sm:tracking-normal sm:text-[0.9375rem]">
-                      {screen.label}
-                    </span>
-                  </button>
-                ))}
-                <Glide active={incidentView} className="rounded-[0.35rem] border-2 border-ink" />
-              </div>
-              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.incidentCaption}</p>
-            </div>
-          </div>
-          <NoteCards title={ui.engineering} set="incident" questions={p.questions} answers={[...p.highlights, p.note]} labels={ui.cards} />
-        </article>
-
-        <article id="ps5-watcher" className="scroll-mt-20 mt-16 sm:mt-24">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="lg:col-span-5">
-              <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
-              <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{watcher.description}</p>
-              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
-                <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher" external>
-                  {watcher.repoLabel}
-                </ArrowLink>
-                <ArrowLink href="https://github.com/Mednj/ps5-deal-watcher#readme" external>
-                  README
-                </ArrowLink>
-              </div>
-              <div className="mt-8 border-t hairline pt-5">
-                <p className="label">{ui.architecture}</p>
-                <ol className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-[0.875rem] sm:gap-x-3 sm:text-[0.9375rem]">
-                  {watcher.flow.map((step, i) => (
-                    <li key={step} className="flex items-center gap-2 sm:gap-3">
-                      <span className="rounded-full border hairline px-2.5 py-1.5 sm:px-3">{step}</span>
-                      {i < watcher.flow.length - 1 ? <span className="text-signal">→</span> : null}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <dl className="mt-6 space-y-3 border-t hairline pt-5">
-                <MetaRow label={ui.stack} value={dealWatcherStack.join(" · ")} />
-              </dl>
-            </div>
-            <div className="lg:col-span-7">
-              <WindowStage
-                tone="coral"
-                side={12}
-                back={{ src: watcherScreenshot900, srcSet: `${watcherScreenshot900} 900w, ${watcherScreenshot} 1265w`, sizes: "(min-width: 1024px) 50vw, 90vw", width: 1265, height: 1584, ratio: 1.28 }}
-                backAt={{ left: "-3%", top: "10%", width: "92%" }}
-                front={{ src: watcherScreenshot, width: 1265, height: 1584, zoom: 1.32, x: 21.5, y: 29.2, ratio: 2.75 }}
-                frontAt={{ left: "30%", top: "55%", width: "67%" }}
-                href={watcherScreenshot}
-                alt={language === "fr" ? "Capture réelle du tableau de bord PS5 Deals Watcher" : "Actual PS5 Deals Watcher dashboard screenshot"}
-                openLabel={ui.fullCapture}
-              />
-              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">{ui.watcherCaption}</p>
-            </div>
-          </div>
-          <NoteCards title={ui.engineering} set="deals" questions={watcher.questions} answers={[...watcher.highlights, watcher.note]} labels={ui.cards} />
-        </article>
+        <NextProject language={language} />
       </div>
     </section>
   );

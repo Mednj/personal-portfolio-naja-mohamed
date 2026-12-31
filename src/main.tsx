@@ -11,6 +11,7 @@ import "./keyboard.css";
 import "./formation.css";
 import "./notes.css";
 import "./overview.css";
+import "./guard.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

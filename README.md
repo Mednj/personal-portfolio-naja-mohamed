@@ -9,10 +9,12 @@ Personal website of **Mohamed NAJA**, software engineer in Lyon working on cloud
 ## Highlights
 
 - Opens on three real projects running on screen, on a single burgundy colour block with an apricot accent
-- Playable JobWatcher demo: pick or write a job title and follow it through matching, the Telegram alert and Claude's answer. `src/lib/jobMatch.ts` is a port of the app's own matching rules; the offers are fictional and Claude's answers are simulated
+- Playable Agent Pay Guard demo: a visitor sets a budget, approves or refuses, and follows an AI agent's purchase through a small animated world, up to the response code. `src/data/guard.ts` holds the scenarios, with the limits and codes of the real app
+- Wall of the 19 attacks that Agent Pay Guard's test suite replays, and a fan of real screenshots
+- Playable JobWatcher demo, inside its closed detail: pick or write a job title and follow it through matching, the Telegram alert and Claude's answer. `src/lib/jobMatch.ts` is a port of the app's own matching rules; the offers are fictional and Claude's answers are simulated
 - French and English versions, light and dark themes (both remembered in `localStorage`)
 - Experience shown as an expandable index of client programmes, with official client and employer logos
-- Case studies for three personal projects, with real screenshots and animated architecture diagrams: AI Incident & Log Investigation Platform, JobWatcher and PS5 Deals Watcher
+- Case studies for four personal projects, with real screenshots: Agent Pay Guard (the main one), AI Incident & Log Investigation Platform, PS5 Deals Watcher and JobWatcher
 - Experience as a map: each client mission flies out from HPS and plays its own illustrated scene
 - Line-engraved portrait that reveals the photo, JobWatcher view that comes apart into eight illustrated parts, live Lyon clock and scroll reveals, with motion disabled for visitors who prefer reduced motion
 - Self-hosted fonts and WebP images, link-preview card (Open Graph and Twitter tags) and a downloadable CV
@@ -55,6 +57,7 @@ npm run dev       # http://127.0.0.1:5173
 ├── src/
 │   ├── data/portfolio.ts    # Site copy, in French and English
 │   ├── data/showcase.ts     # Copy and offers for the opening screen and the demo
+│   ├── data/guard.ts        # Agent Pay Guard: copy, scenarios and attacks
 │   ├── pages/App.tsx        # Page sections: hero, experience, projects, profile, expertise, education, contact
 │   ├── components/          # Navbar, section header, links, clock, rich text
 │   ├── lib/useReveal.ts     # Scroll-reveal hook

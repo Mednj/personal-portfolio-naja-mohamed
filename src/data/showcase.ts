@@ -18,6 +18,13 @@ export const demoSearches = ["ingénieur cloud", "devops", "développeur java"];
 
 export const showcase = {
   fr: {
+    // The first three play on the opening screen.
+    projects: [
+      { id: "agent-pay-guard" as const, name: "Agent Pay Guard", line: "Contrôle les achats d’un agent IA" },
+      { id: "incident-platform" as const, name: "Plateforme d’incidents", line: "Regroupe les erreurs en incidents" },
+      { id: "ps5-watcher" as const, name: "PS5 Deals Watcher", line: "Surveille les prix selon un budget" },
+      { id: "jobwatcher" as const, name: "JobWatcher", line: "Surveille des sources en continu et prévient en cas de panne" },
+    ],
     hero: {
       name: "Mohamed Naja,",
       role: "ingénieur logiciel.",
@@ -29,11 +36,7 @@ export const showcase = {
       play: "Relancer l’animation",
       see: "Voir le projet",
       demoData: "Données de démonstration",
-      scenes: [
-        { id: "jobwatcher", name: "JobWatcher", line: "Repère les offres et prévient sur Telegram" },
-        { id: "incident-platform", name: "Plateforme d’incidents", line: "Regroupe les erreurs en incidents" },
-        { id: "ps5-watcher", name: "PS5 Deals Watcher", line: "Surveille les prix selon un budget" },
-      ],
+      guard: { budget: "30 € au maximum", steps: ["L’agent IA propose", "Vous approuvez", "Le Guard vérifie 13 règles", "Payé 27,99 €"], trap: "Carte prépayée : refusée, code 57", card: "Carte de test" },
       incident: { logs: "journaux reçus", grouped: "Un seul incident à traiter" },
       deals: { rule: "Budget maximum : 15 €", over: "Trop cher", ok: "Alerte envoyée" },
     },
@@ -42,13 +45,13 @@ export const showcase = {
       more: "Voir en détail",
       items: [
         {
-          id: "jobwatcher" as const,
-          name: "JobWatcher",
-          tag: "Python · FastAPI · Claude",
-          problem: "Les offres d’emploi sont dispersées entre de nombreux sites.",
-          built: "Un tableau de bord unique, une alerte Telegram pour chaque offre qui correspond, et Claude qui répond aux questions.",
-          key: "Savoir quand la recherche s’est arrêtée : chaque vérification est enregistrée, et l’application appelle à l’aide.",
-          action: { label: "Jouer avec", href: "#jobwatcher-demo" },
+          id: "agent-pay-guard" as const,
+          name: "Agent Pay Guard",
+          tag: "Java 17 · ISO 8583 · Stripe · Claude",
+          problem: "Une IA qui fait des achats peut se faire piéger par n’importe quelle page web.",
+          built: "Une couche de contrôle, sans aucune IA, entre l’agent et l’argent : vous approuvez un maximum, elle vérifie chaque règle et paie.",
+          key: "Partir du principe que l’IA est déjà manipulée. 19 attaques sont rejouées à chaque modification du code.",
+          action: { label: "Essayer de le piéger", href: "#guard-demo" },
         },
         {
           id: "incident-platform" as const,
@@ -68,11 +71,20 @@ export const showcase = {
           key: "Ne pas perdre une alerte : elle est enregistrée, renvoyée si l’envoi échoue, et dédoublonnée dans la file.",
           action: { label: "Code source", href: "https://github.com/Mednj/ps5-deal-watcher" },
         },
+        {
+          id: "jobwatcher" as const,
+          name: "JobWatcher",
+          tag: "Python · FastAPI · Claude",
+          problem: "Une surveillance qui s’arrête sans prévenir ne sert à rien.",
+          built: "Une plateforme auto-hébergée qui interroge plus de trente sites, alerte sur Telegram et répond via Claude.",
+          key: "Savoir quand elle s’est arrêtée : chaque vérification est enregistrée, et l’application appelle à l’aide.",
+          action: { label: "Application en ligne", href: "https://job-watcher.yndevs.com/" },
+        },
       ],
     },
     backstage: {
       title: "Dans les coulisses de JobWatcher",
-      text: "L’application démontée en huit parties, puis ses écrans, son architecture, sa surveillance et ses tests.",
+      text: "Une démo à essayer, l’application démontée en huit parties, puis son architecture, sa surveillance et ses tests.",
       open: "Ouvrir les coulisses",
       close: "Refermer les coulisses",
     },
@@ -133,6 +145,13 @@ export const showcase = {
     },
   },
   en: {
+    // The first three play on the opening screen.
+    projects: [
+      { id: "agent-pay-guard" as const, name: "Agent Pay Guard", line: "Controls what an AI agent can buy" },
+      { id: "incident-platform" as const, name: "Incident platform", line: "Groups errors into incidents" },
+      { id: "ps5-watcher" as const, name: "PS5 Deals Watcher", line: "Watches prices against a budget" },
+      { id: "jobwatcher" as const, name: "JobWatcher", line: "Watches sources around the clock and calls when it breaks" },
+    ],
     hero: {
       name: "Mohamed Naja,",
       role: "software engineer.",
@@ -144,11 +163,7 @@ export const showcase = {
       play: "Resume the animation",
       see: "See the project",
       demoData: "Demo data",
-      scenes: [
-        { id: "jobwatcher", name: "JobWatcher", line: "Finds job offers and alerts on Telegram" },
-        { id: "incident-platform", name: "Incident platform", line: "Groups errors into incidents" },
-        { id: "ps5-watcher", name: "PS5 Deals Watcher", line: "Watches prices against a budget" },
-      ],
+      guard: { budget: "€30 at most", steps: ["The AI agent proposes", "You approve", "The Guard checks 13 rules", "Paid €27.99"], trap: "Prepaid card: refused, code 57", card: "Test card" },
       incident: { logs: "logs received", grouped: "One incident to handle" },
       deals: { rule: "Maximum budget: €15", over: "Too expensive", ok: "Alert sent" },
     },
@@ -157,13 +172,13 @@ export const showcase = {
       more: "See the details",
       items: [
         {
-          id: "jobwatcher" as const,
-          name: "JobWatcher",
-          tag: "Python · FastAPI · Claude",
-          problem: "Job offers are scattered across many sites.",
-          built: "A single dashboard, a Telegram alert for each matching offer, and Claude to answer questions.",
-          key: "Knowing when the search has stopped: every check is logged, and the app calls for help.",
-          action: { label: "Play with it", href: "#jobwatcher-demo" },
+          id: "agent-pay-guard" as const,
+          name: "Agent Pay Guard",
+          tag: "Java 17 · ISO 8583 · Stripe · Claude",
+          problem: "An AI that buys things can be tricked by any web page.",
+          built: "A control layer with no AI in it, between the agent and the money: you approve a maximum, it checks every rule and pays.",
+          key: "Assuming the AI is already manipulated. 19 attacks are replayed on every code change.",
+          action: { label: "Try to trick it", href: "#guard-demo" },
         },
         {
           id: "incident-platform" as const,
@@ -183,11 +198,20 @@ export const showcase = {
           key: "Not losing an alert: it is stored, sent again if delivery fails, and deduplicated in the queue.",
           action: { label: "Source code", href: "https://github.com/Mednj/ps5-deal-watcher" },
         },
+        {
+          id: "jobwatcher" as const,
+          name: "JobWatcher",
+          tag: "Python · FastAPI · Claude",
+          problem: "Monitoring that stops without a word is worth nothing.",
+          built: "A self-hosted platform that checks more than thirty sites, alerts on Telegram and answers through Claude.",
+          key: "Knowing when it has stopped: every check is logged, and the app calls for help.",
+          action: { label: "Live app", href: "https://job-watcher.yndevs.com/" },
+        },
       ],
     },
     backstage: {
       title: "Behind the scenes of JobWatcher",
-      text: "The app taken apart into eight parts, then its screens, architecture, monitoring and tests.",
+      text: "A demo to play with, the app taken apart into eight parts, then its architecture, monitoring and tests.",
       open: "Go behind the scenes",
       close: "Close behind the scenes",
     },

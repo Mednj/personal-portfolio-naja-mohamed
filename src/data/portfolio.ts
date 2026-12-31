@@ -170,9 +170,9 @@ export const portfolio = {
     skillsIntro: {
       eyebrow: "Expertise",
       short: [
-        { group: "Core engineering", items: "Java, Spring Boot, Kafka, SQL", used: "Two years on banking payments at HPS, and the incident platform." },
+        { group: "Core engineering", items: "Java, Spring Boot, Kafka, SQL", used: "Two years on banking payments at HPS, then Agent Pay Guard and the incident platform." },
         { group: "Delivery and reliability", items: "Docker, Kubernetes, CI/CD, observability", used: "Jenkins on all four HPS missions, Kubernetes on the ABSA migration, and my own home server." },
-        { group: "Product work", items: "Python, FastAPI, Angular, TypeScript", used: "JobWatcher, PS5 Deals Watcher and the incident platform." },
+        { group: "Product work", items: "Python, FastAPI, Angular, TypeScript", used: "The incident platform, PS5 Deals Watcher and JobWatcher." },
       ],
       title: "A backend toolkit for systems that *cannot* go down.",
       search: {
@@ -394,9 +394,9 @@ export const portfolio = {
     skillsIntro: {
       eyebrow: "Expertise",
       short: [
-        { group: "Cœur de métier", items: "Java, Spring Boot, Kafka, SQL", used: "Deux ans sur les paiements bancaires chez HPS, et la plateforme d’incidents." },
+        { group: "Cœur de métier", items: "Java, Spring Boot, Kafka, SQL", used: "Deux ans sur les paiements bancaires chez HPS, puis Agent Pay Guard et la plateforme d’incidents." },
         { group: "Livraison et fiabilité", items: "Docker, Kubernetes, CI/CD, observabilité", used: "Jenkins sur les quatre missions HPS, Kubernetes sur la migration ABSA, et mon propre serveur." },
-        { group: "Produits", items: "Python, FastAPI, Angular, TypeScript", used: "JobWatcher, PS5 Deals Watcher et la plateforme d’incidents." },
+        { group: "Produits", items: "Python, FastAPI, Angular, TypeScript", used: "La plateforme d’incidents, PS5 Deals Watcher et JobWatcher." },
       ],
       title: "Une boîte à outils backend pour des systèmes qui ne *peuvent* pas tomber.",
       search: {
@@ -610,7 +610,7 @@ export const dealWatcher = {
   en: {
     eyebrow: "Automation & self-hosting",
     title: "PS5 Deals Watcher",
-    description: "A self-hosted service that watches physical PS5 game offers on four French marketplaces against personal budgets and sends relevant matches to Telegram. Separate containers handle the dashboard, the checks, the monitoring and the backups.",
+    description: "A self-hosted service that watches four French marketplaces against personal budgets and sends good prices to Telegram. Built for PS5 games, it now follows any product, and its offers can feed Agent Pay Guard. Separate containers handle the dashboard, the checks, the monitoring and the backups.",
     // One per highlight, and a last one answered by the note.
     questions: [
       "Where does it look?",
@@ -638,7 +638,7 @@ export const dealWatcher = {
   fr: {
     eyebrow: "Automatisation & auto-hébergement",
     title: "PS5 Deals Watcher",
-    description: "Un service auto-hébergé qui surveille les offres de jeux PS5 physiques sur quatre sites français, selon des budgets personnalisés, et envoie les résultats pertinents sur Telegram. Des conteneurs séparés gèrent le tableau de bord, les vérifications, la surveillance et les sauvegardes.",
+    description: "Un service auto-hébergé qui surveille quatre sites français selon des budgets personnalisés et envoie les bons prix sur Telegram. Né pour les jeux PS5, il suit maintenant n’importe quel produit, et ses offres peuvent alimenter Agent Pay Guard. Des conteneurs séparés gèrent le tableau de bord, les vérifications, la surveillance et les sauvegardes.",
     // One per highlight, and a last one answered by the note.
     questions: [
       "Où cherche-t-il ?",
@@ -679,8 +679,8 @@ export const cloudPractice = {
 };
 export const jobWatcher = {
   en: {
-    eyebrow: "Job search automation & reliability",
-    description: "A self-hosted job monitoring platform that brings selected French job sources into one dashboard and sends each match to the user's own Telegram bot. Claude answers questions about the offers, recruiters' replies update the applications, and the app calls for help when scanning stops.",
+    eyebrow: "Monitoring & reliability",
+    description: "A multi-user platform that watches French job boards around the clock and sends each match to the user's own Telegram bot. The hard part is reliability: every check is logged, known faults repair themselves, and the app calls for help when scanning stops.",
     highlights: [
       "Private accounts with individual searches, job history and Telegram settings, alerts switched on or off per search, and password reset by email.",
       "Searches across job boards and 28 selectable employer career sites, filtered by keywords, location, contract and experience, with duplicates removed between boards.",
@@ -780,8 +780,8 @@ export const jobWatcher = {
     },
   },
   fr: {
-    eyebrow: "Automatisation de la recherche d'emploi & fiabilité",
-    description: "Une plateforme auto-hébergée de veille d'offres d'emploi en France, qui centralise plusieurs sources dans un tableau de bord et envoie chaque offre pertinente au bot Telegram de l'utilisateur. Claude répond aux questions sur les offres, les réponses des recruteurs mettent à jour les candidatures, et l'application appelle à l'aide quand la recherche s'arrête.",
+    eyebrow: "Surveillance & fiabilité",
+    description: "Une plateforme multi-utilisateur qui surveille des sites d'emploi français en continu et envoie chaque résultat au bot Telegram de son utilisateur. Le vrai sujet est la fiabilité : chaque vérification est enregistrée, les pannes connues se réparent seules, et l'application appelle à l'aide quand la surveillance s'arrête.",
     highlights: [
       "Comptes privés avec recherches, historique des offres et paramètres Telegram individuels, alertes activables par recherche et mot de passe réinitialisable par e-mail.",
       "Recherches sur les sites d'emploi et les pages carrière de 28 employeurs au choix, filtrées par mots-clés, lieu, contrat et expérience, sans doublons d'un site à l'autre.",

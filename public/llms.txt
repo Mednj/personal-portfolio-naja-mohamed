@@ -6,3 +6,4 @@
 - [CV (PDF, French)](https://www.mohamednaja.com/Mohamed-NAJA-CV.pdf)
 - [GitHub](https://github.com/Mednj)
 - [LinkedIn](https://linkedin.com/in/mohamed-naja)
+- [Agent Pay Guard](https://github.com/Mednj/agent-pay-guard): main personal project, a payment control layer for AI agents (Java 17, MCP, ISO 8583, Stripe sandbox), test money only
