@@ -48,7 +48,6 @@ export const showcase = {
       labels: ["Le problème", "Ce que j’ai construit", "Le point clé"],
       more: "Voir en détail",
       film: "Voir le film (1 min 22)",
-      flagship: "Projet phare",
       items: [
         {
           id: "agent-pay-guard" as const,
@@ -181,7 +180,6 @@ export const showcase = {
       labels: ["The problem", "What I built", "The key point"],
       more: "See the details",
       film: "Watch the film (1 min 22)",
-      flagship: "Flagship project",
       items: [
         {
           id: "agent-pay-guard" as const,

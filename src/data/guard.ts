@@ -248,7 +248,7 @@ export const filmLines: Cue[] = [
 export const guard = {
   fr: {
     name: "Agent Pay Guard",
-    kicker: "Projet phare · Paiements et sécurité de l’IA",
+    kicker: "Paiements et sécurité de l’IA",
     description:
       "Un agent IA qui peut faire des achats, et la couche de contrôle qui décide s’il en a le droit. Claude propose, vous approuvez un prix maximum avec votre empreinte, puis un service Java sans aucune IA vérifie chaque règle et paie.",
     code: "Code source",
@@ -328,7 +328,7 @@ export const guard = {
   },
   en: {
     name: "Agent Pay Guard",
-    kicker: "Flagship project · Payments and AI safety",
+    kicker: "Payments and AI safety",
     description:
       "An AI agent that can buy things, and the control layer that decides whether it may. Claude proposes, you approve a maximum price with your fingerprint, then a Java service with no AI in it checks every rule and pays.",
     code: "Source code",

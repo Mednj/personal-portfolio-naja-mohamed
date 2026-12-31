@@ -19,7 +19,7 @@ const shotsIn = (language: Language) => ({
 
 /** The projects told the same way, the main one first and larger, before the detail of each. */
 export function ProjectOverview({ language }: { language: Language }) {
-  const { labels, more, film, flagship, items } = showcase[language].overview;
+  const { labels, more, film, items } = showcase[language].overview;
   const shots = shotsIn(language);
   const ref = usePointerLight<HTMLUListElement>();
   return (
@@ -33,7 +33,6 @@ export function ProjectOverview({ language }: { language: Language }) {
             {id === "agent-pay-guard" && <TestCard label={showcase[language].testCard} />}
           </a>
           <div className="overview-copy">
-            {id === "agent-pay-guard" && <p className="label mb-3">{flagship}</p>}
             <h3>{name}</h3>
             <p className="overview-tag">{tag}</p>
             <dl>
