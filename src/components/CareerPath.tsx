@@ -13,13 +13,13 @@ export function CareerPath({ content, language }: { content: Content; language: 
   const schools = education[language].map((item) => ({
     id: item.logo,
     href: "#education",
-    period: item.period,
+    years: item.period.match(/\d{4}/g) ?? [],
     title: item.title,
     place: item.school,
     note: item.logo === "polytech" ? ui.inProgress : undefined,
     logo: schoolLogos[item.logo],
   }));
-  const work = { id: "hps", href: "#experience", period: employer.period, title: employer.role, place: "HPS", note: about.pathWork, logo: { src: hpsLogo, alt: "HPS", width: undefined, height: undefined } };
+  const work = { id: "hps", href: "#experience", years: employer.period.match(/\d{4}/g) ?? [], title: employer.role, place: "HPS", note: about.pathWork, logo: { src: hpsLogo, alt: "HPS", width: undefined, height: undefined } };
   const stops = [...schools.filter((s) => s.id !== "polytech").reverse(), work, ...schools.filter((s) => s.id === "polytech")];
 
   // The line is drawn once, when it comes into view.
@@ -40,14 +40,14 @@ export function CareerPath({ content, language }: { content: Content; language: 
 
   return (
     <ol ref={ref} className="path" aria-label={about.path}>
-      {stops.map(({ id, href, period, title, place, note, logo }, i) => (
+      {stops.map(({ id, href, years, title, place, note, logo }, i) => (
         <li key={id} data-stop={id} style={{ "--i": i } as CSSProperties}>
           <a href={href}>
             <span className="path-logo">
               <img {...logo} />
             </span>
             <span className="path-text">
-              <span>{period}</span>
+              <span className="path-years">{years.join(" – ")}</span>
               <b>{title}</b>
               <span>{place}</span>
               {note && <em>{note}</em>}

@@ -204,6 +204,62 @@
   }
 }
 
+/* The three parts of the sentence light up in turn, each with its card. */
+.hero-statement a {
+  background:
+    linear-gradient(rgb(var(--signal)), rgb(var(--signal))) 0 100% / 0% 2px no-repeat,
+    linear-gradient(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.4)) 0 100% / 100% 1px no-repeat;
+  animation: me-say 9s 2.4s infinite;
+}
+.hero-statement a:nth-of-type(2) {
+  animation-delay: 5.4s;
+}
+.hero-statement a:nth-of-type(3) {
+  animation-delay: 8.4s;
+}
+.hero-statement a:hover {
+  color: rgb(var(--signal));
+}
+.me-in::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 3px solid rgb(var(--accent));
+  border-radius: inherit;
+  opacity: 0;
+  animation: me-ring 9s 2.4s infinite;
+}
+.me-school .me-in::before {
+  animation-delay: 5.4s;
+}
+.me-keys .me-in::before {
+  content: none;
+}
+@keyframes me-say {
+  0%,
+  33%,
+  100% {
+    background-size: 0% 2px, 100% 1px;
+    color: inherit;
+  }
+  7%,
+  28% {
+    background-size: 100% 2px, 100% 1px;
+    color: rgb(var(--signal));
+  }
+}
+@keyframes me-ring {
+  0%,
+  33%,
+  100% {
+    opacity: 0;
+  }
+  7%,
+  28% {
+    opacity: 1;
+  }
+}
 /* On the smallest phones the school card stays clear of the face. */
 @media (max-width: 389px) {
   .me-portrait {
@@ -260,12 +316,61 @@
 .path[data-seen] > li:not(:last-child)::before {
   transform: none;
 }
+/* A payment card travels from stop to stop, and each one answers. */
+.path > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.5rem;
+  left: calc(2rem - 0.85rem);
+  width: 1.7rem;
+  height: 1.15rem;
+  border-radius: 0.25rem;
+  background:
+    linear-gradient(#3d0719, #3d0719) 0 0.24rem / 100% 0.22rem no-repeat,
+    linear-gradient(135deg, #ffd0b0, #f0935f);
+  box-shadow: 0 0.3rem 0.6rem -0.1rem rgb(61 7 25 / 0.6);
+  opacity: 0;
+}
+.path[data-seen] > li:not(:last-child)::after {
+  animation: path-ride 8s calc(1.6s + var(--i) * 1.1s) infinite linear;
+}
+.path[data-seen] .path-logo {
+  animation: path-stop 8s calc(1.5s + var(--i) * 1.1s) infinite;
+}
+@keyframes path-ride {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  0% {
+    top: 2.5rem;
+  }
+  14% {
+    top: calc(100% + 1.5rem);
+  }
+  14.1%,
+  100% {
+    top: calc(100% + 1.5rem);
+    opacity: 0;
+  }
+}
+@keyframes path-stop {
+  0%,
+  9%,
+  100% {
+    scale: 1;
+  }
+  3% {
+    scale: 1.14;
+  }
+}
 .path a {
   display: flex;
   gap: 1rem;
 }
 .path-logo {
   position: relative;
+  z-index: 1;
   display: grid;
   flex: none;
   width: 4rem;
@@ -297,8 +402,16 @@
 .path-text > * {
   display: block;
 }
+.path-text > .path-years {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--signal));
+}
 .path-text > b {
-  margin: 0.1rem 0;
+  margin: 0.25rem 0 0.1rem;
   font-size: 1.0625rem;
   line-height: 1.25;
   text-wrap: balance;
@@ -334,6 +447,18 @@
     background: linear-gradient(90deg, rgb(var(--signal)), rgb(var(--accent)));
     transform: scaleX(0);
   }
+  .path > li:not(:last-child)::after {
+    top: calc(2.4rem - 0.6rem);
+    left: 2.4rem;
+    width: 2rem;
+    height: 1.3rem;
+  }
+  .path[data-seen] > li:not(:last-child)::after {
+    animation-name: path-ride-wide;
+  }
+  .path-text > .path-years {
+    font-size: clamp(1.4rem, 2.6vw, 2.25rem);
+  }
   .path a {
     flex-direction: column;
     gap: 0.9rem;
@@ -345,6 +470,44 @@
   .path-text > b {
     font-size: 1.1875rem;
   }
+}
+
+@keyframes path-ride-wide {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  0% {
+    left: 2.4rem;
+  }
+  14% {
+    left: calc(100% + 1.4rem);
+  }
+  14.1%,
+  100% {
+    left: calc(100% + 1.4rem);
+    opacity: 0;
+  }
+}
+
+/* Menu: the section being read */
+.nav-links {
+  gap: 0.25rem;
+}
+.nav-links > li {
+  padding: 0.3rem 0.75rem 0.4rem;
+  border-radius: 99px;
+  transition: background-color 0.35s, color 0.35s;
+}
+.nav-links > li[data-current="true"] {
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+}
+.nav-links .origin-menu {
+  color: rgb(var(--ink));
+}
+.origin-sheet a[aria-current] {
+  color: rgb(var(--signal));
 }
 
 /* Profile: four facts, four small drawings */
@@ -505,6 +668,12 @@
   .path > li,
   .path > li::before {
     transition: none !important;
+  }
+  .path[data-seen] > li:not(:last-child)::after,
+  .path[data-seen] .path-logo,
+  .hero-statement a,
+  .me-in::before {
+    animation: none;
   }
   .me-stage :is(.me-portrait, .me-in, kbd, .engraved-lines, .engraved-rosette),
   .tile :is(.tile-flow, .tile-tap, .tile-wave, .tile-word, .tile-ping) {

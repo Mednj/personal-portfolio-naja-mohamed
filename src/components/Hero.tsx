@@ -33,7 +33,17 @@ export function Hero({ language }: { language: Language }) {
             <span>{t.name}</span> <span className="hero-role">{t.role}</span>
           </h1>
           <p className="hero-focus">{t.focus}</p>
-          <p className="hero-statement">{t.statement}</p>
+          <p className="hero-statement">
+            {t.statement.map(({ text, href }) =>
+              href ? (
+                <a key={text} href={href}>
+                  {text}
+                </a>
+              ) : (
+                text
+              ),
+            )}
+          </p>
           <div className="hero-actions mt-7 flex flex-wrap items-center gap-3">
             <ArrowLink href="#experience" variant="sun">
               {t.experience}
