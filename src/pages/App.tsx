@@ -12,6 +12,9 @@ import incidentOverview800 from "../assets/incident-overview-800.webp";
 import incidentPipeline from "../assets/incident-pipeline.webp";
 import incidentPipeline1200 from "../assets/incident-pipeline-1200.webp";
 import incidentPipeline800 from "../assets/incident-pipeline-800.webp";
+import jobFilmFull from "../assets/jobwatcher-film-1080.mp4";
+import jobFilmSmall from "../assets/jobwatcher-film-720.mp4";
+import jobFilmPoster from "../assets/jobwatcher-film.webp";
 import jobTelegram from "../assets/jobwatcher-telegram.webp";
 import jobTelegramActions from "../assets/jobwatcher-telegram-actions.webp";
 import jobApplications from "../assets/jobwatcher-applications.webp";
@@ -49,7 +52,6 @@ import { Fold } from "../components/Fold";
 import { GuardCase } from "../components/GuardCase";
 import { NextProject } from "../components/NextProject";
 import { Hero } from "../components/Hero";
-import { JobWatcherDemo } from "../components/JobWatcherDemo";
 import { JobWatcherParts } from "../components/JobWatcherParts";
 import { Missions } from "../components/Missions";
 import { Navbar } from "../components/Navbar";
@@ -59,6 +61,7 @@ import { Rich } from "../components/Rich";
 import { NoteCards } from "../components/NoteCards";
 import { SectionHeader } from "../components/SectionHeader";
 import { Backstage } from "../components/Backstage";
+import { ProjectFilm } from "../components/ProjectFilm";
 import { ProfileTiles } from "../components/ProfileTiles";
 import { ProjectOverview } from "../components/ProjectOverview";
 import { Certificates, SchoolBadges } from "../components/Formation";
@@ -78,6 +81,7 @@ import {
   phone,
   portfolio,
 } from "../data/portfolio";
+import { jobFilm } from "../data/jobFilm";
 import { jobShots } from "../data/jobScreens";
 import { showcase } from "../data/showcase";
 import { trackProgress } from "../lib/motion";
@@ -344,11 +348,9 @@ function Projects({ content, language }: { content: Content; language: Language 
               </div>
             </div>
           </div>
+          <ProjectFilm film={{ ...jobFilm, small: jobFilmSmall, full: jobFilmFull, poster: jobFilmPoster, text: jobFilm[language] }} language={language} />
           <div className="mt-8 sm:mt-10">
           <Backstage language={language}>
-          <div className="demo-boxed mb-12 sm:mb-16">
-            <JobWatcherDemo language={language} />
-          </div>
           <JobWatcherParts language={language} />
           <div className="mt-8">
             <Fold title={folds.screens}>

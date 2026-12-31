@@ -1,9 +1,7 @@
 import { Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import film1080 from "../assets/guard-film-1080.mp4";
-import film720 from "../assets/guard-film-720.mp4";
-import poster from "../assets/guard-film.webp";
-import { filmChapters, filmLength, filmLines, guard } from "../data/guard";
+import type { Cue } from "../data/guard";
+import { guard } from "../data/guard";
 import type { Language } from "../data/portfolio";
 import { prefersReducedMotion } from "../lib/motion";
 
@@ -11,12 +9,24 @@ type SafariVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
 const at = (starts: readonly (readonly [number, ...unknown[]])[], time: number) => starts.reduce((found, [start], i) => (time >= start ? i : found), 0);
 
+export type Film = {
+  /** The light file for phones, then the full one. */
+  small: string;
+  full: string;
+  poster: string;
+  length: number;
+  chapters: Cue[];
+  lines: Cue[];
+  text: { label: string; time: string; intro: string };
+};
+
 /**
- * The project's film. Nothing is downloaded before the visitor comes near it. It then plays muted
+ * A project's film. Nothing is downloaded before the visitor comes near it. It then plays muted
  * while it is on screen, and one button starts it again with its voice.
  */
-export function GuardFilm({ language }: { language: Language }) {
-  const t = guard[language].film;
+export function ProjectFilm({ film, language }: { film: Film; language: Language }) {
+  const { chapters, lines, length, poster } = film;
+  const t = { ...guard[language].film, ...film.text };
   const video = useRef<SafariVideo>(null);
   const track = useRef<HTMLOListElement>(null);
   const stoppedByUser = useRef(false);
@@ -29,7 +39,7 @@ export function GuardFilm({ language }: { language: Language }) {
 
   const load = () => {
     // The phone version is lighter and sharp enough up to a 640 px wide frame on a dense screen.
-    const file = window.matchMedia("(max-width: 700px)").matches ? film720 : film1080;
+    const file = window.matchMedia("(max-width: 700px)").matches ? film.small : film.full;
     if (!video.current || video.current.src) return;
     video.current.src = file;
     setSrc(file);
@@ -74,13 +84,13 @@ export function GuardFilm({ language }: { language: Language }) {
   // The bar follows the picture frame by frame, with a transform only. It stops with the film.
   const paint = () => {
     const time = video.current?.currentTime ?? 0;
-    filmChapters.forEach(([start], i) => {
-      const end = filmChapters[i + 1]?.[0] ?? filmLength;
+    chapters.forEach(([start], i) => {
+      const end = chapters[i + 1]?.[0] ?? length;
       const fill = track.current?.children[i]?.querySelector("i");
       if (fill) fill.style.transform = `scaleX(${Math.max(0, Math.min(1, (time - start) / (end - start)))})`;
     });
-    setChapter(at(filmChapters, time));
-    setLine(at(filmLines, time));
+    setChapter(at(chapters, time));
+    setLine(at(lines, time));
   };
   useEffect(() => {
     if (!playing) return;
@@ -150,8 +160,8 @@ export function GuardFilm({ language }: { language: Language }) {
             {playing ? <Pause size={20} /> : <Play size={20} />}
           </button>
           <ol ref={track}>
-            {filmChapters.map((item, i) => (
-              <li key={item[0]} style={{ flexGrow: (filmChapters[i + 1]?.[0] ?? filmLength) - item[0] } as CSSProperties} data-current={started && i === chapter}>
+            {chapters.map((item, i) => (
+              <li key={item[0]} style={{ flexGrow: (chapters[i + 1]?.[0] ?? length) - item[0] } as CSSProperties} data-current={started && i === chapter}>
                 <button type="button" onClick={() => goTo(item[0])} aria-label={`${t.chapter} : ${item[index]}`} aria-current={started && i === chapter}>
                   <span>
                     <i />
@@ -169,7 +179,7 @@ export function GuardFilm({ language }: { language: Language }) {
           </button>
         </div>
         <p className="film-line" data-lang={language}>
-          {started ? filmLines[line][index] : t.intro}
+          {started ? lines[line][index] : t.intro}
         </p>
       </figcaption>
       {!sound && (
