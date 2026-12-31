@@ -280,50 +280,6 @@ function Projects({ content, language }: { content: Content; language: Language 
           <NoteCards title={ui.engineering} set="incident" questions={p.questions} answers={[...p.highlights, p.note]} labels={ui.cards} />
         </article>
 
-        <article id="deals-watcher" className="scroll-mt-20 mt-16 sm:mt-24">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="lg:col-span-5">
-              <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
-              <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{watcher.description}</p>
-              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
-                <ArrowLink href="https://github.com/Mednj/deals-watcher" external>
-                  {watcher.repoLabel}
-                </ArrowLink>
-                <ArrowLink href="https://github.com/Mednj/deals-watcher#readme" external>
-                  README
-                </ArrowLink>
-              </div>
-              <div className="mt-8 border-t hairline pt-5">
-                <p className="label">{ui.architecture}</p>
-                <ol className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-[0.875rem] sm:gap-x-3 sm:text-[0.9375rem]">
-                  {watcher.flow.map((step, i) => (
-                    <li key={step} className="flex items-center gap-2 sm:gap-3">
-                      <span className="rounded-full border hairline px-2.5 py-1.5 sm:px-3">{step}</span>
-                      {i < watcher.flow.length - 1 ? <span className="text-signal">→</span> : null}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <dl className="mt-6 space-y-3 border-t hairline pt-5">
-                <MetaRow label={ui.stack} value={dealWatcherStack.join(" · ")} />
-              </dl>
-            </div>
-            <div className="lg:col-span-7">
-              <ScreenGallery
-                screens={dealScreens}
-                name={watcher.title}
-                tone="coral"
-                side={12}
-                backAt={{ left: "-6%", top: "9%", width: "102%" }}
-                frontAt={{ left: "28%", top: "55%", width: "68%" }}
-                openLabel={ui.fullCapture}
-                caption={ui.watcherCaption}
-              />
-            </div>
-          </div>
-          <NoteCards title={ui.engineering} set="deals" questions={watcher.questions} answers={[...watcher.highlights, watcher.note]} labels={ui.cards} />
-        </article>
-
         <article id="jobwatcher" className="scroll-mt-20 mt-16 sm:mt-24">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
@@ -472,6 +428,50 @@ function Projects({ content, language }: { content: Content; language: Language 
           </div>
           </Backstage>
           </div>
+        </article>
+
+        <article id="deals-watcher" className="scroll-mt-20 mt-16 sm:mt-24">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="lg:col-span-5">
+              <CaseHeader kicker={watcher.eyebrow} title={watcher.title} />
+              <p className="reveal mt-6 text-lg leading-[1.6] sm:text-xl">{watcher.description}</p>
+              <div className="reveal mt-8 flex flex-wrap gap-3" style={delay(80)}>
+                <ArrowLink href="https://github.com/Mednj/deals-watcher" external>
+                  {watcher.repoLabel}
+                </ArrowLink>
+                <ArrowLink href="https://github.com/Mednj/deals-watcher#readme" external>
+                  README
+                </ArrowLink>
+              </div>
+              <div className="mt-8 border-t hairline pt-5">
+                <p className="label">{ui.architecture}</p>
+                <ol className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-[0.875rem] sm:gap-x-3 sm:text-[0.9375rem]">
+                  {watcher.flow.map((step, i) => (
+                    <li key={step} className="flex items-center gap-2 sm:gap-3">
+                      <span className="rounded-full border hairline px-2.5 py-1.5 sm:px-3">{step}</span>
+                      {i < watcher.flow.length - 1 ? <span className="text-signal">→</span> : null}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <dl className="mt-6 space-y-3 border-t hairline pt-5">
+                <MetaRow label={ui.stack} value={dealWatcherStack.join(" · ")} />
+              </dl>
+            </div>
+            <div className="lg:col-span-7">
+              <ScreenGallery
+                screens={dealScreens}
+                name={watcher.title}
+                tone="coral"
+                side={12}
+                backAt={{ left: "-6%", top: "9%", width: "102%" }}
+                frontAt={{ left: "28%", top: "55%", width: "68%" }}
+                openLabel={ui.fullCapture}
+                caption={ui.watcherCaption}
+              />
+            </div>
+          </div>
+          <NoteCards title={ui.engineering} set="deals" questions={watcher.questions} answers={[...watcher.highlights, watcher.note]} labels={ui.cards} />
         </article>
 
         <NextProject language={language} />

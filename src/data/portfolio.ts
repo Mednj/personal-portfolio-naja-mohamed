@@ -166,7 +166,7 @@ export const portfolio = {
         { group: "Delivery and reliability", items: "Docker, Kubernetes, CI/CD, observability", used: "Jenkins on all four HPS missions, Kubernetes on the ABSA migration, and my own home server." },
         { group: "Product work", items: "Python, FastAPI, Angular, TypeScript", used: "The incident platform, Deals Watcher and JobWatcher." },
       ],
-      title: "A backend toolkit for systems that *cannot* go down.",
+      title: "A backend toolkit for *reliable* production systems.",
       search: {
         label: "Search a technology",
         placeholder: "Kafka, Java, Docker…",
@@ -379,7 +379,7 @@ export const portfolio = {
         { group: "Livraison et fiabilité", items: "Docker, Kubernetes, CI/CD, observabilité", used: "Jenkins sur les quatre missions HPS, Kubernetes sur la migration ABSA, et mon propre serveur." },
         { group: "Produits", items: "Python, FastAPI, Angular, TypeScript", used: "La plateforme d’incidents, Deals Watcher et JobWatcher." },
       ],
-      title: "Une boîte à outils backend pour des systèmes qui ne *peuvent* pas tomber.",
+      title: "Une boîte à outils backend pour des systèmes *fiables* en production.",
       search: {
         label: "Chercher une technologie",
         placeholder: "Kafka, Java, Docker…",
@@ -717,7 +717,7 @@ export const jobWatcher = {
       intro: "Interviews get handled the day they arrive; other answers are easy to forget. An n8n workflow on the home server reads the replies and keeps every application's status true.",
       steps: [
         {title: "Filter", text: "Job alerts, newsletters and anything that doesn't mention an application stop here and are never sent to the AI."},
-        {title: "Read", text: "Claude Haiku fills three fields: the outcome, the company and the job title. An email can't give orders: its text only ever fills those fields."},
+        {title: "Read", text: "Claude Haiku proposes three fields: the outcome, the company and the job title. Email text is treated as data to classify before the matching step."},
         {title: "Match", text: "Plain code, not AI, compares company, title, place and dates with the tracked applications."},
         {title: "Act", text: "Only a clear rejection with one certain match updates the status. Interviews, offers and doubtful cases arrive on Telegram, for a person to decide."},
       ],
@@ -728,7 +728,7 @@ export const jobWatcher = {
     },
     oncall: {
       kicker: "Monitoring & on-call",
-      title: "When scanning stops, the phone rings.",
+      title: "Detecting missed scans and paging for help.",
       intro: "A job watcher that fails silently is worse than none. JobWatcher keeps an eye on itself, repairs what it safely can and calls for help with the rest.",
       steps: [
         {title: "Notice", text: "Every check is logged. A worker that dies, or a main source that has gone too long without a success, opens an incident."},
@@ -747,7 +747,7 @@ export const jobWatcher = {
     },
     deploy: {
       kicker: "Deployment & testing",
-      title: "From a merge to production in about four minutes.",
+      title: "Tested builds, backups and health-checked releases.",
       intro: "Everything runs on GitHub Actions and the home server that also hosts production. Merging the pull request into dev is the only manual step. The same runner also tests and releases the n8n workflow.",
       steps: [
         {title: "Pull request into dev", text: "A GitHub-hosted runner lints with Ruff, runs the pytest suite in parallel with Playwright UI tests in Chromium, and builds both Docker images."},
@@ -818,7 +818,7 @@ export const jobWatcher = {
       intro: "Un entretien se traite le jour même ; les autres réponses s'oublient facilement. Sur le serveur maison, un workflow n8n lit les réponses et garde le statut de chaque candidature à jour.",
       steps: [
         {title: "Filtrer", text: "Les alertes emploi, les newsletters et tout ce qui ne parle pas d'une candidature s'arrêtent ici, sans passer par l'IA."},
-        {title: "Lire", text: "Claude Haiku remplit trois champs : l'issue, l'entreprise et l'intitulé. Un e-mail ne peut pas donner d'ordres : son texte ne sert qu'à remplir ces champs."},
+        {title: "Lire", text: "Claude Haiku propose trois champs : l'issue, l'entreprise et l'intitulé. Le texte de l'e-mail est traité comme une donnée à classifier avant le rapprochement."},
         {title: "Rapprocher", text: "Du code classique, sans IA, compare l'entreprise, l'intitulé, le lieu et les dates avec les candidatures suivies."},
         {title: "Agir", text: "Seul un refus clair, rattaché avec certitude à une candidature, change le statut. Les entretiens, les offres et les cas douteux arrivent sur Telegram, où une personne décide."},
       ],
@@ -829,7 +829,7 @@ export const jobWatcher = {
     },
     oncall: {
       kicker: "Surveillance & astreinte",
-      title: "Quand la recherche s'arrête, le téléphone sonne.",
+      title: "Détecter les arrêts et alerter l'administrateur.",
       intro: "Un outil de veille qui tombe en silence est pire que rien. JobWatcher se surveille, répare ce qu'il peut sans risque et appelle à l'aide pour le reste.",
       steps: [
         {title: "Repérer", text: "Chaque vérification est journalisée. Un worker qui s'arrête, ou une source principale restée trop longtemps sans succès, ouvre un incident."},
@@ -848,7 +848,7 @@ export const jobWatcher = {
     },
     deploy: {
       kicker: "Déploiement & tests",
-      title: "D'un merge à la production en quatre minutes environ.",
+      title: "Des versions testées, sauvegardées et contrôlées.",
       intro: "Tout passe par GitHub Actions et par le serveur maison qui héberge aussi la production. Fusionner la pull request dans dev est la seule étape manuelle. Le même runner teste et publie aussi le workflow n8n.",
       steps: [
         {title: "Pull request vers dev", text: "Un runner hébergé par GitHub lance Ruff, la suite pytest en parallèle avec les tests d'interface Playwright sous Chromium, et construit les deux images Docker."},

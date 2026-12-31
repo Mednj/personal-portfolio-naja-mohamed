@@ -6,4 +6,6 @@
 - [CV (PDF, French)](https://www.mohamednaja.com/Mohamed-NAJA-CV.pdf)
 - [GitHub](https://github.com/Mednj)
 - [LinkedIn](https://linkedin.com/in/mohamed-naja)
-- [Agent Pay Guard](https://github.com/Mednj/agent-pay-guard): main personal project, a payment control layer for AI agents (Java 17, MCP, ISO 8583, Stripe sandbox), test money only
+- Flagship: [Agent Pay Guard](https://github.com/Mednj/agent-pay-guard), a payment control layer for AI agents (Java 17, MCP, ISO 8583, Stripe sandbox). Test money only; 26 defined adversarial scenarios checked in CI within the documented threat model.
+- Second featured project: [Incident Platform](https://github.com/Mednj/incident-platform-AI), Spring Boot and Kafka/Avro log ingestion with incident grouping and an Angular investigation workspace.
+- Third featured project: [JobWatcher](https://github.com/Mednj/job-watcher), self-hosted job monitoring, queued Telegram alerts and read-only MCP tools. Source coverage and delivery timing vary.
